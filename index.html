@@ -2603,7 +2603,7 @@ button {
   white-space: nowrap;
 }
 
-/* 中欄下層：還原實體版左右並排個人圖板 */
+/* 中欄下層：左右並排個人圖板 */
 #game-screen .hotel-main-card {
   height: 100%;
   padding: 6px 8px;
@@ -2918,13 +2918,19 @@ button {
 /* ==================== 右欄：三分頁（在職/手牌/紀錄）＋ 緊湊名牌條 ＋ 左側浮出詳情窗 ==================== */
 #game-screen .right-col {
   height: 100%;
+  min-height: 0;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   overflow: visible;
 }
 #game-screen .staff-panel-card {
-  height: 100%;
-  flex: 1;
+  height: auto;
+  flex: 1 1 0;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 #game-screen .staff-tabs {
   gap: 4px;
@@ -7664,7 +7670,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 .emp-mini-bar-fill.is-safe   { background: linear-gradient(90deg, #b8a894, #e6dccb); }
 .emp-mini-bar-fill.is-grace  { background: linear-gradient(90deg, #d89f24, #fff09c); }
 
-/* 4. 實體風格 0–13 視覺化皇帝軌面板（#emperor-popover） */
+/* 4. 0–13 視覺化皇帝軌面板（#emperor-popover） */
 .top-floating-popover.visual-emperor-popover {
   width: min(760px, 94vw);
   right: -130px;
@@ -9954,6 +9960,1069 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
   }
 }
 
+/* ==========================================================================
+   iPad 實機 6 項綜合修正樣式：
+   1. 屋頂「滿組獎勵」零裁切零重疊   2. 咖啡座滿餐右上入住鈕不遮獎勵
+   3. 0–75 環形微縮軌與全尺寸計分板 4. 待辦來源徽章  5. 12張目標卡迷你示意圖
+   ========================================================================== */
+
+/* 1. 屋頂滿組獎勵零裁切、零重疊（將懸停／可入住提示獨立移至 hotel-tabs-bar，顯示時平滑隱藏右側飯店名稱） */
+#game-screen .hotel-tabs-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#game-screen .hotel-tabs-bar .viewed-hotel-name {
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+#game-screen .hotel-tabs-bar.has-hover-hint .viewed-hotel-name,
+#game-screen .hotel-tabs-bar .hotel-tab-hover-hint:not(:empty) + .viewed-hotel-name {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+.hotel-tab-hover-hint {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  max-width: 52%;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(44, 28, 16, 0.96), rgba(22, 14, 10, 0.98));
+  border: 1px solid rgba(242, 207, 124, 0.72);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fae3a2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.hotel-tab-hover-hint:empty {
+  display: none;
+}
+#game-screen .hotel-roof-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  padding: 4px 8px !important;
+  min-height: 27px;
+  height: auto !important;
+  flex-shrink: 0 !important;
+  overflow: hidden;
+}
+#game-screen .hotel-pediment {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+#game-screen .hotel-roof-legend {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap !important;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#game-screen .roof-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+#game-screen .roof-chip strong {
+  font-size: 0.72rem;
+  letter-spacing: -0.01em;
+}
+#game-screen .roof-tok-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+@media (max-width: 1220px) {
+  #game-screen .hotel-pediment {
+    font-size: 0.66rem;
+    gap: 3px;
+  }
+  #game-screen .hotel-roof-legend {
+    gap: 4px;
+  }
+  #game-screen .roof-chip {
+    padding: 1.5px 5px;
+    font-size: 0.66rem;
+    gap: 2px;
+  }
+  #game-screen .roof-chip strong {
+    font-size: 0.66rem;
+  }
+  #game-screen .roof-tok-ico {
+    width: 13px;
+    height: 13px;
+  }
+}
+@media (max-width: 1060px) {
+  #game-screen .pediment-ornament {
+    display: none;
+  }
+  #game-screen .hotel-pediment {
+    font-size: 0.62rem;
+  }
+  #game-screen .roof-chip {
+    padding: 1px 4px;
+    font-size: 0.62rem;
+  }
+  #game-screen .roof-chip strong {
+    font-size: 0.62rem;
+  }
+  #game-screen .roof-dot {
+    width: 6px;
+    height: 6px;
+  }
+  #game-screen .roof-tok-ico {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* 2. 露天咖啡座滿餐入住鈕置於右上標題列，100% 保留下方賓客獎勵完整可見 */
+#game-screen .cafe-card.is-ready-checkin {
+  border-color: #f4d06f !important;
+  box-shadow:
+    0 0 0 1.5px rgba(250, 224, 130, 0.8),
+    0 0 14px rgba(242, 198, 92, 0.48),
+    0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  animation: luxGoalBreath 2.1s ease-in-out infinite;
+}
+#game-screen .cafe-compact-head {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+#game-screen .cafe-compact-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cafe-head-checkin-btn {
+  flex-shrink: 0;
+  padding: 2px 7px !important;
+  min-height: 20px !important;
+  line-height: 1.15 !important;
+  border-radius: 999px !important;
+  font-size: 0.64rem !important;
+  font-weight: 900 !important;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(18, 98, 56, 0.45);
+}
+.cafe-head-checkin-btn.is-active-pick {
+  background: linear-gradient(135deg, #e5b84c 0%, #b57c18 100%) !important;
+  color: #1f1106 !important;
+  border-color: #fff2c4 !important;
+}
+.cafe-head-noroom-tag {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(153, 32, 51, 0.14);
+  border: 1px solid rgba(153, 32, 51, 0.42);
+  color: #8f1d2e;
+  font-size: 0.6rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* 3. 左欄常駐「0–75 環形微縮分數軌」＋ 全尺寸 0–75 環形計分板彈窗 */
+.scoreboard-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.btn-vptrack-mini {
+  border-color: rgba(242, 207, 124, 0.52) !important;
+}
+.vp-mini-loop-track {
+  width: 100%;
+  height: 46px;
+  flex-shrink: 0;
+  margin-bottom: 5px;
+  padding: 2px 4px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(16, 11, 9, 0.88) 0%, rgba(25, 17, 13, 0.92) 100%);
+  border: 1px solid rgba(212, 173, 98, 0.46);
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+}
+.vp-mini-loop-track:hover {
+  border-color: #fae3a2;
+  box-shadow: 0 0 12px rgba(242, 207, 124, 0.3), inset 0 1px 5px rgba(0, 0, 0, 0.65);
+}
+.vp-mini-loop-track svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (max-height: 700px) {
+  .vp-mini-loop-track {
+    height: 38px;
+    margin-bottom: 3px;
+  }
+}
+
+.vptrack-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 215;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 5, 4, 0.78);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: modalPopIn 0.2s ease;
+}
+.vptrack-backdrop.hidden {
+  display: none !important;
+}
+.vptrack-modal-card {
+  width: min(980px, 95vw);
+  max-height: calc(100dvh - 32px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  background: linear-gradient(180deg, rgba(28, 19, 15, 0.97) 0%, rgba(14, 9, 7, 0.99) 100%);
+  border: 2px solid rgba(226, 192, 125, 0.8);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.86),
+    inset 0 0 0 4px rgba(16, 10, 8, 0.88),
+    inset 0 0 0 5px rgba(226, 192, 125, 0.34);
+  color: var(--lux-ivory);
+  overflow: hidden;
+}
+.vptrack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 18px 9px;
+  border-bottom: 1px solid rgba(226, 192, 125, 0.3);
+  flex-shrink: 0;
+}
+.vptrack-eyebrow {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: #cfa960;
+}
+.vptrack-title {
+  margin: 1px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 900;
+  color: var(--lux-gold-bright);
+}
+.vptrack-board-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.vptrack-loop-grid {
+  width: 100%;
+  height: min(465px, calc(100dvh - 150px));
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  grid-template-rows: repeat(14, minmax(0, 1fr));
+  gap: 2px;
+  padding: 5px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(16, 10, 8, 0.92), rgba(26, 16, 12, 0.96));
+  border: 1.5px solid rgba(212, 173, 98, 0.52);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.72);
+}
+.vp-cell {
+  position: relative;
+  border-radius: 4px;
+  background: rgba(42, 29, 22, 0.85);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #d6c29d;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.vp-cell.is-five {
+  background: rgba(68, 46, 26, 0.9);
+  border-color: rgba(226, 192, 125, 0.62);
+  color: #f6dca0;
+}
+.vp-cell.is-ten {
+  background: linear-gradient(135deg, rgba(136, 94, 30, 0.82), rgba(84, 54, 18, 0.92));
+  border-color: #fae3a2;
+  color: #fff6d2;
+  font-weight: 900;
+  box-shadow: inset 0 0 6px rgba(255, 240, 186, 0.28);
+}
+.vp-cell.is-zero {
+  background: linear-gradient(135deg, #8b1e2f, #55101b);
+  border-color: #fae3a2;
+  color: #fff5d6;
+  font-weight: 900;
+}
+.vp-cell.has-pawn {
+  z-index: 4;
+  border-color: #fff2c2;
+  box-shadow: 0 0 8px rgba(250, 224, 130, 0.55);
+}
+.vp-pawns-cluster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1px;
+  pointer-events: none;
+}
+.vp-wood-pawn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #fff7dc;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.78), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.vptrack-center-arena {
+  grid-column: 2 / 26;
+  grid-row: 2 / 14;
+  margin: 8px 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(72, 48, 28, 0.34) 0%, rgba(18, 12, 9, 0.88) 76%);
+  border: 1px solid rgba(212, 173, 98, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.vptrack-arena-head {
+  text-align: center;
+}
+.vptrack-arena-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #fae3a2;
+  letter-spacing: 0.14em;
+}
+.vptrack-arena-sub {
+  font-size: 0.72rem;
+  color: #cab694;
+  margin-top: 2px;
+}
+.vptrack-standings-grid {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.vptrack-player-card {
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(24, 16, 12, 0.86);
+  border: 1px solid rgba(212, 173, 98, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vptrack-player-card.is-leader {
+  border-color: #fae3a2;
+  background: linear-gradient(155deg, rgba(66, 44, 22, 0.86), rgba(26, 17, 12, 0.92));
+  box-shadow: 0 0 14px rgba(242, 207, 124, 0.24);
+}
+.vptrack-p-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #fff3d2;
+}
+.vptrack-p-score-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.vptrack-p-vp {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #fae3a2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vptrack-p-meta {
+  font-size: 0.66rem;
+  color: #cdb894;
+  white-space: nowrap;
+}
+.vptrack-lap-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(164, 34, 52, 0.8);
+  border: 1px solid #fae3a2;
+  color: #fff3d2;
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+.vptrack-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 18px;
+  border-top: 1px solid rgba(226, 192, 125, 0.28);
+  flex-shrink: 0;
+}
+
+/* 4. 待辦來源醒目徽章（⚡【門童】／👑【領主】／🎲【行動格3】） */
+.ctx-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  margin-right: 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(142, 30, 48, 0.9), rgba(92, 18, 30, 0.95));
+  border: 1px solid #fae3a2;
+  color: #fff5d6;
+  font-size: 0.72rem;
+  font-weight: 900;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* 5. 12 張帝國政治里程碑（目標卡）迷你 SVG 示意圖排版 */
+.pol-visual-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 6px;
+}
+.pol-diagram-box {
+  width: 68px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #251913 0%, #160e0a 100%);
+  border: 1px solid rgba(212, 173, 98, 0.56);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+}
+.pol-diagram-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pol-visual-row .pol-desc {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.38;
+}
+
+/* 開局儀式隨機順位橫條 */
+.sdo-order-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(24, 15, 11, 0.82);
+  border: 1px solid rgba(226, 192, 125, 0.42);
+  font-size: 0.74rem;
+  color: #f3e2c0;
+}
+.sdo-order-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(52, 34, 22, 0.86);
+  border: 1px solid rgba(226, 192, 125, 0.46);
+  font-weight: 800;
+}
+.sdo-order-pill.is-first {
+  border-color: #fae3a2;
+  background: linear-gradient(135deg, rgba(164, 114, 30, 0.55), rgba(92, 58, 16, 0.78));
+  color: #fff6d6;
+}
+
+/* ==========================================================================
+   v2.2 全操作手感與流程回饋頂層舞台（#fx-stage）及微動效系統
+   ========================================================================== */
+.fx-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.fx-painted-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(24, 15, 10, 0.88);
+  border: 1px solid rgba(235, 198, 120, 0.78);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 10px rgba(242, 207, 124, 0.35);
+  color: #fae8b8;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.fx-painted-orb img {
+  display: block;
+  object-fit: contain;
+}
+.fx-orb-num {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.fx-guest-fly-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3c2416, #1f120b);
+  border: 1.5px solid #f4d27c;
+  color: #fff3d2;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* 1. 行動格點選微彈 & 對手行動高亮 */
+@keyframes fxActionPunch {
+  0% { transform: scale(1); }
+  38% { transform: scale(0.95); box-shadow: 0 0 0 2px rgba(244, 211, 126, 0.85), 0 0 18px rgba(244, 211, 126, 0.5); }
+  100% { transform: scale(1); }
+}
+.fx-action-punch {
+  animation: fxActionPunch 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fxOppActionGlow {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(235, 192, 108, 0); }
+  30%, 70% { box-shadow: inset 0 0 0 2px rgba(248, 214, 134, 0.9), 0 0 18px rgba(235, 192, 108, 0.55); }
+}
+.fx-opp-action-glow {
+  animation: fxOppActionGlow 1.05s ease;
+}
+
+/* 2. 咖啡座最後一份餐點落位：整卡掃過一道暖金高光 */
+@keyframes fxCafeSweep {
+  0% { box-shadow: 0 0 0 0 rgba(245, 207, 118, 0); filter: brightness(1); }
+  40% { box-shadow: 0 0 0 3px rgba(248, 215, 128, 0.95), 0 0 22px rgba(245, 207, 118, 0.65); filter: brightness(1.14); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 207, 118, 0); filter: brightness(1); }
+}
+.fx-cafe-complete-sweep {
+  animation: fxCafeSweep 0.85s ease-out;
+}
+
+/* 3. 準備客房暖黃亮燈蓋印 & 同色滿組斜向燙金光帶 */
+@keyframes fxRoomLampStamp {
+  0% { transform: scale(1.09); filter: brightness(1.38); }
+  55% { transform: scale(0.97); filter: brightness(1.16); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.fx-room-lamp-stamp {
+  animation: fxRoomLampStamp 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fxGroupGoldSweep {
+  0% { box-shadow: inset 0 0 0 1px rgba(255, 232, 158, 0.4); filter: brightness(1); }
+  45% { box-shadow: inset 0 0 20px rgba(255, 224, 130, 0.85), 0 0 18px rgba(242, 198, 96, 0.85); filter: brightness(1.26); }
+  100% { box-shadow: inset 0 0 0 1px rgba(255, 232, 158, 0); filter: brightness(1); }
+}
+.fx-group-gold-sweep {
+  animation: fxGroupGoldSweep 1.05s ease-out;
+}
+
+/* 4. 賓客入住古銅金印記微縮蓋印 */
+@keyframes fxCheckInSeal {
+  0% { transform: translate(-50%, -50%) scale(1.75) rotate(-14deg); opacity: 0; }
+  26% { transform: translate(-50%, -50%) scale(0.96) rotate(-6deg); opacity: 1; }
+  75% { transform: translate(-50%, -50%) scale(1) rotate(-6deg); opacity: 0.96; }
+  100% { transform: translate(-50%, -50%) scale(1.06) rotate(-6deg); opacity: 0; }
+}
+.fx-checkin-seal {
+  position: fixed;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 2px solid #f6d880;
+  background: rgba(34, 18, 10, 0.92);
+  color: #ffe8a6;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65), 0 0 12px rgba(246, 216, 128, 0.55);
+  animation: fxCheckInSeal 0.92s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+/* 5. 聘用職員新卡滑入掃過燙金邊 */
+@keyframes fxStaffHireSweep {
+  0% { transform: translateX(18px); opacity: 0.4; box-shadow: 0 0 0 2px rgba(244, 210, 124, 0.9); }
+  55% { transform: translateX(0); opacity: 1; box-shadow: 0 0 16px rgba(244, 210, 124, 0.65); }
+  100% { transform: translateX(0); opacity: 1; box-shadow: none; }
+}
+.fx-staff-hire-sweep {
+  animation: fxStaffHireSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 6. 微縮分數軌棋子柔金脈衝 & 皇室軌跨檻閃光 */
+@keyframes fxVpPawnPulse {
+  0% { stroke-width: 1.35; filter: drop-shadow(0 0 0 rgba(250, 224, 130, 0)); }
+  45% { stroke-width: 3.1; filter: drop-shadow(0 0 6px rgba(250, 224, 130, 0.95)); }
+  100% { stroke-width: 1.35; filter: drop-shadow(0 0 0 rgba(250, 224, 130, 0)); }
+}
+.fx-vp-pawn-pulse {
+  animation: fxVpPawnPulse 0.85s ease-out;
+}
+@keyframes fxEmpThresholdFlash {
+  0% { box-shadow: 0 0 0 0 rgba(250, 216, 118, 0); }
+  40% { box-shadow: 0 0 0 3px rgba(250, 216, 118, 0.95), 0 0 18px rgba(250, 216, 118, 0.75); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 216, 118, 0); }
+}
+.fx-emp-threshold-flash {
+  animation: fxEmpThresholdFlash 0.82s ease-out;
+}
+
+/* 7. 中上方非阻斷橫幅（滿組獎勵 / 政治里程碑金銀銅印章 / 對手軌跡微提示） */
+@keyframes fxRibbonIn {
+  0% { transform: translate(-50%, -14px) scale(0.95); opacity: 0; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+.fx-ribbon-banner,
+.fx-politics-stamp-banner,
+.fx-opp-micro-toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 999px;
+  animation: fxRibbonIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.fx-ribbon-banner.is-fading,
+.fx-politics-stamp-banner.is-fading,
+.fx-opp-micro-toast.is-fading {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+}
+.fx-ribbon-banner {
+  top: 54px;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, rgba(44, 27, 15, 0.95), rgba(24, 15, 10, 0.96));
+  border: 1.5px solid rgba(244, 210, 124, 0.88);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.62), 0 0 18px rgba(244, 210, 124, 0.28);
+  color: #fff2cc;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.fx-politics-stamp-banner {
+  top: 54px;
+  padding: 7px 18px;
+  background: linear-gradient(135deg, rgba(48, 28, 14, 0.96), rgba(22, 14, 9, 0.97));
+  border: 2px solid #f4d27c;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68), 0 0 22px rgba(244, 210, 124, 0.38);
+  color: #fff6d6;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+.fx-politics-stamp-banner.tier-silver {
+  border-color: #d6dfe8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68), 0 0 18px rgba(214, 223, 232, 0.32);
+}
+.fx-politics-stamp-banner.tier-bronze {
+  border-color: #d28e54;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68), 0 0 18px rgba(210, 142, 84, 0.32);
+}
+.fx-seal-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e7c068, #b38028);
+  color: #211209;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.fx-politics-stamp-banner.tier-silver .fx-seal-pill {
+  background: linear-gradient(135deg, #e8eef4, #9aa8b8);
+}
+.fx-politics-stamp-banner.tier-bronze .fx-seal-pill {
+  background: linear-gradient(135deg, #e4a670, #9c5b28);
+  color: #fff4e6;
+}
+.fx-opp-micro-toast {
+  top: 52px;
+  padding: 4px 13px;
+  background: rgba(24, 16, 12, 0.92);
+  border: 1px solid rgba(226, 192, 125, 0.64);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.55);
+  color: #f4e6ca;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.fx-opp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 246, 214, 0.85);
+  flex-shrink: 0;
+}
+
+/* 8. 皇帝評鑑結果彈窗：皇室嘉獎（暖金印）與皇室罰則（暗紅印）蓋印微動效 */
+@keyframes empSealDrop {
+  0% { transform: scale(1.45) rotate(-8deg); opacity: 0; }
+  65% { transform: scale(0.95) rotate(-2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.emp-seal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  animation: empSealDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.emp-seal-grace {
+  background: linear-gradient(135deg, #f3d27a, #c79430);
+  border: 1.5px solid #8a6014;
+  color: #241406;
+  box-shadow: 0 2px 8px rgba(199, 148, 48, 0.45);
+}
+.emp-seal-disgrace {
+  background: linear-gradient(135deg, #8e1d2c, #59101a);
+  border: 1.5px solid #d96b78;
+  color: #ffe8eb;
+  box-shadow: 0 2px 8px rgba(142, 29, 44, 0.45);
+}
+.emp-seal-safe {
+  background: rgba(110, 96, 84, 0.18);
+  border: 1px solid rgba(110, 96, 84, 0.48);
+  color: #4f443c;
+}
+
+/* 9. 動畫關閉模式與系統減少動態偏好全面靜音動畫 */
+body[data-anim-pace="off"] *,
+body[data-anim-pace="off"] *::before,
+body[data-anim-pace="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* ==========================================================================
+   v2.3 右欄頂部常駐「皇室與政治速覽」（可一鍵收合、零整頁捲軸）
+   ========================================================================== */
+#game-screen .right-royal-hud {
+  flex-shrink: 0;
+  padding: 5px 7px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(20, 14, 12, 0.9);
+  border: 1px solid rgba(197, 160, 89, 0.56);
+}
+#game-screen .right-royal-hud.is-collapsed {
+  padding: 4px 7px;
+  gap: 0;
+}
+.rrh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 20px;
+}
+.rrh-head-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.rrh-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #e8cb8e;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.rrh-collapsed-summary {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #d8c8ad;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.rrh-toggle-btn {
+  width: 22px;
+  height: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 173, 98, 0.48);
+  background: rgba(38, 25, 18, 0.85);
+  color: #e8cb8e;
+  font-size: 0.68rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.rrh-toggle-btn:hover {
+  background: rgba(74, 48, 28, 0.92);
+  border-color: #f4d37e;
+}
+.rrh-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.right-royal-hud.is-collapsed .rrh-body {
+  display: none;
+}
+
+/* 上半截：微縮 0–13 三段皇室橫帶 + 下回考核一行速記 */
+.rrh-emperor-block {
+  width: 100%;
+  text-align: left;
+  padding: 5px 6px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.36);
+  background: rgba(14, 9, 8, 0.72);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.rrh-emperor-block:hover {
+  border-color: rgba(242, 207, 124, 0.82);
+  background: rgba(30, 20, 14, 0.85);
+}
+.rrh-emp-track-wrap {
+  width: 100%;
+  height: 22px;
+  display: block;
+}
+.rrh-emp-track-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.rrh-emp-note {
+  font-size: 0.64rem;
+  line-height: 1.25;
+  color: #dfd0b4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.rrh-emp-note strong {
+  color: #f4d37e;
+  font-weight: 800;
+}
+.rrh-emp-note .rrh-emp-pen {
+  color: #e68c94;
+}
+
+/* 下半截：3 枚並排政治里程碑微縮方塊（甲 / 乙 / 丙） */
+.rrh-politics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.rrh-pol-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 3px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.36);
+  background: rgba(15, 10, 8, 0.76);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+.rrh-pol-tile:hover {
+  border-color: rgba(242, 207, 124, 0.86);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+}
+.rrh-pol-tile.is-close {
+  border-color: rgba(244, 208, 118, 0.76);
+  box-shadow: inset 0 0 8px rgba(244, 208, 118, 0.16);
+}
+.rrh-pol-tile.is-done {
+  border-color: rgba(102, 204, 146, 0.78);
+  box-shadow: inset 0 0 8px rgba(68, 184, 120, 0.2);
+}
+.rrh-pol-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  font-size: 0.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rrh-pol-letter {
+  color: #c8ab73;
+  font-weight: 800;
+}
+.rrh-pol-prog {
+  color: #f3e4c8;
+  font-weight: 800;
+}
+.rrh-pol-tile.is-close .rrh-pol-prog {
+  color: #fae08e;
+}
+.rrh-pol-tile.is-done .rrh-pol-prog {
+  color: #7ee3a8;
+}
+.rrh-pol-svg {
+  width: 48px;
+  height: 34px;
+  margin: 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rrh-pol-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.rrh-pol-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.rrh-pol-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.3px solid #d4af5a;
+  background: transparent;
+  box-sizing: border-box;
+}
+.rrh-pol-dot.tier-silver {
+  border-color: #c7d1dc;
+}
+.rrh-pol-dot.tier-bronze {
+  border-color: #c88754;
+}
+.rrh-pol-dot.is-claimed {
+  border-color: #fff6d6;
+}
+
+@media (max-height: 700px) {
+  #game-screen .right-royal-hud {
+    padding: 4px 6px 5px;
+    gap: 4px;
+  }
+  .rrh-pol-svg {
+    width: 44px;
+    height: 30px;
+    margin: 1px 0;
+  }
+  .rrh-emp-track-wrap {
+    height: 20px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -10017,7 +11086,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         <span class="poster-sep" aria-hidden="true">·</span>
         <button type="button" id="btn-hub-settings" class="poster-text-link">設定</button>
         <span class="poster-sep poster-ver-sep" aria-hidden="true">·</span>
-        <button type="button" id="btn-version-badge" class="poster-text-link poster-ver-link" title="點擊檢視更新日誌">v2.1</button>
+        <button type="button" id="btn-version-badge" class="poster-text-link poster-ver-link" title="點擊檢視更新日誌">v2.3</button>
       </div>
     </div>
 
@@ -10273,11 +11342,18 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         <section class="board-card scoreboard-card">
           <div class="card-header">
             <h2 class="panel-h2-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e2c07d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19v-7M12 19V7M18 19v-4"/></svg><span>經營者切換</span></h2>
-            <button type="button" id="btn-open-overview" class="btn-overview-mini" title="開啟全場並排全局總覽（快捷鍵：Tab）">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span>全局</span>
-            </button>
+            <div class="scoreboard-header-actions">
+              <button type="button" id="btn-open-vptrack" class="btn-overview-mini btn-vptrack-mini" title="展開維也納名望計分板（0–75）">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2"/></svg>
+                <span>分數軌</span>
+              </button>
+              <button type="button" id="btn-open-overview" class="btn-overview-mini" title="開啟全場並排全局總覽（快捷鍵：Tab）">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>全局</span>
+              </button>
+            </div>
           </div>
+          <button type="button" id="vp-mini-loop-track" class="vp-mini-loop-track" title="點擊展開維也納名望計分板（0–75）" aria-label="0至75分微縮環形計分軌"></button>
           <div id="scoreboard-list" class="scoreboard-list"></div>
         </section>
       </aside>
@@ -10299,10 +11375,11 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           <div id="context-actions" class="context-actions"></div>
         </section>
 
-        <!-- 下層（剩餘全部高度）：還原實體版左右並排個人圖板 -->
+        <!-- 下層（剩餘全部高度）：左右並排個人圖板 -->
         <section class="board-card hotel-main-card">
           <div class="hotel-tabs-bar">
             <div id="player-hotel-tabs" class="player-hotel-tabs"></div>
+            <span id="room-group-hover-hint" class="hotel-tab-hover-hint"></span>
             <div id="viewed-hotel-name" class="viewed-hotel-name"></div>
           </div>
           <div id="viewing-opponent-bar" class="viewing-opponent-bar hidden"></div>
@@ -10333,13 +11410,12 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
               <div class="hotel-roof-header">
                 <div class="hotel-pediment">
                   <span class="pediment-ornament">✦</span>
-                  <span class="pediment-text">1908 滿組獎勵</span>
+                  <span class="pediment-text">滿組獎勵</span>
                 </div>
                 <div class="hotel-roof-legend">
-                  <span class="roof-chip blue"><span class="roof-dot blue"></span><strong>+2/+5/+9/+15</strong><img src="data:image/webp;base64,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" alt="★" width="16" height="16" class="roof-tok-ico" /></span>
-                  <span class="roof-chip red"><span class="roof-dot red"></span><strong>+1/+3/+6/+10</strong><img src="data:image/webp;base64,UklGRj4gAABXRUJQVlA4WAoAAAAwAAAAfwAAfwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIhwMAAAGgBACQIUmKrNbunm3btm3btm3btm1z8FrbtjFWVTUqI54XmRlxfkTEBMD/spqVdjz3sQ9/HzazqbNS6W6bM+63dx86Y4vllMitc+qzE3uqlv6wrXSNfPTU1SLhCps93i9Bcoid9bevlpdr9etHZ+RhefBFK4oU7fhabMlT2/HStpE0hX3rykg+Jz/tkZPE7FWXkffZ91sbMdb4IKMgkxdXlKFw0RKkQHHRWbnwzKZ1lgLOflkjNHN+GwW+8Iiwlnozo+BrjxUCWmsQkoD2xxWD2XYKyYjDNgzksA6SEmfvHII5tpvkxJZ9AjgpIVE79vPusJiEbdresx2bSNy5G3q1yTySF8et6NFSg0nkb4remPdQJrzHeGIuykjo9FBPtm4jsaev4kWpP8mN70Q+XGUFo9rhHqzZRqJPXs6Z+Rhlw7uc7ZeR8N0bOCo2kvT4ceTm0Ew8qmzlJGokBd8yLrZLNUjXd/EOakCPOFg9JhVnFPiutTpkp7Llh5OSn7BtUdWia3mup0hLexZTrr8a9F7Es06ix6I+PKehHnY7nhdI0ftZzARNvmVZoVuTGUWOHauapOtwXGA1sYdyPEWqXszxhS63c9Tr8hLHRF0aOBboMoMj1qWTw+oSc5Cuyd8RVpceji5d5nDM1GUAxwBd3uT4Wpf7OV7U5RqOa1ETexzH3jVNKltwrJZoMrvIkZuvyQ/A+pYmj/Ccj3rgTjzbVvVoWoqnME6PLyMeeFENew4w74NalFfjKs3S4lvgNo+gDtm5bLB5VYcFJT74WodHwOHRNQ0qG7vIDdbg/cgFnI7yVXYAp72HioefRW7gGCtdshk4jn5D2fB5cL5lLNuC1dzBEyiZvRw8XHakYFhX8AH2TuVq3Qi8NPdZqWpng6e9fkGZ8LXIF1htukwDlgJ/d0kkmrUOeGwO65anaXvw+/SyNB37gO/nlWXpPAC8N+eUJek8DAI0Z8ZyNO0LYR68WIqZ20OoW49HCbDvWhDuyt9n4dVe6AMh526JA8PmUyMIfIcxGJL9bj0Iv/cD3cFg05UFkNBs/2MtjPIH64KU0VHD0T9btztImj9jVOZX7df9IhC2dOBvCfqC7R/smgeBzaZPzM7QHWbj714VxC7s9dDEqpvy2Lt2MSB7cb3rPhqdZBxZz4j3L1+jACrmVzv40rs/Ht4Sp+VyuZwmS4Z8eu9lh6yWh/9lBQBWUDggwBoAANBSAJ0BKoAAgAA+HQqEQSEGAy+fBABxKANEFADVF/LeZZXH8p+GPyH4ycn3bb+z/Mz/AfOn9gPZF5gH6w/6bqVeYD9qv2S96b0V/431Cf71/pest9Az9sPTa/bP4Of7r/0P2K9qr//+wB/+PUA4AD8AP0l/YD0Z/ov4v+Y/4z8i/c/7R+039v9lvA/0k/2noR/HftD+X/uH7efmx8Nf5vwB96n9N6gX4v/Mv8T/X/3A/s3u2e8f6PtINQ/v/+q9QL16+e/5b+6f4P/d/379tfYl/svQL6t/6n3AP5J/Qf81/cP3Y/xvyH/gv9r4lP2X/M/63+9/AB/KP6V/sP7Z/n//D/nvpT/lP+R/iP9B+5ns4/Qv7h/vP8X/mP/f/oPsC/kP89/z39t/x//h/yH///7/3Ieun9l/+77mX6sf9X89HWvpM2yIeD+ffzJyP3pXMuu6iMBWK0MNPjKPPELYxr9Xv9ZzLXNfDrYKKCcijvHgrtcMTFrNxca2mb0cpNPtFExMJ3mH6whE5/1vCYmsH4Hib/fmLaTJWudkEH3437KNJWsbwqlxKShgmC00UYrs9h8n9+Mmitq6UWEjWhIMisWErh9alsfWLl77d9uJwN+som1jL8VDeFJuScycWV5lK8WSZrNVBfet8CGW1obB7sQJgK54bQFWYynAhlnS0pYIs81oXkPoNZN+x0B8weQR02d5TIz/06UXwaSSw0hX2RpcmReeh7XX8yC7DQhL6eETC/AZ5ckHvFX7JkkYelHAv9UqQaakl6it0EJG0lLpWoG+GpZoXsuKazHMCLNcR1mkCOr7fmSHLqJaOx9ebNSdDfRKWdzdrYeD4nG80IKV8YvlpXiLgpODcXBLNflV0HM0h7udQQ9zkPcf247n7KAAAP7/yZyTJFprtgalvHSBM7gp3Oi9VCVilepvy9mD5L6MItlgvXndxlN1LzUXPR/erl+hNwnVq2qhTlhdz3hp6rnOX/EsvKDu4sjrZ4Y/Lckxdrv6Yp8fkQ0I8M9M+kam7gsxESfY3KL10wKayWi88vX8T55cVzPH6pDmIxXsg4nNtpYVzFJTIku/0oca+FniiOxCbyf/oBDR/wKfETq5gnOmzcFq4rQFDOg0P8Yv2KZ9hdjSOPCmViFI59nSy2iIdvnb3OvpxVueJHvx4JeDltN4LFYnI1VPV75Dr/MX/zeYesyxi+8TUUoLWgTEHPM38bbBMC3U2MnLDf7LlY/SbWWGjJxcCgfT6W+DB4XJ/D7tNBm8nfPgce/T2SBv8Is7zZPu2T4gT0PUufweAM4TBSLrDQd9tYWWRPBWfrJWaj3kji8Fxc1s8SYGjAR1Kskyfnqs+r/9xPTn6WQfz/cIlWX+FTD+tr4DSYxom//oZSMa8ylYssNqiNfO340HgZtewgzMFnpbzYWeWC3+EVg8xGEJ5LtwRHWsLBgCt5iasocmJxR9usN5w4ZPjKFpscfB2OM0MQM6hiyi3y/rm0ktMrvpu1im/3w3J4/5cqQ36xE6WXmTv/GHGMy/gqcto5v/GISXtmTg0ri3sJ043veLlksTaYwr+3p0BRyXjvTY6LCYHc406bfGN/joXR1sCCg7aPI7zO5IRVNWHpSc+oFEHqkhpi/LRScP5GBa39bICuBAqtjlSr1kNnhmjDZ3Zwkg5J3k5DXH1fT5/4dqGM7NZnmPqPNym21it2tSc6Jan7uTDlFJDXWSnXOFEUVZDbuGLauUuouaXe4meD3EdcGry8YBk8G6lDjcfh+ROoV/YZK9RTnD/Gzivk3gTPAbp3qLIo55Mknwf93nHnX3aRO9bSKz6Q0s1G0qOZIgMIZo0wDKqoICd0hBcDt7SAlJU97ii4UPmDhVTV/bgPSvkk95q6msD0XlvB3RWt9NyhH+Oj77EqHARQ3EIDwxlJrDf0r3kD+otNgzkbtX7fUBc+jrNSriv1/RsOQgGhwmj5gwTZ5AStSCS90WQWjTz2MPuPPXG772yCw2PlS8s4iEGVR0RiFvuETN82NJZc5+xTLh5foU+iDBd5ee9yn5fNU8yvCpHERwvDzJIGt1zFi/9NHGopvc2dXfuCISfjwyLN15VwsPal3YVghd9b3bnExH7SSBOqH8xqCSHOGFCmpu9SnZyus9h1uj0Pu7bjuETEZ/GBz+hkBYxxpDFXGwc0UnJXt2lZO+VQ0wobvRSLY33Lwoyz0ER2PFNxW++Cx2dSmehmSU791clyRtmvied4MdQm2amF67TpuPhnQHiyzK5QZKXCT9qS6yX/5SUAZ3QgGjgWQhtA97+Mh3tXylD8tzbEZ2bPXgWy/rz9FmRt7IufWNbWCg7upuOW9laIC2Evz1hUEEE0PVv3smW/4VXKWCQEEqGQg6jPgxv9fLosJNdSR8coY7ZS1DgywPNU3jNXWz/dP0oe4rgenzl+ltO2Rpg+zkzf8Mi8k/SYOu9Lm1z1CLl90jC0mIjnrS9fHQ6jB+RGt+o9CEHXAX72UquloapLpHCVTbGmGm+i5xeWReH+ufzWZkCSF83huMnRsnpeRY5BManTr4UJX3DbRr3C3PtCEfa4LG5uUxxJ7aNH+spWrwG/3OzZOe7fEWt40JZeTvXwJ664cJnU5RVdGmFw6+W809BMAdTWfcS/JvYLjZGpSMro/t9Y3ZPpHeOYlDHtqiqlt5xWOLSMw85nuoVpy8oLDdyHFsgTtgRuhr3BvqcPAEoHVcu+D57h5FCt3kOtZKknnwGdO3Nu21uVls5ejMHq4vBR1DzOnb2svsaeFHaxe3tWRwX96jnDUvLQD4fTyAyLI1oSoMLLSH80V55wviyWsBGu4Qiu6Qt8sOGtp+73uGEVzQQE1MzigvOUuUxkxAioSwpC5tver/Jsoo/fRLlmd8p3RNMznnQ5K0j7EuWiH994EHlQtScN2HIcj7e6RlINNN1CMzZXAkMtDzcHacdinLxZDdDKQ6ujZNVaNY5vyuMYc1UA/5gMcV1FuTbARLcl72YW7U9S+I8gKfpF3wummMVypM/jNmqEMiVOEc99E/Nz6hvGVoHs4b3yrn00ntYZti+BIps5B29aMxcIWxe3Q5YL2m2KpnzpGAAJwrs1ZdQjLeaUPkKpwE/hEMPLV+FLJOe+ZcBiNfSQz2eeXWr56FhHctOEZzqmIFF3DpzTxlvAicQrMfXQ07nL9QV4xiFmA1BMDUaFoRnbPchLGIzvSpInjIF8TEgt521MTLyESitY9eXqBqbELa7211YJQIz+iw5AWRDJ6+T/S1BHbTB58fkcmN9DUXrKlRmHo5YwAod5fzJjmV4MUmviilBbABRvZmr75vRdZg/fiY2WeWMSusz+PNt6r+IshS6skcJNk+APxVU7f9wlmjt/YN3MiVi5r6FXmk4gjXMayHDmD2V2qGrkMqKw8j+mFnIIHv8uG+eC2fsiOFVqJR2m2RPkjByxnUdStLBE5EA04R3DLtCx4zsn+RDNBz1BRSwXU4XlwVZhbOColWJw+84C45iSvx+qIwlEXt0UCeQpf+KgnYltoUvlQ9qbLsPnzh2sThEoqpWSwb9awhJ0kKgJdCpyzPIFx+g4ILfcuSd2TLTW4rGEvByzaQDqUYEEWFnv+R38z8kL3S3XGTBeNdB0b5zryPvefTG739w2+rEGJ2EWZ740tt/6X+Xv+wJM2owI1oa2OSYhP3kCKWvnygjE2PSJh5UA7nTDWk3zNQnpfXfxraTzDjbRlESeIuCJvII/V/geBYnVSBkUFC5sIvgC/5DRY2/DckcQsxRddSDEhT13CSgY3DJThqO4bqh/ZEEDbigv7rC5SRw4Pa5AW/eo2rpLQ4G9rIh0fIueSb0eikcIX5z+Dv1Tuc4SX1WGmo5caQ69huHWfekIDI0f+whg8OJZ/c9CC65iNr8vFIpeN1mQu/n3aW5Y86ucGOAT8WrmhxWYn2VSMEWg15dW5i6qbzzizRfRybvLuNZCCa4CieEyUDTPpGbLmy8New+P3QOdVT8SDjnR/1ARrbV1V2eZpj7dl3GeEp2LF77OxibcxgXUUt4rq88SmYbxwHqLVUxIzqfzq6Ffek3cVgyVBxeSbvb66NZm8ZU32eS/1lD51LX+fOn+XvHXKg0cjZC95X1qZt8RPrHR+4eK/nB7jNNxF2LPJ+BAgWw1yCBWcL6G81PP0o3e0a/m6MNPhEAZiMylN3LLtCcxyjyUNiHPK9jEOFpWTzSbh0zBHsBH20ZJTUSd+Ex5qMPMuzHxNGOxkt7JTNaVlQgJIyespdJFbLKoFw2qxpQde2e0IuOmKW0IyQX7vl4t1hFlYKk3hbW3yzIyN46kLiV4mhQz85Am1Yz+ZR4YZwl0CS4IO7ilf6YI0lUGse1UnAuYvEhU7YQ3nTTFy/lhYpFTvgi7HwSy58xeB2DTln2bji6RJ62Zkc2E+BLQ048SG2WaErsKu8enFN6tXezjpbe1EcgnKbT+kgAdCGOVEI0pSTIM2HG/cxWgFk6zMqDklkjfXe4Yllh45YlBy77FRTmPW1zjAEtkcYnztsQMcwNLvJawmWGQECOHQPrVtObbf+cNh04N1k75XxTnCWS4GPTmFGzL7VFTFxWCQ7wHaiEYEOW7pjGhhmTifnrKpvbJL53ggNsEF80y8ol86ntYub703kShGP7rsmEmnhfOyLAdYIKnevSriNbby6UWsZ4E4dC5uFAQOa84MMaDSpY5F1PyXyrE/QxjQXBErRzEHa/WTVJR8M3sLQEBwbGciItjqNAG5r1S/GdFce+IXe7s7+IF/SH32ffRIKPm12Pci+Gzvg3sVcbInhK8xU4sJPZetevR+EyhWhN0XCOsjfSVEfLG+INiZVxrDG5pg9I7og3dhjlUq9Smz88ZPb9FJePz11sA12lxlNMYKv4ExqOV1hkf4POJRVIRJAsp5M7V2qMFA9Nrtx34WGl3k6j/BE5N6e1q5zcaOxh3H2fC814WPsBiRYeBk9WNZK90+JXP26qhkGxy2P/e2RVS4Lupi8YAK7CgLm/0R4o7QgIfXN0GMi3MCCxo8rMTkScNvycgZL6qFDBXOxDd1UwGCvlUBKsYiVXCEqHEvKdWXR+65I9GHi7xnJuPAfDJiuO23z9HhpAbQh41z0FRL9aODPVuPqxW5lu9mJFBtUWaRNUGR1/J1zhd/WboxN4GN1VStoh5g6Oqj5ECdSHcYzHPbrVjJyS0AnBs3j+QrQge4+N3uKtPs4lYPRw6o3fR+fidCgV1KWsCmfBT4SYXtDgsW7cs7EFKmz/AdHUAXxCch5lH7N7g8CNbs29Nfu+0ouXT1jpVdcY70KyP+2ZvIMLG1GaRh45h7K29IZ7Uf26P4KUlMxndw6EdNBOVzKXlkXbB3A8SoFarS/WrWgQWzsSvzeQHLGU1PZN738+TQjBKMt1y1fZu03tSRfXBZ03SIMV3ldcTeuuX7fLDkAedsQvYUh9vVg5CjsT5Kq8Oi0WXFeU/s/BB6EcV0lDRN8UBQZxOTAKctDZoZQWDNSnggfOWmyAspIfUY+5L/u51v7ESyGJZKiBW0lkFHpUCtQ1irMZGtSnnOWQrpQdLX8RjXHJlKHpd30lcPT+9Ft7s11oebhu2ZYLVsqZZXQJVAQwaUY/kAzaZdY6FFLqAEKBBZn074kMiYHQDsmptViQK7T8rYT1Nhc5lfEVmAcVyYI5nQgOKk6zixq0Vg9tJ/pDGJEYPmE/MAipBv98J+ZAWaXMaE5yJRi9bhk2i7iNY9UQ7DwcZQePJBZw9SenH7JV/VrgSpHGIc58LhidZGWgzxjOzEWS9P15P4LZDDOq6lVPCfb+O4jgFytUL1b9LILxb2ugMpT8KxEBCa9VNdlnp3ozmvYmPVKPUUyjg43aLNH0HQJFwpEG+ATrp7uVFSroA6PT7pUlHjPu2DghAg/ieN2xsFoR89TaHkHMT6koo4gtmUm0ULiCdCNl4YqlQLR3AVS9M5BWEhypIez2E7ndypFWoMn5aXb1mQM2REmAUX/5ICS96lI05vVf19jh5VQxqUaLu/KFd+9l/8Y4Mf6lZ/lIJYda3IGzaXC0P+XLE1pcAH3WpQLv9CqiIBj0Z/1sMq9FRHHV5AuzcU/0P9VrDjWQPU8DyErpUzWyh4K9NSBNrm8eKRsMgtvXE7cZn+1MO4coC6ATc03zPNVtpEzKIy/ihBUdu9QkdWDDM3XVtH9hyjjJq1k5+0NNS6EWfpQ6ucHDNKEOpvH2euP7eFwhtXi6jXH4dVabA3pWd5QpBLIJgt6rTn82/PF8muBHxJk9tHJzhqHOMwlkcbKTRD7a11gO+X+pIOH0qQJdMtxz11HVlaZaQxk5Dgg8zk5bbckG3SXX7c3crROflFrTxZFGb10MuXr1Bn1KuTEyXA6zfqvr0TjwWS77rYolM7HWglQyuyf1tVetWAMeDufvKFT+bbiLdBujIbNAjFpFdOAyFyJvD0WaNN0VuSSh0+INFmcje+mvT2bWnpa9VkPtkeIxZ1H+M4Q49FSOILvq7Dxoe/RNAVf0txi/lhYSAu290MoyllZ4omdXzowg6niFoy/VSf2wDc16KxwVqH0gYc0J+RbifP5J+u0yFjdwNJjYy4wXa01G/0DsWqL/L2aiM5dIiVlIDI/PBDIYg/X4CDMaaxk7qgJo+LVSFcw1F3KrishTWL1tGiMjYm8KmXnG/VRPzRGM4ZhbduPvnFL6RvnVwB5sC0aauaDIPhgyTRS3WxIVOkymmHnTIJpTF/ZmfjVgjGafwocEq0JgXl/3O654CtylXIHjBE5UAuiWYwuxJXJ5tDQ0m6eKoXa8euqR+oufQkqDwu9NP3SGFuJOcaojBzIUjaBgT9D8TbyPpyRtV0OsR0qjb3Bu1bolUIWUjD+h7d5ul7liy/ErO2FrGjFSxWnUz1XnLDLYT0XP68KOCK9+509Rt9sNNnUritdqMQZuQK2gE+bsaXPwubekWLdZIP5RuLuDdNAV+E+5LwUGyrudMUW8CFWC3Spa7neATKz5v//SH0WiJHaJH4rzOWxLsoRhTUm8ZeStOw12lTiidP+dkwZMXx2PsZWOBkZzCGbP/Gl5dgsnNOt5GHU9qSM/EB/3ceE5YEaqOM+JDvuUJ+6Pw2WEqEWRDNrIsfIpqnRK6rVaIEw+F0lzP7pGHWst76tPnz+QZkEPAQ652ePymJU/cENmzrfI/7Y8aMDAyg6rah9AkmdPj7gYuBom/5FbRPiUGn1htPOMY+VOQY/HGjaIET7Oe7SeHgwSDzAmbgtwkqeywmEfO0vXuFVZxxjkIUYF+62mGt6Eq9OnrIQ0nJPJ41TfqLDHJKBq+N8/60HOEKLrLe9f9091rY+aGgZKk1Rrb+UNcfZy5F2qCAR0wTrmat4Xdqa3VBKurZGa2y08GIRJbvweZVW4yAFEHuP+zBF/B/Xjo7LVQrE4wyXbFAnXkCc1W0lNjod7F0IGmPJvXJVzbafnDjh3Wba49uoWEI4bBjcNCoJNea7ODcyafRPr9rx2OB2lZLG92valCPGVDyzYWXOb5pPboUd1SnizCaMtvXY5RzTN9Na7s7lmfGzcImPS28G4wbPnY5Mhd/TqG15bVnUuEgNxS2TUIGbpfVdCVFFIERY5I1U0iWbqySjdAwRowGD4D8Pz7v/fkRCqUUbdpsqMyAi/iD1e9QUgwsJiPyrEaEOdswrz05IfvJ2tAe3V5ajs276ijbu3nRxL5DSMZL9r3jtOBnEQ4F/suUwSm+mV+yqVDQyWrI6JTqMvBc0SvsOx1BmW8tU+FttGucFHM+K6t6Y+mXe/0GRV4p0MzfiC4pfdwd2fz0Tv9Y8yXF5XTOU7c/oWKrA7H/KroizbPmCyx+tdpj3IcOFpH2j3E9IwxaKTohxIv26ZLPgK9tzroV5JSH6y5fx0aaFIhZmF47DOwh+ZzBZ7x8FRKv7QfnGPE3TNXpzg3pmGd8Lk/XtWFoin6MqPfffY2SXuI5Rr9Tv2dDilROTrpZp4zSEgeIUpGPI71HdXAB8IaOEJpCFkvP7E0M9gFE3xwK3K9dDpPMzb7CAOuTtNPYVTay1JskZUUSTLgFgcSoSsHESs+2E3U7rgH42Q4MjcJiiFYPtT2rfD5/wD2jZPoyTJirlwh0iD0o71Z8KFge0A9T/8oJ7YD2CObw5ahLxIPaYQDoKvy8vzuUE3fRdo/gnxNV44Mssh6Hw2cULMK3HxpwUkaEkylVFjfzQZd0lIWlsyI/xLf6ODwOVsJVg1qBsoMdXOkZDJBJRJ6w7GV3xiX9RK/LBn98W/1cSwdwF6CFG9gJ4Uwi3H7HQ9JJDZZBawjpHO723hR57dPze4/qmAzNd2yRoEcjGpPUiwykOp3mQRPH7axq6KxlUFdb97dim3Sic0f69gRsfQ6ohO0bq72591YaovS3zu1OK0BtuXE2MN3WecEd3FTXTp25tJlrtithBgJ1MFKiD3DMdFG9/NP4Vn5zyHE/Q2CVxG03PF2u3S9AsscjrsD5x7GWGAO+NJPPbJ02paY7l5o4FGxVykXqSQRivt/MuFhgVXDO5ChDunznWnf4nYYPSf1oq93+/zmlEU/UPPyVRwu7/4fqys5XuS9k+jWyWCkE/CpprWchUlWUyW/F1+nU83cRhutyHqFvAh/lqE3wpjzzOdBC4TWhiVsr6CHo/NmuquJN7ic2ntXJvFCw63o8MpzwcyLljybEi4qOCsWiS6Giw56COkmoSubIjAPTOVMZo7FuFGO//okwAA1dR8/rdlXdxUPLq+2jpmhI4KWC3cJ3erxbuvojyPEUhd82ALwU5TiMbbpyWU8lvhGQP+Nm1T9FOz/xgL/fD/JlojqAhc2sQAaukAUfhYi5+OY4DK6Yz4/iPfYOaPiTGTWgJ0mqHhHcF7/vNl/rMQSYbJiP/pjaUBgn2qOxYRdWQ9G3YA4ww2RH8raV3u9YvjIZw5cfSEmBrVs/FrUuH7kqP+phs+HPxAqsP7oMTmBdOUEhiMmNuhk6HKT2d1r5tRBZV5BPawRqEBSaYRDsTCyWjy07ykduOS2W+yOODreKGLGbiXLkdXaxH5+rOEVC4/yNF1VAKXqDVxi5uibltAPLJcTrb+pVuirNI0mx1jOga31WZxYEd/99EL4D8fLnB5+rXyc4Yqv+6aA8GRhPVvzKM5/wwgB6IAAAA" alt="克朗" width="16" height="16" class="roof-tok-ico" /></span>
-                  <span class="roof-chip yellow"><span class="roof-dot yellow"></span><strong>+1/+3/+6/+10</strong><img src="data:image/webp;base64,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" alt="皇冠" width="16" height="16" class="roof-tok-ico" /></span>
-                  <span id="room-group-hover-hint" class="roof-hover-hint"></span>
+                  <span class="roof-chip blue"><span class="roof-dot blue"></span><strong>+2/+5/+9/+15</strong><img src="data:image/webp;base64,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" alt="★" width="15" height="15" class="roof-tok-ico" /></span>
+                  <span class="roof-chip red"><span class="roof-dot red"></span><strong>+1/+3/+6/+10</strong><img src="data:image/webp;base64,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" alt="克朗" width="15" height="15" class="roof-tok-ico" /></span>
+                  <span class="roof-chip yellow"><span class="roof-dot yellow"></span><strong>+1/+3/+6/+10</strong><img src="data:image/webp;base64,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" alt="皇冠" width="15" height="15" class="roof-tok-ico" /></span>
                 </div>
               </div>
               <div id="hotel-building-wrapper" class="hotel-building-wrapper"></div>
@@ -10348,8 +11424,23 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         </section>
       </section>
 
-      <!-- 右欄：在職員工 / 手牌入場 / 營運紀錄 三分頁面板 ＋ 左側浮動員工詳情窗 -->
+      <!-- 右欄：頂部常駐可收合「皇室與政治速覽」＋ 下方三分頁職員／紀錄面板 ＋ 左側浮動詳情窗 -->
       <aside class="panel-col right-col">
+        <section id="right-royal-hud" class="board-card right-royal-hud" aria-label="皇室與政治速覽">
+          <div class="rrh-head">
+            <div class="rrh-head-left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e2c07d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 15l2-8 5 4 5-4 2 8H5z"/></svg>
+              <span class="rrh-title">皇室與政治</span>
+              <span id="rrh-collapsed-summary" class="rrh-collapsed-summary hidden"></span>
+            </div>
+            <button type="button" id="btn-toggle-royal-hud" class="rrh-toggle-btn" title="收合或展開皇室與政治速覽" aria-expanded="true">▴</button>
+          </div>
+          <div id="rrh-body" class="rrh-body">
+            <button type="button" id="rrh-emperor-block" class="rrh-emperor-block" title="點擊展開完整皇帝軌與三次評鑑詳情"></button>
+            <div id="rrh-politics-row" class="rrh-politics-row"></div>
+          </div>
+        </section>
+
         <section class="board-card staff-panel-card">
           <div class="card-header">
             <h2 id="staff-panel-title" class="panel-h2-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e2c07d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17a6 6 0 0 1 12 0"/><path d="M12 11V8M10 8h4"/><path d="M3 20h18"/></svg><span>飯店職員</span></h2>
@@ -10421,7 +11512,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       <div class="changelog-head">
         <div class="changelog-head-left">
           <div class="changelog-eyebrow">GRAND AUSTRIA HOTEL · PATCH NOTES</div>
-          <h2 class="changelog-title">📜 奧地利大飯店 · 歷代更新日誌</h2>
+          <h2 class="changelog-title">奧地利大飯店 · 歷代更新日誌</h2>
         </div>
         <button type="button" id="btn-close-changelog-x" class="changelog-close-x" aria-label="關閉更新日誌">✕</button>
       </div>
@@ -10433,12 +11524,31 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     </div>
   </div>
 
+  <!-- ==================== 維也納名望計分板彈窗（0–75） ==================== -->
+  <div id="vptrack-modal" class="vptrack-backdrop hidden" role="dialog" aria-modal="true" aria-label="維也納名望計分板">
+    <div class="vptrack-modal-card">
+      <div class="vptrack-head">
+        <div class="vptrack-head-left">
+          <div class="vptrack-eyebrow">GRAND AUSTRIA HOTEL · VICTORY POINT TRACK</div>
+          <h2 class="vptrack-title">維也納名望計分板（0–75 · 滿圈 +75★）</h2>
+        </div>
+        <button type="button" id="btn-close-vptrack-x" class="changelog-close-x" aria-label="關閉計分板">✕</button>
+      </div>
+      <div id="vptrack-board-wrap" class="vptrack-board-wrap"></div>
+      <div class="vptrack-foot">
+        <span class="changelog-foot-hint">按 ESC 或點擊背景即可關閉 · 棋子依即時總分自動進退並顯示超圈徽章</span>
+        <button type="button" id="btn-close-vptrack" class="btn btn-gold btn-sm">返回對局</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 互動彈窗容器 ==================== -->
   <div id="modal-backdrop" class="modal-backdrop hidden">
     <div id="modal-box" class="modal-box"></div>
   </div>
 
   <!-- ==================== 全螢幕非阻塞流光特效與動態互動層 ==================== -->
+  <div id="fx-stage" class="fx-stage" aria-hidden="true"></div>
   <div id="fx-overlay" class="fx-overlay" aria-hidden="true"></div>
   <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
@@ -11188,9 +12298,9 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       { id: 'P_A4', deck: '甲', title: '宏偉規模', desc: '酒店板圖至少有 12 塊客房板塊（已準備或已入住）', checkId: 'pol_rooms_12' }
     ],
     B: [
-      { id: 'P_B1', deck: '乙', title: '雙層滿堂', desc: '至少 2 層所有客房皆已入住', checkId: 'pol_2_rows_occ' },
-      { id: 'P_B2', deck: '乙', title: '雙柱擎天', desc: '至少 2 列所有客房皆已入住', checkId: 'pol_2_cols_occ' },
-      { id: 'P_B3', deck: '乙', title: '六區齊放', desc: '至少 6 個任意色區域全部已入住', checkId: 'pol_6_groups_done' },
+      { id: 'P_B1', deck: '乙', title: '雙層滿堂', desc: '至少 2 個樓層（整層 5 房橫排）皆已入住', checkId: 'pol_2_rows_occ' },
+      { id: 'P_B2', deck: '乙', title: '雙柱擎天', desc: '至少 2 條直行（從 1 樓至 4 樓整柱）客房皆已入住', checkId: 'pol_2_cols_occ' },
+      { id: 'P_B3', deck: '乙', title: '六區齊放', desc: '至少 6 個任意色相連區域全部已入住', checkId: 'pol_6_groups_done' },
       { id: 'P_B4', deck: '乙', title: '一色獨尊', desc: '至少有 1 種顏色的所有客房全部已入住', checkId: 'pol_all_one_color_occ' }
     ],
     C: [
@@ -11286,27 +12396,48 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     { color: '#2d7a4f', badge: '🟢', name: '翡翠綠' }
   ];
 
-  const GAME_VERSION = 'v2.1';
+  const GAME_VERSION = 'v2.3';
 
   const CHANGELOG = [
     {
-      version: 'v2.1',
-      title: '維也納大飯店主介面與操作體驗優化',
+      version: 'v2.3',
+      title: '右欄常駐皇室與政治速覽、開局首房規則校準',
       isLatest: true,
       items: [
-        '全新滿版油畫主介面登場：採「左選單・右畫景」深炭古銅金構圖，單機設定與線上大廳改為分層進入，畫面更開闊。',
-        '新增「更新日誌」視窗，點擊主選單或版本徽章即可隨時回顧歷代改版。',
-        '優化蛇形順位連兩動提示為不阻斷操作的頂部輕橫幅，並修正行動中途重複彈出提示與標題換行問題。'
+        '新增右欄頂部常駐「皇室與政治速覽」（支援一鍵收合），免開彈窗即一眼掌握皇室進度、下回考核與三項里程碑戰況。',
+        '校準開局籌備規則：首間準備客房鎖定由 1 樓左下角出發並相鄰擴展（含 AI 與一鍵推薦開局）。'
+      ]
+    },
+    {
+      version: 'v2.2',
+      title: '全操作動態回饋、環形計分軌與體驗打磨',
+      isLatest: false,
+      items: [
+        '全新操作回饋動畫系統：取餐點、上菜、金幣收支、準備客房亮燈、同色滿組掃光、賓客入住蓋印與里程碑達成皆具順暢軌跡與音效對拍（可於設定調整動畫速度）。',
+        '新增 0–75 環形名望計分軌與左側常駐微縮戰況跑道，即時掌握全場領先與超圈進度。',
+        '全面升級 12 項帝國政治里程碑，加入直觀飯店格陣與資源圖解，並消除樓層與直行描述歧義。',
+        '開局改採隨機決定玩家起始順位並依序配發資金；修復門童結算順序並於待辦列標示觸發來源。',
+        '優化滿組獎勵窄屏排版與咖啡座滿餐入住按鈕位置，不再遮擋賓客入住獎勵。'
+      ]
+    },
+    {
+      version: 'v2.1',
+      title: '維也納大飯店主介面與交響圓舞曲升級',
+      isLatest: false,
+      items: [
+        '全新電影海報式滿版油畫主介面登場：置中對稱構圖呈現 1908 維也納大飯店暮色，單機設定與線上大廳改為分層進入。',
+        '升級五聲部維也納交響圓舞曲合奏引擎，具備音樂廳殘響與終局第 6–7 回合衝刺變奏。',
+        '新增「更新日誌」視窗，優化蛇形順位連兩動頂部輕提示，並修正行動中途重複彈出提示問題。'
       ]
     },
     {
       version: 'v2.0',
-      title: '官方修訂版全卡池、晝夜圖板與盲抽儀式',
+      title: '全卡池平衡修訂、晝夜圖板與盲抽儀式',
       isLatest: false,
       items: [
-        '100% 校準實體最新平衡修訂版：完整收錄全部 48 張員工卡、56 張賓客卡、12 張目標卡與 12 塊皇室板塊。',
-        '修正夜晚標準對稱圖板與白天 A／B／C／D 不對稱圖板配置，屋頂藝術家滿組獎勵同步為 +1 / +3 / +6 / +10 皇室步。',
-        '新增開局目標卡與皇室板塊洗牌翻牌儀式、官方 A/B/C/D 起始員工暗牌盲抽翻開流程，以及對局中街道補位與抽牌飛行動畫。'
+        '完整收錄全部 48 張員工卡、56 張賓客卡、12 張目標卡與 12 塊皇室板塊，全面對齊最新平衡修訂規則。',
+        '確立夜晚標準對稱圖板與白天 A／B／C／D 不對稱圖板配置，屋頂藝術家滿組獎勵同步為 +1 / +3 / +6 / +10 皇室步。',
+        '新增開局目標卡與皇室板塊洗牌翻牌儀式、A/B/C/D 起始員工暗牌盲抽翻開流程，以及對局中街道補位與抽牌飛行動畫。'
       ]
     },
     {
@@ -12786,12 +13917,17 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     }
 
     initGame(config) {
-      const playerConfigs = (config && config.players && config.players.length >= 2)
+      const rawPlayerConfigs = (config && config.players && config.players.length >= 2)
         ? config.players.slice(0, 4)
         : [
             { name: '維也納店長（你）', isAI: false, difficulty: 'normal' },
             { name: D.AI_PROFILES[0].name, isAI: true, difficulty: 'normal' }
           ];
+
+      // 官方規則：每局開局以 Fisher-Yates 洗牌隨機決定 1～N 號順位，再依最終順位配發起始資金 10/11/12/13 克朗
+      const playerConfigs = (config && config.preserveOrder === true)
+        ? rawPlayerConfigs.slice()
+        : shuffle(rawPlayerConfigs);
 
       const numPlayers = playerConfigs.length;
       const diceCount = numPlayers === 2 ? 10 : (numPlayers === 3 ? 12 : 14);
@@ -12867,11 +14003,12 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           name: pc.name,
           isAI: Boolean(pc.isAI),
           difficulty: pc.difficulty || 'normal',
+          clientToken: pc.clientToken || null,
           avatar: pc.avatar || (pc.isAI ? D.AI_PROFILES[idx % D.AI_PROFILES.length].avatar : '🎩'),
           color: palette.color,
           badge: palette.badge,
           vp: 0,
-          krone: 10,
+          krone: 10 + idx, // 依隨機順位後順序配發官方起始資金：10 / 11 / 12 / 13 克朗
           emperor: 0,
           kitchen: { strudel: 1, cake: 1, wine: 1, coffee: 1 },
           cafe: [null, null, null],
@@ -12931,7 +14068,10 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       this.undoStack = [];
 
       const modeLabel = staffDealMode === 'sets_abcd' ? '官方 A/B/C/D 套組選疊' : '全部 48 張混洗發牌';
+      const rankIcons = ['①', '②', '③', '④'];
+      const orderStr = players.map((p, i) => `${rankIcons[i] || (i + 1)} ${p.badge}${p.name}（${p.krone}克朗）`).join(' → ');
       this.log(`🎩 歡迎來到維也納！《奧地利大飯店》${numPlayers} 人局開幕（${modeLabel} · 56 張賓客卡、48 張員工卡）。`, 'important');
+      this.log(`🎲 本局隨機順位：${orderStr}`, 'important');
 
       if (initPhase === 'staff_set_draft') {
         this.log('🃏 進入【官方起始員工暗牌盲選階段】：4 疊 A/B/C/D 套組已反轉洗亂，請依順位各自盲選 1 疊（6 張）。', 'info');
@@ -13141,7 +14281,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         free: false,
         maxRow: 3,
         isInitialSetup: true,
-        source: '起始飯店設置（首間可選 1 樓任一客房，後續須上下左右相鄰，最多準備 3 間）'
+        source: '起始飯店設置（首間必選 1 樓左下角，後續須上下左右相鄰，最多準備 3 間）'
       }];
     }
 
@@ -13564,7 +14704,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
     /**
      * 查詢合法可準備客房：
-     * - 首間客房可選 1 樓任意 1 間（row === 0, col 0..4）；
+     * - 首間客房必選 1 樓左下角（row === 0, col === 0）；
      * - 後續客房須與已準備／已入住客房上下左右相鄰，且符合樓層上限 maxRow（例如 #49 雕塑家、皇室 B4 限 1–2 樓）。
      */
     getValidPrepRooms(player, extraDiscount = 0, isFree = false, maxRow = 3) {
@@ -13583,11 +14723,9 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
       const valid = [];
       if (!anyBuilt) {
-        for (let c = 0; c < 5; c++) {
-          const cost = this.getRoomPrepCost(player, 0, extraDiscount, isFree, rooms[0][c].color);
-          if (player.krone >= cost) {
-            valid.push({ row: 0, col: c, cost });
-          }
+        const cost = this.getRoomPrepCost(player, 0, extraDiscount, isFree, rooms[0][0].color);
+        if (player.krone >= cost) {
+          valid.push({ row: 0, col: 0, cost });
         }
         return valid;
       }
@@ -13617,7 +14755,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     }
 
     /**
-     * 依當前圖板 1 樓與相鄰規則動態挑選「推薦開局 3 房」（免寫死座標，相容全 5 塊晝夜圖板）
+     * 由 1 樓左下角出發依相鄰規則動態挑選「推薦開局 3 房」（相容全 5 塊晝夜圖板）
      */
     getRecommendedInitialRooms(player, maxCount = 3) {
       if (!player || !player.hotel) return [];
@@ -14716,7 +15854,8 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         case 'imm_flip_2_rooms': {
           const hasPrepared = player.hotel.rooms.some(rw => rw.some(rm => rm.status === 'prepared'));
           if (hasPrepared) {
-            this.state.pendingQueue.push({
+            // 使用 unshift 插入待辦佇列最前端：即使透過【領主】等連攜賓客聘用門童，仍立即優先結算門童翻房，絕不與領主後續準備客房混淆
+            this.state.pendingQueue.unshift({
               type: 'flipPreparedRooms',
               playerId: player.id,
               maxCount: 2,
@@ -14724,7 +15863,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
               source: `⚡【${card.name}】立即將最多 2 間已準備客房翻轉至已入住面`
             });
           } else {
-            this.log(`⚡ 【${card.name}】目前無已準備空房可供翻轉入住。`);
+            this.log(`⚡ 【${card.name}】目前場上無已準備客房可供翻轉入住，效果結束。`);
           }
           break;
         }
@@ -14746,7 +15885,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             this._checkFloorManager4OrderBonus(player, targetGuest);
             this.log(`⚡ 【${card.name}】直接從供應堆補滿了【${targetGuest.name}】的全部點餐需求！`, 'success');
           } else {
-            this.state.pendingQueue.push({
+            this.state.pendingQueue.unshift({
               type: 'porterPickGuest',
               playerId: player.id,
               source: `⚡【${card.name}】請選擇 1 位咖啡座賓客，直接免費補滿全部點餐需求`
@@ -14951,7 +16090,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
               free: Boolean(reward.free),
               maxRow,
               isInitialSetup: false,
-              source: `【${guestName}】入住獎勵：${discNote}準備最多 ${reward.count || 1} 間客房${floorNote}`
+              source: `👑【${guestName}】入住獎勵：${discNote}準備最多 ${reward.count || 1} 間客房${floorNote}`
             });
           } else {
             this.log(`🎁 【${guestName}】入住獎勵：目前無符合條件的可準備客房。`);
@@ -17053,6 +18192,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         case 'GAME_START':
           if (!this.isHost) {
             this.lobbyState.gameStarted = true;
+            this.syncSeatIdsFromEngineState(msg.state);
             if (this.onGameStart) this.onGameStart(msg.state, this.mySeatId);
           }
           break;
@@ -17179,8 +18319,27 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       }
     }
 
+    syncSeatIdsFromEngineState(engineState) {
+      if (!engineState || !Array.isArray(engineState.players)) return;
+      const myPlayer = engineState.players.find(p => p && p.clientToken && p.clientToken === this.clientToken);
+      if (myPlayer && typeof myPlayer.id === 'number') {
+        this.mySeatId = myPlayer.id;
+      }
+      if (this.lobbyState && Array.isArray(this.lobbyState.seats)) {
+        engineState.players.forEach((p, idx) => {
+          if (this.lobbyState.seats[idx]) {
+            this.lobbyState.seats[idx].seatId = idx;
+            this.lobbyState.seats[idx].name = p.name;
+            this.lobbyState.seats[idx].isAI = Boolean(p.isAI);
+            this.lobbyState.seats[idx].clientToken = p.clientToken || null;
+          }
+        });
+      }
+    }
+
     broadcastGameStart(engineState) {
       if (!this.isHost) return;
+      this.syncSeatIdsFromEngineState(engineState);
       this.lobbyState.gameStarted = true;
       this._sendRaw({
         type: 'GAME_START',
@@ -18731,19 +19890,26 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     _lastSettledCounts: null,
     _pendingChargePower: 1.0,
 
+    _isOff() {
+      return !this.enabled || Boolean(global.GAH_SETTINGS && global.GAH_SETTINGS.animPace === 'off');
+    },
+
     _isFast() {
       return Boolean(global.GAH_SETTINGS && global.GAH_SETTINGS.animPace === 'fast');
     },
 
     _isReduced() {
-      return typeof window !== 'undefined' &&
+      return this._isOff() || (
+        typeof window !== 'undefined' &&
         typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
     },
 
     _scaleDur(ms) {
+      if (this._isOff()) return 0;
       if (this._isReduced()) return Math.min(80, ms);
-      return this._isFast() ? Math.max(90, Math.round(ms * 0.46)) : ms;
+      return this._isFast() ? Math.max(85, Math.round(ms * 0.48)) : ms;
     },
 
     _trackTimer(fn, delayMs) {
@@ -18782,16 +19948,28 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       this._timers.forEach(id => clearTimeout(id));
       this._timers.clear();
       this.stopDiceTray();
-      const ov = document.getElementById('fx-overlay');
-      if (ov) ov.innerHTML = '';
+      ['fx-stage', 'fx-overlay'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '';
+      });
       const legacy = document.getElementById('fx-layer');
       if (legacy) {
-        legacy.querySelectorAll('.fx-flying-token, .fx-sparkle, .fx-shockwave, .fx-float-text, .fx-center-banner, .fx-hotel-banner').forEach(el => el.remove());
+        legacy.querySelectorAll('.fx-flying-token, .fx-sparkle, .fx-shockwave, .fx-float-text, .fx-center-banner, .fx-hotel-banner, .fx-ribbon-banner, .fx-politics-stamp-banner, .fx-opp-micro-toast, .fx-checkin-seal').forEach(el => el.remove());
       }
     },
 
     _layer() {
-      return document.getElementById('fx-overlay') || document.getElementById('fx-layer');
+      return document.getElementById('fx-stage') || document.getElementById('fx-overlay') || document.getElementById('fx-layer');
+    },
+
+    _tokenVisualHTML(kind, key, size = 22) {
+      const ART = global.GAH_ART;
+      if (ART) {
+        if (kind === 'food' && typeof ART.foodIcon === 'function') return ART.foodIcon(key, size);
+        if (kind === 'token' && typeof ART.tokenIcon === 'function') return ART.tokenIcon(key, size);
+      }
+      if (kind === 'food' && D && D.RESOURCES && D.RESOURCES[key]) return D.RESOURCES[key].emoji;
+      return key === 'krone' ? '🪙' : (key === 'emperor' ? '👑' : (key === 'vp' ? '★' : '✦'));
     },
 
     _stageLayer() {
@@ -18973,7 +20151,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
      */
     floatText(pt, text, styleClass = '', delay = 0) {
       const layer = this._layer();
-      if (!this.enabled || !layer || !pt) return;
+      if (this._isOff() || !layer || !pt) return;
       const run = () => {
         const el = document.createElement('div');
         el.className = `fx-float-text fx-serif ${styleClass}`.trim();
@@ -18983,8 +20161,54 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         layer.appendChild(el);
         this._trackTimer(() => { if (el.parentNode) el.remove(); }, this._scaleDur(1150) + 80);
       };
-      if (delay > 0) this._trackTimer(run, delay);
+      if (delay > 0) this._trackTimer(run, this._scaleDur(delay));
       else run();
+    },
+
+    /**
+     * 盤面中上方精巧非阻斷橫幅（滿組完成 1.8s / 政治印章 2.0s / 對手軌跡 1.4s）
+     */
+    showTopRibbon(text, opts = {}) {
+      const layer = this._layer();
+      if (this._isOff() || !layer || !text) return;
+      const kind = opts.kind || 'ribbon'; // 'ribbon' | 'politics' | 'opponent'
+      const cls = kind === 'politics'
+        ? 'fx-politics-stamp-banner'
+        : (kind === 'opponent' ? 'fx-opp-micro-toast' : 'fx-ribbon-banner');
+      layer.querySelectorAll(`.${cls}`).forEach(n => n.remove());
+      const el = document.createElement('div');
+      el.className = `${cls} ${opts.extraClass || ''}`.trim();
+      if (opts.sealLabel) {
+        el.innerHTML = `<span class="fx-seal-pill">${opts.sealLabel}</span><span class="fx-ribbon-txt">${text}</span>`;
+      } else if (opts.dotColor) {
+        el.innerHTML = `<span class="fx-opp-dot" style="background:${opts.dotColor};"></span><span class="fx-ribbon-txt">${text}</span>`;
+      } else {
+        el.textContent = text;
+      }
+      layer.appendChild(el);
+      const baseMs = opts.duration || (kind === 'politics' ? 2000 : (kind === 'opponent' ? 1400 : 1800));
+      const dur = this._scaleDur(baseMs);
+      this._trackTimer(() => {
+        if (el.parentNode) el.classList.add('is-fading');
+      }, Math.max(120, dur - 240));
+      this._trackTimer(() => {
+        if (el.parentNode) el.remove();
+      }, dur + 80);
+    },
+
+    /**
+     * 客房入住古銅金印記微縮蓋印（落於目標房格中央）
+     */
+    stampCheckInSeal(pt) {
+      const layer = this._layer();
+      if (this._isOff() || !layer || !pt) return;
+      const seal = document.createElement('div');
+      seal.className = 'fx-checkin-seal';
+      seal.style.left = `${pt.x}px`;
+      seal.style.top = `${pt.y}px`;
+      seal.textContent = '入住';
+      layer.appendChild(seal);
+      this._trackTimer(() => { if (seal.parentNode) seal.remove(); }, this._scaleDur(950) + 60);
     },
 
     /**
@@ -18992,7 +20216,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
      */
     centerBanner(text, anchorSelector = null) {
       const layer = this._layer();
-      if (!this.enabled || !layer) return;
+      if (this._isOff() || !layer) return;
       layer.querySelectorAll('.fx-center-banner, .fx-hotel-banner').forEach(n => n.remove());
       const el = document.createElement('div');
       const pt = anchorSelector ? this._centerOf(anchorSelector) : null;
@@ -19005,7 +20229,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       }
       el.textContent = text;
       layer.appendChild(el);
-      const showMs = this._isFast() ? 600 : 1400;
+      const showMs = this._scaleDur(1800);
       this._trackTimer(() => { if (el.parentNode) el.remove(); }, showMs);
     },
 
@@ -19301,7 +20525,12 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
      */
     _playDiceRollStage(ev) {
       const overlay = document.getElementById('dice-tray-overlay');
-      if (!this.enabled || !overlay) return;
+      if (this._isOff() || !overlay) {
+        const closedCb = typeof this.onDiceTrayClosed === 'function' ? this.onDiceTrayClosed : null;
+        this.onDiceTrayClosed = null;
+        if (closedCb) this._trackTimer(closedCb, 16);
+        return;
+      }
 
       const chargePower = this._pendingChargePower || 1.0;
       this._pendingChargePower = 1.0;
@@ -19732,10 +20961,19 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     /**
      * 批次播放引擎產生的所有動畫事件（含連鎖反應遞進節奏與 comboStep 升調音效）
      */
-    playEvents(events, viewedPlayerId) {
-      if (!this.enabled || !Array.isArray(events) || events.length === 0) return;
+    playEvents(events, viewedPlayerId, stateCtx = null) {
+      if (!Array.isArray(events) || events.length === 0) return;
+      if (this._isOff()) {
+        // 動畫關閉時若有擲骰結算回呼，立即安全放行不阻塞流程
+        if (events.some(e => e.type === 'rollDice') && typeof this.onDiceTrayClosed === 'function') {
+          const cb = this.onDiceTrayClosed;
+          this.onDiceTrayClosed = null;
+          this._trackTimer(cb, 16);
+        }
+        return;
+      }
 
-      const comboStepGap = this._isFast() ? 90 : 220;
+      const comboStepGap = this._isFast() ? 85 : 180;
       let comboIdx = 0;
       const scheduleComboReward = (fn) => {
         const idx = comboIdx++;
@@ -19750,6 +20988,9 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         else run();
       };
 
+      const viewedP = stateCtx && stateCtx.players ? stateCtx.players[viewedPlayerId] : null;
+      let lastActionFace = null;
+
       events.forEach(ev => {
         switch (ev.type) {
           case 'rollDice': {
@@ -19760,29 +21001,35 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           case 'trashDie': {
             const from = this._centerOf('#action-spaces-grid');
             const to = this._centerOf('#trash-dice-badge');
-            this.flyArc(from, to, '🎲➡️🗑️', {
-              duration: 440,
+            this.flyArc(from, to, '🎲', {
+              duration: 360,
               onArrive: () => {
-                this._retriggerClass('#trash-dice-badge', 'trash-shake-anim', 650);
+                this._retriggerClass('#trash-dice-badge', 'trash-shake-anim', 600);
               }
             });
             break;
           }
 
           case 'draftDie': {
+            lastActionFace = ev.dieFace;
             const diceIcons = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-            const from = this._centerOf(`[data-action-face="${ev.dieFace}"]`);
+            const actionSel = `[data-action-face="${ev.dieFace}"]`;
+            const from = this._centerOf(actionSel);
             const to = this._centerOf(`[data-slot-idx="${ev.slotIndex}"]`) || this._centerOf(`[data-player-score="${ev.playerId}"]`);
+            this._retriggerClass(actionSel, 'fx-action-punch', 440);
+            if (ev.playerId !== viewedPlayerId) {
+              this._retriggerClass(actionSel, 'fx-opp-action-glow', 1100);
+            }
             this.shockwave(from);
-            this.flyArc(from, to, `${diceIcons[ev.dieFace]} 強度${ev.strength}`, {
-              duration: 460,
+            this.flyArc(from, to, `${diceIcons[ev.dieFace]} ×${ev.strength}`, {
+              duration: 340,
               onArrive: () => {
-                this.burstSparkles(to, 10);
+                this.burstSparkles(to, 8);
               }
             });
             if (ev.extraCost > 0) {
               const pPt = this._centerOf(`[data-player-score="${ev.playerId}"]`);
-              scheduleComboReward(() => this.floatText(pPt, `-${ev.extraCost} 💰`, 'fx-neg'));
+              scheduleComboReward(() => this.floatText(pPt, `-${ev.extraCost}`, 'fx-neg'));
             }
             break;
           }
@@ -19798,12 +21045,12 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             if (isViewed) {
               this._retriggerClass(`[data-cafe-table="${ev.tableIndex}"] .guest-card`, 'seat-appear-anim', 520);
             }
-            this.flyArc(from, to, `${ev.guestEmoji} ${ev.guestName}`, {
-              duration: 480,
+            this.flyArc(from, to, `${ev.guestName || '賓客'}`, {
+              duration: 360,
               onArrive: () => {
-                this.burstSparkles(to, 10, ['#fae082', '#379660', '#ffffff']);
+                this.burstSparkles(to, 9, ['#fae082', '#379660', '#ffffff']);
                 if (ev.cost > 0) {
-                  this.floatText(to, `-${ev.cost} 💰`, 'fx-neg');
+                  this.floatText(to, `-${ev.cost}`, 'fx-neg');
                 }
               }
             });
@@ -19815,16 +21062,29 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             if (ev.fromSource && ev.fromSource.startsWith('action_')) {
               const face = ev.fromSource.split('_')[1];
               fromSelector = `[data-action-face="${face}"]`;
+              this._retriggerClass(fromSelector, 'fx-action-punch', 420);
             } else if (ev.fromSource === 'supply') {
               fromSelector = '#staff-cards-container';
             } else if (document.querySelector('.kitchen-box .pending-food-tray')) {
               fromSelector = '.kitchen-box .pending-food-tray';
             }
-            const from = this._centerOf(fromSelector) || this._centerOf('#kitchen-tokens') || this._centerOf('#action-spaces-grid');
             const isViewed = ev.playerId === viewedPlayerId;
 
+            // 統計各廚房格實際落位增量，最後一顆落位時浮出暖金 +N
+            const kitchenTotals = {};
+            const cafeTablesTouched = new Set();
+            ev.deliveries.forEach(d => {
+              if (d.target !== 'cafe') kitchenTotals[d.res] = (kitchenTotals[d.res] || 0) + 1;
+              else if (typeof d.tableIndex === 'number') cafeTablesTouched.add(d.tableIndex);
+            });
+            const kitchenSeen = {};
+
             ev.deliveries.forEach((d, idx) => {
-              const emoji = D.RESOURCES[d.res] ? D.RESOURCES[d.res].emoji : '🍽️';
+              const itemFromSel = (d.target === 'cafe' && ev.fromSource === 'kitchen')
+                ? `[data-kitchen-res="${d.res}"]`
+                : fromSelector;
+              const from = this._centerOf(itemFromSel) || this._centerOf('#kitchen-tokens') || this._centerOf('#action-spaces-grid');
+              const foodHtml = this._tokenVisualHTML('food', d.res, 22);
               let to = null;
               let targetSelector = null;
               if (isViewed) {
@@ -19839,16 +21099,29 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
                 to = this._centerOf(`[data-player-score="${ev.playerId}"]`);
               }
 
-              this.flyArc(from, to, emoji, {
-                delay: idx * 80,
-                duration: 430,
-                arcHeight: 46,
-                tokenClass: 'fx-dish-orb',
+              if (d.target !== 'cafe') kitchenSeen[d.res] = (kitchenSeen[d.res] || 0) + 1;
+              const isLastForKitchenRes = d.target !== 'cafe' && kitchenSeen[d.res] === kitchenTotals[d.res];
+
+              this.flyArc(from, to, foodHtml, {
+                delay: idx * 65,
+                duration: 320,
+                arcHeight: 42,
+                tokenClass: 'fx-dish-orb fx-painted-orb',
                 onArrive: () => {
                   if (isViewed && targetSelector) {
-                    this._retriggerClass(targetSelector, d.target === 'cafe' ? 'slot-pop-anim fx-warm-halo' : 'bump-anim', 560);
+                    this._retriggerClass(targetSelector, d.target === 'cafe' ? 'slot-pop-anim fx-warm-halo' : 'bump-anim', 520);
                   }
-                  this.burstSparkles(to, 7, ['#fff9e6', '#fae082', '#82e6ad']);
+                  if (isViewed && isLastForKitchenRes && to) {
+                    this.floatText(to, `+${kitchenTotals[d.res]}`, 'fx-gold');
+                  }
+                  if (isViewed && d.target === 'cafe' && viewedP && viewedP.cafe && viewedP.cafe[d.tableIndex]) {
+                    const g = viewedP.cafe[d.tableIndex];
+                    const allFilled = Array.isArray(g.orders) && g.orders.every((o, oi) => g.filled && g.filled[oi]);
+                    if (allFilled) {
+                      this._retriggerClass(`[data-cafe-table="${d.tableIndex}"] .cafe-card`, 'fx-cafe-complete-sweep', 900);
+                    }
+                  }
+                  this.burstSparkles(to, 6, ['#fff9e6', '#fae082', '#82e6ad']);
                 }
               });
             });
@@ -19859,7 +21132,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             const isViewed = ev.playerId === viewedPlayerId;
             const roomSel = `[data-room-cell="${ev.row}-${ev.col}"]`;
             if (isViewed) {
-              this._retriggerClass(roomSel, 'room-prep-anim', 680);
+              this._retriggerClass(roomSel, 'room-prep-anim fx-room-lamp-stamp', 760);
               const pt = this._centerOf(roomSel);
               this.shockwave(pt);
               this.burstSparkles(pt, 10, ['#f7de9c', '#fae082', '#ffffff']);
@@ -19881,41 +21154,54 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             if (isViewed) {
               const from = this._centerOf(`[data-cafe-table="${ev.tableIndex}"]`) || this._centerOf('#cafe-tables-row');
               const to = this._centerOf(roomSel);
-              this.flyArc(from, to, `${ev.guestEmoji} ✨`, {
-                duration: 480,
-                arcHeight: 62,
+              const badgeHtml = `<span class="fx-guest-fly-pill">${ev.guestName ? ev.guestName.slice(0, 3) : '貴賓'}</span>`;
+              this.flyArc(from, to, badgeHtml, {
+                duration: 320,
+                arcHeight: 54,
                 tokenClass: 'fx-checkin-orb',
                 onArrive: () => {
+                  if (global.GAH_Audio && typeof global.GAH_Audio.roomKey === 'function') {
+                    global.GAH_Audio.roomKey();
+                  }
                   this._retriggerClass(roomSel, 'room-lightup-anim', 860);
+                  this.stampCheckInSeal(to);
                   this.shockwave(to);
                   this.burstSparkles(to, 16, ['#fff6d2', '#f7de9c', '#e2b857', '#ffffff']);
-                  scheduleComboReward(() => this.floatText(to, `+${ev.vp} ★`, 'fx-vp'));
+                  if (ev.vp > 0) {
+                    scheduleComboReward(() => this.floatText(to, `+${ev.vp} ★`, 'fx-vp'));
+                  }
+                  if (ev.rewardText) {
+                    const shortRew = String(ev.rewardText).slice(0, 14);
+                    scheduleComboReward(() => this.floatText({ x: to.x, y: to.y - 16 }, shortRew, 'fx-gold'));
+                  }
                 }
               });
             } else {
               const pPt = this._centerOf(`[data-player-score="${ev.playerId}"]`);
               this.burstSparkles(pPt, 10);
-              scheduleComboReward(() => this.floatText(pPt, `🛎️ +${ev.vp} ★`, 'fx-vp'));
+              if (ev.vp > 0) {
+                scheduleComboReward(() => this.floatText(pPt, `+${ev.vp} ★`, 'fx-vp'));
+              }
             }
             break;
           }
 
           case 'groupComplete': {
-            const unit = ev.color === 'blue' ? '★' : (ev.color === 'red' ? '💰' : '👑');
+            const unit = ev.color === 'blue' ? '★' : (ev.color === 'red' ? ' 克朗' : ' 皇室步');
             const cLabel = ev.color === 'blue' ? '貴族' : (ev.color === 'red' ? '市民' : '藝術');
             const cnSize = ['', '單間', '雙連', '三連', '四連'][ev.size] || `${ev.size}連`;
-            const bannerText = `✦ ${cLabel}${cnSize}套房達成 · +${ev.bonusAmount}${unit} ✦`;
+            const bannerText = `${cLabel}${cnSize}同色滿組達成 · +${ev.bonusAmount}${unit}`;
             scheduleComboReward(() => {
-              this.centerBanner(bannerText, ev.playerId === viewedPlayerId ? '#hotel-building-wrapper' : null);
+              this.showTopRibbon(bannerText, { kind: 'ribbon', sealLabel: '滿組獎勵', duration: 1800 });
             });
 
             if (ev.playerId === viewedPlayerId && Array.isArray(ev.cells)) {
               ev.cells.forEach((cell, idx) => {
                 const sel = `[data-room-cell="${cell.row}-${cell.col}"]`;
                 this._trackTimer(() => {
-                  this._retriggerClass(sel, 'group-ripple-gold', 1100);
-                  this.burstSparkles(this._centerOf(sel), 12, ['#fff8dc', '#f7de9c', '#d8a828']);
-                }, idx * (this._isFast() ? 45 : 85));
+                  this._retriggerClass(sel, 'group-ripple-gold fx-group-gold-sweep', 1100);
+                  this.burstSparkles(this._centerOf(sel), 10, ['#fff8dc', '#f7de9c', '#d8a828']);
+                }, idx * (this._isFast() ? 40 : 80));
               });
             }
             break;
@@ -19925,27 +21211,41 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             const to = this._centerOf(`[data-emp-step="${ev.newPos}"]`) || this._centerOf('#btn-top-emperor');
             const from = this._centerOf(`[data-player-score="${ev.playerId}"]`) || to;
             if (ev.steps > 0) {
+              const crownHtml = this._tokenVisualHTML('token', 'emperor', 20);
+              const crossedThreshold = (ev.oldPos < 3 && ev.newPos >= 3) || (ev.oldPos < 5 && ev.newPos >= 5) || (ev.oldPos < 7 && ev.newPos >= 7);
               scheduleComboReward(() => {
-                this.flyArc(from, to, `👑 +${ev.steps}`, {
-                  duration: 440,
+                this.flyArc(from, to, `${crownHtml}<span class="fx-orb-num">+${ev.steps}</span>`, {
+                  duration: 360,
+                  tokenClass: 'fx-painted-orb',
                   onArrive: () => {
-                    this._retriggerClass('#btn-top-emperor', 'emp-pulse', 800);
-                    this.floatText(to, `+${ev.steps} 👑`, 'fx-emp');
-                    this.burstSparkles(to, 10, ['#fae082', '#d8b243', '#ffffff']);
+                    this._retriggerClass('#btn-top-emperor', crossedThreshold ? 'emp-pulse fx-emp-threshold-flash' : 'emp-pulse', 850);
+                    this.floatText(to, `+${ev.steps} 皇室步`, 'fx-emp');
+                    this.burstSparkles(to, crossedThreshold ? 14 : 8, ['#fae082', '#d8b243', '#ffffff']);
                   }
                 });
               });
             } else if (to) {
-              this._retriggerClass(`[data-emp-step="${ev.newPos}"]`, 'emp-pulse', 800);
+              this._retriggerClass('#btn-top-emperor', 'emp-pulse', 700);
             }
             break;
           }
 
           case 'kroneChange': {
             const pt = this._centerOf(`[data-player-score="${ev.playerId}"]`);
-            if (ev.delta !== 0) {
+            if (ev.delta !== 0 && pt) {
+              const srcPt = this._centerOf(lastActionFace ? `[data-action-face="${lastActionFace}"]` : '[data-action-face="4"]') || pt;
+              const coinHtml = this._tokenVisualHTML('token', 'krone', 19);
               scheduleComboReward(() => {
-                this.floatText(pt, `${ev.delta > 0 ? '+' : ''}${ev.delta} 💰`, ev.delta > 0 ? 'fx-gold' : 'fx-neg');
+                if (ev.delta > 0 && srcPt && Math.hypot(srcPt.x - pt.x, srcPt.y - pt.y) > 30) {
+                  this.flyArc(srcPt, pt, coinHtml, {
+                    duration: 300,
+                    arcHeight: 34,
+                    tokenClass: 'fx-painted-orb',
+                    onArrive: () => this.floatText(pt, `+${ev.delta}`, 'fx-gold')
+                  });
+                } else {
+                  this.floatText(pt, `${ev.delta > 0 ? '+' : ''}${ev.delta}`, ev.delta > 0 ? 'fx-gold' : 'fx-neg');
+                }
               });
             }
             break;
@@ -19957,13 +21257,15 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             const to = isViewed
               ? (this._centerOf('#staff-cards-container') || this._centerOf(`[data-player-score="${ev.playerId}"]`))
               : this._centerOf(`[data-player-score="${ev.playerId}"]`);
-            this.flyArc(from, to, `👔 ${ev.emoji} ${ev.staffName}`, {
-              duration: 480,
+            const staffHtml = this._tokenVisualHTML('token', 'staff', 20);
+            this.flyArc(from, to, `${staffHtml}<span>${ev.staffName || '職員'}</span>`, {
+              duration: 380,
+              tokenClass: 'fx-painted-orb',
               onArrive: () => {
-                this.burstSparkles(to, 12);
-                const cards = document.querySelectorAll('#staff-cards-container .staff-card-item');
+                this.burstSparkles(to, 11);
+                const cards = document.querySelectorAll('#staff-cards-container .staff-card-item, #staff-cards-container .staff-plate');
                 if (isViewed && cards.length > 0) {
-                  this._retriggerClass(cards[cards.length - 1], 'staff-stamp-anim', 600);
+                  this._retriggerClass(cards[cards.length - 1], 'staff-stamp-anim fx-staff-hire-sweep', 780);
                 }
               }
             });
@@ -19972,7 +21274,6 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
           case 'refillStreet': {
             const removedIdx = typeof ev.removedIndex === 'number' ? ev.removedIndex : 0;
-            // 留存賓客平滑向左補位（索引 removedIdx .. 3）
             for (let i = removedIdx; i < 4; i++) {
               this._retriggerClass(`[data-street-idx="${i}"]`, 'street-shift-anim', 380);
             }
@@ -20037,11 +21338,24 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           case 'claimPolitics': {
             const from = this._centerOf(`[data-politics-id="${ev.politicsId}"]`) || this._centerOf('#btn-top-politics');
             const to = this._centerOf(`[data-player-score="${ev.playerId}"]`);
+            const tierCls = ev.vp >= 15 ? 'tier-gold' : (ev.vp >= 10 ? 'tier-silver' : 'tier-bronze');
+            const tierLabel = ev.vp >= 15 ? '金印里程碑' : (ev.vp >= 10 ? '銀印里程碑' : '銅印里程碑');
             scheduleComboReward(() => {
+              if (global.GAH_Audio) {
+                if (ev.vp >= 15 && typeof global.GAH_Audio.fanfare === 'function') global.GAH_Audio.fanfare();
+                else if (typeof global.GAH_Audio.bell === 'function') global.GAH_Audio.bell();
+              }
               this.burstSparkles(from, 16);
-              this.centerBanner(`✦ 達成帝國政治【${ev.title}】· +${ev.vp}★ ✦`);
-              this.flyArc(from, to, `🏛️ +${ev.vp} ★`, {
-                duration: 500,
+              this.showTopRibbon(`達成帝國政治【${ev.title}】· +${ev.vp}★`, {
+                kind: 'politics',
+                sealLabel: tierLabel,
+                extraClass: tierCls,
+                duration: 2000
+              });
+              const starHtml = this._tokenVisualHTML('token', 'vp', 20);
+              this.flyArc(from, to, `${starHtml}<span class="fx-orb-num">+${ev.vp}</span>`, {
+                duration: 420,
+                tokenClass: 'fx-painted-orb',
                 onArrive: () => {
                   this.floatText(to, `+${ev.vp} ★`, 'fx-vp');
                 }
@@ -20051,6 +21365,83 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           }
         }
       });
+    },
+
+    /**
+     * 前後 UI 狀態比對補完引擎（確保單機、AI、線上對局皆能穩定觸發分數／皇室軌／微縮棋子脈衝／滿餐掃光與對手軌跡提示）
+     */
+    playStateDiff(prevSnap, nextSnap, ctx = {}) {
+      if (this._isOff() || !prevSnap || !nextSnap || !Array.isArray(nextSnap.players)) return;
+      const handled = ctx.handledTypes || new Set();
+      const viewedId = typeof ctx.viewedPlayerId === 'number' ? ctx.viewedPlayerId : 0;
+
+      nextSnap.players.forEach((np, idx) => {
+        const pp = prevSnap.players[idx];
+        if (!pp) return;
+
+        // 1. 名望分數變動：浮現 +X★ 並讓左下微縮環形計分軌對應棋子亮起柔金脈衝
+        const vpDelta = (np.vp || 0) - (pp.vp || 0);
+        if (vpDelta !== 0) {
+          const scorePt = this._centerOf(`[data-player-score="${np.id}"]`);
+          if (scorePt && !handled.has('checkIn_vp_' + np.id)) {
+            this.floatText(scorePt, `${vpDelta > 0 ? '+' : ''}${vpDelta} ★`, vpDelta > 0 ? 'fx-vp' : 'fx-neg');
+          }
+          const miniPawn = document.querySelector(`#vp-mini-loop-track [data-vp-pawn="${np.id}"]`);
+          if (miniPawn) {
+            this._retriggerClass(miniPawn, 'fx-vp-pawn-pulse', 900);
+          }
+        }
+
+        // 2. 克朗變動補完（若未經 kroneChange 事件觸發，例如線上同步或特殊員工）
+        const kDelta = (np.krone || 0) - (pp.krone || 0);
+        if (kDelta !== 0 && !handled.has('kroneChange')) {
+          const scorePt = this._centerOf(`[data-player-score="${np.id}"]`);
+          if (scorePt) {
+            this.floatText(scorePt, `${kDelta > 0 ? '+' : ''}${kDelta}`, kDelta > 0 ? 'fx-gold' : 'fx-neg', 80);
+          }
+        }
+
+        // 3. 皇室軌變動補完（含跨過 3/5/7 門檻閃光）
+        const empDelta = (np.emperor || 0) - (pp.emperor || 0);
+        if (empDelta > 0 && !handled.has('emperorMove')) {
+          const crossed = (pp.emperor < 3 && np.emperor >= 3) || (pp.emperor < 5 && np.emperor >= 5) || (pp.emperor < 7 && np.emperor >= 7);
+          this._retriggerClass('#btn-top-emperor', crossed ? 'emp-pulse fx-emp-threshold-flash' : 'emp-pulse', 850);
+        }
+
+        // 4. 檢視中玩家：補完咖啡座剛集齊餐點的暖金掃光、新準備客房亮燈與新在職員工滑入掃光
+        if (np.id === viewedId) {
+          if (Array.isArray(np.cafeReady) && Array.isArray(pp.cafeReady)) {
+            np.cafeReady.forEach((isRdy, tIdx) => {
+              if (isRdy && !pp.cafeReady[tIdx]) {
+                this._retriggerClass(`[data-cafe-table="${tIdx}"] .cafe-card`, 'fx-cafe-complete-sweep', 900);
+              }
+            });
+          }
+          if (!handled.has('prepareRoom') && Array.isArray(np.preparedKeys) && Array.isArray(pp.preparedKeys)) {
+            const prevSet = new Set(pp.preparedKeys);
+            np.preparedKeys.forEach(key => {
+              if (!prevSet.has(key)) {
+                this._retriggerClass(`[data-room-cell="${key}"]`, 'room-prep-anim fx-room-lamp-stamp', 720);
+              }
+            });
+          }
+          if (!handled.has('hireStaff') && np.hiredCount > pp.hiredCount) {
+            const cards = document.querySelectorAll('#staff-cards-container .staff-card-item, #staff-cards-container .staff-plate');
+            if (cards.length > 0) {
+              this._retriggerClass(cards[cards.length - 1], 'staff-stamp-anim fx-staff-hire-sweep', 780);
+            }
+          }
+        }
+      });
+
+      // 5. AI／線上對手回合軌跡微提示（1.4s 非阻斷）
+      if (ctx.opponentSummary && ctx.opponentPlayer) {
+        this.showTopRibbon(`${ctx.opponentPlayer.name} · ${ctx.opponentSummary}`, {
+          kind: 'opponent',
+          dotColor: ctx.opponentPlayer.color || '#e2c07d',
+          duration: 1400
+        });
+      }
     }
   };
 
@@ -20078,7 +21469,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
   const PREFS_STORAGE_KEY = 'gah_prefs_v1';
   const AUTOSAVE_KEY = 'gah_autosave_v1';
   const DEFAULT_PREFS = {
-    animPace: 'normal',       // 'normal' | 'fast'
+    animPace: 'normal',       // 'normal' | 'fast' | 'off'
     aiSpeed: 'normal',        // 'slow' | 'normal' | 'fast'
     roundHandoff: 'manual',   // 'manual' | 'auto'
     turnPromptMode: 'modal'   // 'modal' | 'toast'
@@ -20090,7 +21481,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       if (!raw) return { ...DEFAULT_PREFS };
       const p = JSON.parse(raw);
       return {
-        animPace: p.animPace === 'fast' ? 'fast' : 'normal',
+        animPace: (p.animPace === 'fast' || p.animPace === 'off') ? p.animPace : 'normal',
         aiSpeed: (p.aiSpeed === 'slow' || p.aiSpeed === 'fast') ? p.aiSpeed : 'normal',
         roundHandoff: p.roundHandoff === 'auto' ? 'auto' : 'manual',
         turnPromptMode: p.turnPromptMode === 'toast' ? 'toast' : 'modal'
@@ -20303,6 +21694,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         if (typeof FX.stopDiceTray === 'function') FX.stopDiceTray();
         if (typeof FX.clearAll === 'function') FX.clearAll();
       }
+      this._fxPrevSnap = null;
       this._hideActionHoverPreview();
       this._closeOpponentQuickPeek(true);
       this._closeRecentStepsPopover(true);
@@ -20491,6 +21883,10 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
     _applyPrefs() {
       if (document.body) {
         document.body.dataset.animPace = this.prefs.animPace;
+      }
+      if (FX) {
+        FX.enabled = this.prefs.animPace !== 'off';
+        if (!FX.enabled && typeof FX.clearAll === 'function') FX.clearAll();
       }
       global.GAH_SETTINGS = {
         ...this.prefs,
@@ -20862,12 +22258,13 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
         let execArgs = rawArgs;
         if (HOST_ONLY_METHODS.has(method)) {
-          if (seatId !== 0) {
+          const isHostCaller = (clientToken && clientToken === Net.clientToken) || seatId === Net.mySeatId;
+          if (!isHostCaller) {
             Net.sendActionError(clientToken, '僅房主可執行此操作');
             return;
           }
           if (method === 'forceFinishRoundHandoff') {
-            execArgs = [0];
+            execArgs = [Net.mySeatId >= 0 ? Net.mySeatId : 0];
           }
         } else {
           const firstArg = rawArgs[0];
@@ -21019,17 +22416,13 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           return;
         }
 
-        // 重新對齊實際參賽座位索引 0..N-1
-        const players = activeSeats.map((s, newIdx) => {
-          s.seatId = newIdx;
-          if (s.clientToken === Net.clientToken) Net.mySeatId = newIdx;
-          return {
-            name: s.name,
-            isAI: s.isAI,
-            difficulty: s.difficulty || 'normal'
-          };
-        });
-        Net.broadcastLobby();
+        // 攜帶 clientToken 供洗牌後追蹤各自隨機順位席位
+        const players = activeSeats.map((s) => ({
+          name: s.name,
+          isAI: s.isAI,
+          difficulty: s.difficulty || 'normal',
+          clientToken: s.clientToken || null
+        }));
 
         this.engine.initGame({
           players,
@@ -21037,8 +22430,10 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           staffDealMode: Net.lobbyState.staffDealMode || 'sets_abcd',
           draftStaff: false
         });
+        Net.syncSeatIdsFromEngineState(this.engine.state);
+        Net.broadcastLobby();
 
-        this.viewedPlayerId = Net.mySeatId;
+        this.viewedPlayerId = Net.mySeatId >= 0 ? Net.mySeatId : 0;
         this.activeStaffTab = 'hand';
         this.selectedCheckInTable = null;
         this.manualServeMode = false;
@@ -21055,7 +22450,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         document.getElementById('lobby-screen').classList.add('hidden');
         document.getElementById('game-screen').classList.remove('hidden');
         document.getElementById('ingame-chat-widget').classList.remove('hidden');
-        document.getElementById('online-match-badge').textContent = `🌐 線上房號：${Net.roomCode}（房主 · 第 1 席）`;
+        document.getElementById('online-match-badge').textContent = `🌐 線上房號：${Net.roomCode}（房主 · 第 ${(Net.mySeatId >= 0 ? Net.mySeatId : 0) + 1} 順位）`;
         this._renderOnlineConnLamp(Net.getConnectionSummary());
 
         if (SFX) SFX.fanfare();
@@ -21535,6 +22930,53 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         });
       }
 
+      ['btn-open-vptrack', 'vp-mini-loop-track'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            this._playSfx('cardFlip');
+            this.openVpTrackModal();
+          });
+        }
+      });
+
+      const vpBackdrop = document.getElementById('vptrack-modal');
+      if (vpBackdrop) {
+        vpBackdrop.addEventListener('click', (e) => {
+          if (e.target.id === 'vptrack-modal') {
+            this._playSfx('click');
+            this.closeVpTrackModal();
+          }
+        });
+      }
+      ['btn-close-vptrack-x', 'btn-close-vptrack'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            this._playSfx('click');
+            this.closeVpTrackModal();
+          });
+        }
+      });
+
+      const toggleRoyalBtn = document.getElementById('btn-toggle-royal-hud');
+      if (toggleRoyalBtn) {
+        toggleRoyalBtn.addEventListener('click', () => {
+          this._playSfx('click');
+          this.royalHudCollapsed = !this.royalHudCollapsed;
+          this._syncRightRoyalHudCollapse();
+        });
+      }
+
+      const rrhEmpBtn = document.getElementById('rrh-emperor-block');
+      if (rrhEmpBtn) {
+        rrhEmpBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this._playSfx('click');
+          this._openPinnedPopover('emperor');
+        });
+      }
+
       const codexBtn = document.getElementById('btn-open-codex');
       if (codexBtn) {
         codexBtn.addEventListener('click', () => {
@@ -21561,6 +23003,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         this._renderOnlineConnLamp(null);
         this.closeModal();
         this.closeChangelogModal();
+        this.closeVpTrackModal();
         if (typeof this._setSceneryMode === 'function') this._setSceneryMode(false);
         this._pickTitleCover();
         this._setLobbyView('hub');
@@ -21748,13 +23191,22 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         const isModalOpen = Boolean(modalBg && !modalBg.classList.contains('hidden'));
         const isOverviewOpen = Boolean(isModalOpen && modalBox && modalBox.classList.contains('overview-modal-box'));
 
-        // 3B. 更新日誌彈窗開啟期間：按 ESC 立即關閉並阻斷底層操作
+        // 3B. 更新日誌彈窗或 0–75 環形計分板開啟期間：按 ESC 立即關閉並阻斷底層操作
         const clModal = document.getElementById('changelog-modal');
         if (clModal && !clModal.classList.contains('hidden')) {
           if (e.key === 'Escape') {
             e.preventDefault();
             this._playSfx('click');
             this.closeChangelogModal();
+          }
+          return;
+        }
+        const vpModal = document.getElementById('vptrack-modal');
+        if (vpModal && !vpModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            this._playSfx('click');
+            this.closeVpTrackModal();
           }
           return;
         }
@@ -22886,17 +24338,28 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
       const boardNote = st.boardMode === 'day' ? '☀️ 白天不對稱板（A–D）' : '🌙 夜晚標準對稱板';
       const dealNote = isSetsMode
-        ? '確認後進入【官方 A/B/C/D 起始員工各自選疊】'
+        ? '確認後進入【官方 A/B/C/D 起始員工暗牌盲選】'
         : '確認後將 6 張隨機員工與 5 張環城大道賓客正式派發入場';
+      const rankIcons = ['①', '②', '③', '④'];
+      const orderPillsHtml = (st.players || []).map((p, idx) => `
+        <span class="sdo-order-pill ${idx === 0 ? 'is-first' : ''}">
+          ${rankIcons[idx] || (idx + 1)} ${p.badge}${this._escape(p.name)}（${p.krone}🪙）
+        </span>
+      `).join('<span style="opacity:0.55;">→</span>');
 
       overlay.innerHTML = `
         <div class="sdo-panel">
           <div class="sdo-head">
             <div class="sdo-head-left">
               <span class="sdo-eyebrow">✦ 維也納一九〇八 · 開幕抽牌儀式 · ${boardNote} ✦</span>
-              <h2 class="sdo-title">洗牌揭示本局目標卡與皇室板塊</h2>
+              <h2 class="sdo-title">洗牌揭示本局順位、目標卡與皇室板塊</h2>
             </div>
             <button type="button" id="btn-skip-setup-ceremony" class="btn btn-outline sdo-skip-btn">⏭ 略過動畫</button>
+          </div>
+
+          <div class="sdo-order-strip">
+            <span>🎲 本局隨機順位：</span>
+            ${orderPillsHtml}
           </div>
 
           <div class="sdo-section">
@@ -23324,6 +24787,66 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       }
     },
 
+    _captureFxSnapshot(st) {
+      if (!st || !Array.isArray(st.players)) return null;
+      return {
+        playerCount: st.players.length,
+        round: st.round,
+        players: st.players.map(p => {
+          const preparedKeys = [];
+          if (p.hotel && Array.isArray(p.hotel.rooms)) {
+            p.hotel.rooms.forEach((row, r) => {
+              row.forEach((cell, c) => {
+                if (cell && cell.status === 'prepared') preparedKeys.push(`${r}-${c}`);
+              });
+            });
+          }
+          const cafeReady = [0, 1, 2].map(i => {
+            const g = p.cafe && p.cafe[i];
+            return Boolean(g && Array.isArray(g.orders) && g.orders.length > 0 && g.orders.every((o, oi) => g.filled && g.filled[oi]));
+          });
+          return {
+            id: p.id,
+            name: p.name,
+            color: p.color,
+            vp: p.vp || 0,
+            krone: p.krone || 0,
+            emperor: p.emperor || 0,
+            hiredCount: Array.isArray(p.hiredStaff) ? p.hiredStaff.length : 0,
+            cafeReady,
+            preparedKeys
+          };
+        })
+      };
+    },
+
+    _summarizeOpponentFxEvents(fxEvents, st) {
+      if (!Array.isArray(fxEvents) || fxEvents.length === 0 || !st || !Array.isArray(st.players)) return null;
+      const isRemoteOpp = (pid) => {
+        const p = st.players[pid];
+        if (!p) return false;
+        if (p.isAI) return true;
+        if (Net && Net.mode === 'online' && typeof Net.mySeatId === 'number' && pid !== Net.mySeatId) return true;
+        return false;
+      };
+      const oppEv = fxEvents.find(e => typeof e.playerId === 'number' && isRemoteOpp(e.playerId) &&
+        ['checkIn', 'claimPolitics', 'hireStaff', 'prepareRoom', 'takeGuest', 'deliverResources', 'draftDie'].includes(e.type));
+      if (!oppEv) return null;
+      const oppPlayer = st.players[oppEv.playerId];
+      const delivCount = fxEvents
+        .filter(e => e.type === 'deliverResources' && e.playerId === oppEv.playerId && Array.isArray(e.deliveries))
+        .reduce((acc, e) => acc + e.deliveries.length, 0);
+      let summary = '';
+      if (fxEvents.some(e => e.type === 'checkIn' && e.playerId === oppEv.playerId)) summary = '辦理賓客入住';
+      else if (fxEvents.some(e => e.type === 'claimPolitics' && e.playerId === oppEv.playerId)) summary = '達成政治里程碑';
+      else if (fxEvents.some(e => e.type === 'hireStaff' && e.playerId === oppEv.playerId)) summary = '聘用新職員';
+      else if (fxEvents.some(e => e.type === 'prepareRoom' && e.playerId === oppEv.playerId)) summary = '準備飯店客房';
+      else if (fxEvents.some(e => e.type === 'takeGuest' && e.playerId === oppEv.playerId)) summary = '招攬街道賓客';
+      else if (delivCount > 0) summary = `取 ${delivCount} 份餐點`;
+      else if (oppEv.type === 'draftDie') summary = `選取 ${oppEv.dieFace} 號行動格`;
+      return summary ? { player: oppPlayer, summary } : null;
+    },
+
     // =========================================================================
     // 全畫面渲染與動畫播放
     // =========================================================================
@@ -23331,6 +24854,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       const st = this.engine.state;
       if (!st) return;
 
+      const prevFxSnap = this._fxPrevSnap || null;
       const activePlayer = this.engine.getActivePlayer();
       if (
         activePlayer &&
@@ -23363,14 +24887,16 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       this._renderActionBoard();
       this._renderEmperorSection();
       this._renderPoliticsSection();
+      this._renderRightRoyalHud();
       this._renderStreetGuests();
       this._renderHotelSection();
       this._renderScoreboard();
       this._renderStaffPanel();
       this._renderLogs();
 
+      let fxEvents = [];
       if (FX && typeof this.engine.consumeFXEvents === 'function') {
-        const fxEvents = this.engine.consumeFXEvents();
+        fxEvents = this.engine.consumeFXEvents();
         if (fxEvents.length > 0) {
           // 同步記錄真人關鍵行動進「📜 近況」（AI 行動已於 _announceAIAction 記錄，避免重複）
           const keyHumanEv = fxEvents.find(e =>
@@ -23383,10 +24909,37 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             this._recordRecentStep(hp, built.html);
           }
           if (!this._roundTransitionActive) {
-            FX.playEvents(fxEvents, this.viewedPlayerId);
+            FX.playEvents(fxEvents, this.viewedPlayerId, st);
           }
         }
       }
+
+      const nextFxSnap = this._captureFxSnapshot(st);
+      if (
+        FX && typeof FX.playStateDiff === 'function' &&
+        prevFxSnap && nextFxSnap &&
+        prevFxSnap.playerCount === nextFxSnap.playerCount &&
+        !this._roundTransitionActive &&
+        !this._suppressNextFxDiff &&
+        (st.phase === 'playing' || st.phase === 'setup_rooms' || st.phase === 'emperor_summary')
+      ) {
+        const handledTypes = new Set();
+        fxEvents.forEach(e => {
+          if (e && e.type) handledTypes.add(e.type);
+          if (e && e.type === 'checkIn' && typeof e.playerId === 'number') {
+            handledTypes.add('checkIn_vp_' + e.playerId);
+          }
+        });
+        const oppInfo = this._summarizeOpponentFxEvents(fxEvents, st);
+        FX.playStateDiff(prevFxSnap, nextFxSnap, {
+          viewedPlayerId: this.viewedPlayerId,
+          handledTypes,
+          opponentPlayer: oppInfo ? oppInfo.player : null,
+          opponentSummary: oppInfo ? oppInfo.summary : null
+        });
+      }
+      this._suppressNextFxDiff = false;
+      this._fxPrevSnap = nextFxSnap;
       this._maybeShowYourTurnBanner();
       this._syncMusicPhase();
       this._saveAutoGame();
@@ -23767,8 +25320,17 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         banner.classList.add('pending-highlight');
         this.viewedPlayerId = p.id;
 
+        const _formatSourceBadge = (rawSrc, fallback) => {
+          const text = String(rawSrc || '').trim();
+          if (!text) return fallback;
+          const m = text.match(/^([^\s【]{0,3}\s*【[^】]+】)/);
+          if (m) return m[1].replace(/\s+/g, '');
+          return text.length > 14 ? (text.slice(0, 14) + '…') : text;
+        };
+
         if (top.type === 'placeFood') {
-          msgEl.innerHTML = `🍽️ <strong>親自上菜（銀色托盤尚有 ${top.items.length} 份）</strong>：請直接點選下方咖啡廳賓客的<strong>閃爍空餐盤</strong>免費端上，或將剩餘餐飲存入御膳廚房！`;
+          const srcTag = _formatSourceBadge(top.source, '🍽️【銀色托盤】');
+          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span><strong>親自上菜（尚有 ${top.items.length} 份）</strong>：點選下方咖啡座<strong>閃爍空餐盤</strong>端上，或存入廚房！`;
           this._appendUndoStepButton(actEl, p);
           actEl.appendChild(this._makeBtn(`📥 剩餘全部存入廚房（${top.items.length}份）`, 'btn-gold', () => {
             const res = this._execEngine('storePendingFoodToKitchen', p.id, 'ALL');
@@ -23788,7 +25350,9 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           const rem = top.maxCount - top.preparedSoFar;
           const floorHint = top.maxRow === 1 ? '（限 1–2 樓）' : '';
           const occHint = top.immediateOccupy ? '並立即入住' : '';
-          msgEl.innerHTML = `🛏️ <strong>${this._escape(p.name)}</strong> — 請點選閃爍金框的合法客房準備${occHint}${floorHint}（尚可選 <strong>${rem}</strong> 間）`;
+          const defaultBadge = top.isInitialSetup ? '🏨【開局籌備】' : '🎲【行動格 3】';
+          const srcTag = _formatSourceBadge(top.source, defaultBadge);
+          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span><strong>${this._escape(p.name)}</strong> — 點選閃爍金框空房準備${occHint}${floorHint}（尚可選 <strong>${rem}</strong> 間）`;
           this._appendUndoStepButton(actEl, p);
           if (top.isInitialSetup && top.preparedSoFar === 0) {
             const recRooms = typeof this.engine.getRecommendedInitialRooms === 'function'
@@ -23821,7 +25385,8 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
         if (top.type === 'flipPreparedRooms') {
           const rem = (top.maxCount || 1) - (top.flippedSoFar || 0);
-          msgEl.innerHTML = `🛎️ <strong>${this._escape(top.source)}</strong>（尚可翻轉 <strong>${rem}</strong> 間已準備客房）`;
+          const srcTag = _formatSourceBadge(top.source, '⚡【額外入住】');
+          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span>請點選帶鑰匙的<strong>已準備客房</strong>直接翻轉入住（尚可翻轉 <strong>${rem}</strong> 間）`;
           this._appendUndoStepButton(actEl, p);
           actEl.appendChild(this._makeBtn(top.flippedSoFar > 0 ? '✅ 完成入住' : '略過', 'btn-outline', () => {
             const res = this._execEngine('resolvePendingFlipPrepared', p.id, -1, -1);
@@ -23836,14 +25401,16 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         }
 
         if (top.type === 'removeHotelRoom') {
-          msgEl.innerHTML = `👑 <strong>${this._escape(top.source)}</strong>（尚須移除 <strong>${top.remaining || 1}</strong> 間紅框警示客房）`;
+          const srcTag = _formatSourceBadge(top.source, '👑【皇室懲罰】');
+          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span>尚須移除 <strong>${top.remaining || 1}</strong> 間紅框警示客房`;
           this._appendRecentStepsBtn(actEl);
           return;
         }
 
         if (top.type === 'takeGuestFree') {
           const rem = typeof top.remaining === 'number' ? top.remaining : 1;
-          msgEl.innerHTML = `🎁 <strong>${this._escape(top.source)}</strong>：請點選【賓客列】任意一位賓客免費入座（尚可拿 <strong>${rem}</strong> 位）！`;
+          const srcTag = _formatSourceBadge(top.source, '🎁【免費迎賓】');
+          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span>請點選【賓客列】任意一位賓客免費入座（尚可拿 <strong>${rem}</strong> 位）！`;
           this._appendUndoStepButton(actEl, p);
           actEl.appendChild(this._makeBtn('略過不招攬', 'btn-outline', () => {
             const res = this._execEngine('takeStreetGuest', p.id, -1);
@@ -24305,11 +25872,13 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         }
       });
       const hintEl = document.getElementById('room-group-hover-hint');
+      const tabsBar = hintEl ? hintEl.closest('.hotel-tabs-bar') : null;
       if (hintEl) {
         const colorName = D.ROOM_COLORS[guestColor] ? D.ROOM_COLORS[guestColor].guestType : '';
         hintEl.textContent = matched > 0
-          ? `✨ 可入住：${matched} 間已準備${guestColor === 'green' ? '任意' : colorName}空房`
+          ? `可入住：${matched} 間已準備${guestColor === 'green' ? '任意' : colorName}空房`
           : `尚無已準備${guestColor === 'green' ? '空' : colorName}房可接`;
+        if (tabsBar) tabsBar.classList.add('has-hover-hint');
       }
     },
 
@@ -24323,6 +25892,8 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       const hintEl = document.getElementById('room-group-hover-hint');
       if (hintEl && (hintEl.textContent.includes('可入住') || hintEl.textContent.includes('尚無已準備'))) {
         hintEl.textContent = '';
+        const tabsBar = hintEl.closest('.hotel-tabs-bar');
+        if (tabsBar) tabsBar.classList.remove('has-hover-hint');
       }
     },
 
@@ -24370,7 +25941,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         }
       }
 
-      // 實體風格 0–13 三色分段橫向視覺軌（附帶姓名字首的彩色玩家棋子與起點／落點標示）
+      // 0–13 三色分段橫向視覺軌（附帶姓名字首的彩色玩家棋子與起點／落點標示）
       const trackEl = document.getElementById('emperor-track-grid');
       trackEl.innerHTML = '';
       for (let step = 0; step <= 13; step++) {
@@ -24433,6 +26004,150 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
           </div>
         `;
         tilesRow.appendChild(card);
+      });
+    },
+
+    /**
+     * 同步右欄頂部「皇室與政治速覽」折疊狀態
+     */
+    _syncRightRoyalHudCollapse() {
+      const hud = document.getElementById('right-royal-hud');
+      const btn = document.getElementById('btn-toggle-royal-hud');
+      const sum = document.getElementById('rrh-collapsed-summary');
+      const collapsed = Boolean(this.royalHudCollapsed);
+      if (hud) hud.classList.toggle('is-collapsed', collapsed);
+      if (btn) {
+        btn.textContent = collapsed ? '▾' : '▴';
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      }
+      if (sum) sum.classList.toggle('hidden', !collapsed);
+    },
+
+    /**
+     * 渲染右欄頂部常駐「皇室與政治速覽」：0–13 三段微縮橫帶 + 下回考核一行速記 + 3 枚政治 SVG 微縮方塊
+     */
+    _renderRightRoyalHud() {
+      const st = this.engine && this.engine.state;
+      const empBox = document.getElementById('rrh-emperor-block');
+      const polRow = document.getElementById('rrh-politics-row');
+      const sumEl = document.getElementById('rrh-collapsed-summary');
+      if (!st || !empBox || !polRow) return;
+
+      const viewed = st.players[this.viewedPlayerId] || st.players[0];
+      const isGameOver = st.phase === 'game_over';
+      const nextEmpRound = st.round <= 3 ? 3 : (st.round <= 5 ? 5 : 7);
+      const retreat = D.EMPEROR_RETREAT[nextEmpRound] || 3;
+      const nextTile = st.emperorTiles && st.emperorTiles[nextEmpRound];
+
+      // 折疊時單行摘要
+      if (sumEl && viewed) {
+        const myPolDone = (st.politics || []).filter(pol => Array.isArray(pol.claims) && pol.claims.includes(viewed.id)).length;
+        sumEl.textContent = `皇室 ${viewed.emperor}/13 · 政治 ${myPolDone}/3`;
+      }
+      this._syncRightRoyalHudCollapse();
+
+      // 1. 上半截：微縮 0–13 三段分色皇室橫帶（0 暗紅失寵 / 1–2 深炭中立 / 3–13 古銅金嘉獎）+ 下次退格基準線
+      const stepW = 16; // 14 格 × 16 = 224
+      const barY = 7;
+      const barH = 10;
+      let ticks = '';
+      for (let s = 1; s <= 13; s++) {
+        const x = s * stepW;
+        ticks += `<line x1="${x}" y1="${barY}" x2="${x}" y2="${barY + barH}" stroke="rgba(16,10,8,0.52)" stroke-width="0.7" />`;
+      }
+
+      // 標示下次考核退格基準線（站於此線以右才免落入 0 格失寵）
+      const cutX = retreat * stepW;
+      const markerSvg = !isGameOver
+        ? `
+          <line x1="${cutX}" y1="3" x2="${cutX}" y2="${barY + barH + 2}" stroke="#f5d57e" stroke-width="1.3" stroke-dasharray="2 1.2" />
+          <text x="${cutX}" y="4.8" text-anchor="middle" font-size="5.6" font-weight="800" fill="#f5d57e">-${retreat}</text>
+        `
+        : '';
+
+      // 依格位分組繪製玩家圓點
+      const byStep = new Map();
+      st.players.forEach(p => {
+        const pos = Math.max(0, Math.min(13, p.emperor || 0));
+        if (!byStep.has(pos)) byStep.set(pos, []);
+        byStep.get(pos).push(p);
+      });
+      let dotsSvg = '';
+      byStep.forEach((arr, step) => {
+        const cx = step * stepW + stepW / 2;
+        arr.forEach((p, idx) => {
+          const offsetY = arr.length > 1 ? (idx - (arr.length - 1) / 2) * 3.4 : 0;
+          const cy = barY + barH / 2 + offsetY;
+          const isViewed = viewed && p.id === viewed.id;
+          dotsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isViewed ? 4.0 : 3.3}" fill="${p.color}" stroke="${isViewed ? '#fff6d6' : 'rgba(20,12,8,0.85)'}" stroke-width="${isViewed ? 1.4 : 0.9}"><title>${this._escape(p.name)}：第 ${step} 格</title></circle>`;
+        });
+      });
+
+      const compactText = (txt) => String(txt || '').replace(/\s+/g, '').slice(0, 14);
+      const noteHtml = isGameOver || !nextTile
+        ? `七回皇室評鑑已全數結算`
+        : `<strong>下評 R${nextEmpRound}(-${retreat})</strong>：賞 ${this._escape(compactText(nextTile.bonusText))} ｜ <span class="rrh-emp-pen">罰 ${this._escape(compactText(nextTile.penaltyText))}</span>`;
+
+      empBox.innerHTML = `
+        <div class="rrh-emp-track-wrap">
+          <svg viewBox="0 0 224 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="${barY}" width="${stepW}" height="${barH}" rx="2" fill="#7a1e2b" />
+            <rect x="${stepW}" y="${barY}" width="${stepW * 2}" height="${barH}" fill="#3d342f" />
+            <rect x="${stepW * 3}" y="${barY}" width="${stepW * 11}" height="${barH}" rx="2" fill="#826023" />
+            <rect x="0.4" y="${barY + 0.4}" width="223.2" height="${barH - 0.8}" rx="2" fill="none" stroke="rgba(226,192,125,0.48)" stroke-width="0.8" />
+            ${ticks}
+            ${markerSvg}
+            ${dotsSvg}
+          </svg>
+        </div>
+        <div class="rrh-emp-note" title="${nextTile ? this._escape(`第 ${nextEmpRound} 回合（退 ${retreat} 格）｜御賞：${nextTile.bonusText}｜失寵：${nextTile.penaltyText}`) : ''}">${noteHtml}</div>
+      `;
+
+      // 2. 下半截：3 枚並排政治里程碑微縮方塊（甲／乙／丙）
+      const letters = ['甲', '乙', '丙'];
+      const tierClasses = ['tier-gold', 'tier-silver', 'tier-bronze'];
+      polRow.innerHTML = '';
+      (st.politics || []).slice(0, 3).forEach((pol, idx) => {
+        const prog = viewed ? this._getPoliticsProgress(viewed, pol) : { current: 0, target: 1, done: false };
+        const claimedByMe = viewed && Array.isArray(pol.claims) && pol.claims.includes(viewed.id);
+        const isDone = claimedByMe || prog.done;
+        const isClose = !isDone && prog.target > 0 && (prog.target - prog.current <= 1);
+        const progTxt = isDone ? '✓' : `${prog.current}/${prog.target}`;
+
+        const dotsHtml = [0, 1, 2].map(slot => {
+          const cid = Array.isArray(pol.claims) ? pol.claims[slot] : undefined;
+          if (typeof cid === 'number' && st.players[cid]) {
+            const cp = st.players[cid];
+            return `<span class="rrh-pol-dot ${tierClasses[slot]} is-claimed" style="background:${cp.color};" title="已由 ${this._escape(cp.name)} 領取"></span>`;
+          }
+          return `<span class="rrh-pol-dot ${tierClasses[slot]}"></span>`;
+        }).join('');
+
+        const claimsText = [0, 1, 2].map(slot => {
+          const tierPts = (D.POLITICS_VP_TIERS && D.POLITICS_VP_TIERS[slot]) || (15 - slot * 5);
+          const cid = Array.isArray(pol.claims) ? pol.claims[slot] : undefined;
+          return `${tierPts}★:${(typeof cid === 'number' && st.players[cid]) ? st.players[cid].name : '未領'}`;
+        }).join(' / ');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `rrh-pol-tile${isDone ? ' is-done' : (isClose ? ' is-close' : '')}`;
+        btn.dataset.rrhPolId = pol.id;
+        btn.title = `${letters[idx]}・${pol.title}：${pol.desc}（${claimsText}）`;
+        btn.innerHTML = `
+          <div class="rrh-pol-top">
+            <span class="rrh-pol-letter">${letters[idx]}</span>
+            <span class="rrh-pol-prog">${progTxt}</span>
+          </div>
+          <div class="rrh-pol-svg">${this._buildPoliticsDiagramSVG(pol)}</div>
+          <div class="rrh-pol-dots">${dotsHtml}</div>
+        `;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this._playSfx('click');
+          this._openPinnedPopover('politics');
+        });
+        polRow.appendChild(btn);
       });
     },
 
@@ -24514,6 +26229,104 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       };
     },
 
+    /**
+     * 全部 12 張帝國政治里程碑（目標卡）迷你 SVG 視覺示意圖（不讀字亦能半秒看懂條件）
+     */
+    _buildPoliticsDiagramSVG(polCard) {
+      const checkId = (polCard && polCard.checkId) || '';
+      const buildGrid = (cellFn, badgeText = '') => {
+        let cells = '';
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 5; c++) {
+            const fill = cellFn(r, c);
+            const isLit = fill && fill !== 'dim';
+            const fHex = fill === 'gold' ? '#f0c45a'
+              : (fill === 'red' ? '#c9414a'
+                : (fill === 'blue' ? '#3d7ec7'
+                  : (fill === 'yellow' ? '#d9a429'
+                    : (fill === 'emerald' ? '#2e9c6b' : '#3a2a22'))));
+            const stroke = isLit ? '#fff2c4' : 'rgba(212,173,98,0.28)';
+            cells += `<rect x="${4 + c * 10}" y="${6 + r * 9}" width="8" height="7" rx="1.4" fill="${fHex}" stroke="${stroke}" stroke-width="${isLit ? 0.9 : 0.6}" />`;
+          }
+        }
+        const badge = badgeText
+          ? `<rect x="44" y="33" width="22" height="14" rx="4" fill="#1b100c" stroke="#f2cf7c" stroke-width="1"/><text x="55" y="43" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fae3a2">${badgeText}</text>`
+          : '';
+        return `<svg viewBox="0 0 68 50" xmlns="http://www.w3.org/2000/svg">${cells}${badge}</svg>`;
+      };
+
+      const buildColorTiles = (pairs) => {
+        const colors = { red: '#c9414a', blue: '#3d7ec7', yellow: '#d9a429' };
+        const n = pairs.length;
+        const w = n === 3 ? 20 : 28;
+        const startX = n === 3 ? 4 : 6;
+        const items = pairs.map((p, idx) => {
+          const x = startX + idx * (w + 2);
+          return `
+            <rect x="${x}" y="8" width="${w}" height="20" rx="3" fill="${colors[p.color]}" stroke="#fae3a2" stroke-width="1"/>
+            <path d="M${x + 4} 18 h${w - 8}" stroke="rgba(255,244,210,0.45)" stroke-width="1"/>
+            <text x="${x + w / 2}" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#fae3a2">×${p.count}</text>
+          `;
+        }).join('');
+        return `<svg viewBox="0 0 68 50" xmlns="http://www.w3.org/2000/svg">${items}</svg>`;
+      };
+
+      switch (checkId) {
+        case 'pol_2_rows_occ':
+          // 雙層滿堂：4×5 格陣高亮 2 條完整橫排樓層
+          return buildGrid((r) => (r === 1 || r === 3 ? 'gold' : 'dim'), '2層');
+        case 'pol_2_cols_occ':
+          // 雙柱擎天：4×5 格陣高亮 2 條 1–4 樓完整直行整柱
+          return buildGrid((_r, c) => (c === 1 || c === 3 ? 'gold' : 'dim'), '2柱');
+        case 'pol_6_groups_done':
+          // 六區齊放：高亮 6 個相連色塊區域
+          return buildGrid((r, c) => {
+            if (r === 0 && c <= 1) return 'blue';
+            if (r === 0 && c >= 3) return 'red';
+            if (r === 1 && c === 2) return 'yellow';
+            if (r === 2 && c <= 1) return 'yellow';
+            if (r === 2 && c >= 3) return 'blue';
+            if (r === 3 && c === 2) return 'red';
+            return 'dim';
+          }, '6區');
+        case 'pol_all_one_color_occ':
+          // 一色獨尊：同色所有客房全部高亮
+          return buildGrid((r, c) => ((r + c) % 3 === 0 ? 'blue' : 'dim'), '同色');
+        case 'pol_rooms_12':
+          // 宏偉規模：4×5 飯店內至少 12 塊客房板塊
+          return buildGrid((r, c) => (r * 5 + c >= 8 ? 'gold' : 'dim'), '12+');
+        case 'pol_3r_3b_3y':
+          return buildColorTiles([{ color: 'red', count: 3 }, { color: 'blue', count: 3 }, { color: 'yellow', count: 3 }]);
+        case 'pol_4r_3y':
+          return buildColorTiles([{ color: 'red', count: 4 }, { color: 'yellow', count: 3 }]);
+        case 'pol_4y_3b':
+          return buildColorTiles([{ color: 'yellow', count: 4 }, { color: 'blue', count: 3 }]);
+        case 'pol_4b_3r':
+          return buildColorTiles([{ color: 'blue', count: 4 }, { color: 'red', count: 3 }]);
+        case 'pol_krone_20':
+          return `<svg viewBox="0 0 68 50" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="34" cy="25" r="18" fill="#b88424" stroke="#fff0be" stroke-width="1.8"/>
+            <circle cx="34" cy="25" r="14" fill="none" stroke="rgba(255,244,200,0.6)" stroke-dasharray="2 2"/>
+            <text x="34" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#1e1107">20</text>
+          </svg>`;
+        case 'pol_emperor_10':
+          return `<svg viewBox="0 0 68 50" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 26 L20 12 L28 19 L34 9 L40 19 L48 12 L52 26 Z" fill="#d9a438" stroke="#fff2c4" stroke-width="1.3"/>
+            <rect x="14" y="29" width="40" height="14" rx="4" fill="#5e1622" stroke="#f2cf7c" stroke-width="1"/>
+            <text x="34" y="39" text-anchor="middle" font-size="10" font-weight="900" fill="#fae3a2">≥ 10格</text>
+          </svg>`;
+        case 'pol_staff_6':
+          return `<svg viewBox="0 0 68 50" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="9" width="24" height="32" rx="3" fill="#462b1c" stroke="#e2c07d" stroke-width="1.2"/>
+            <circle cx="22" cy="20" r="5" fill="#f0c878"/>
+            <path d="M14 35 C15 28 29 28 30 35 Z" fill="#d49b46"/>
+            <text x="50" y="31" text-anchor="middle" font-size="15" font-weight="900" fill="#fae3a2">×6</text>
+          </svg>`;
+        default:
+          return buildGrid(() => 'gold', '★');
+      }
+    },
+
     _renderPoliticsSection() {
       const st = this.engine.state;
       const viewed = st.players[this.viewedPlayerId] || st.players[0];
@@ -24544,7 +26357,10 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             <span class="pol-v-deck">【${pol.deck}】${this._escape(pol.title)}</span>
             <span class="pol-prog-badge ${prog.done ? 'is-done' : ''}" title="${this._escape(viewed.name)} 目前進度">${prog.label}</span>
           </div>
-          <div class="pol-desc">${this._escape(pol.desc)}</div>
+          <div class="pol-visual-row">
+            <div class="pol-diagram-box" aria-hidden="true">${this._buildPoliticsDiagramSVG(pol)}</div>
+            <div class="pol-desc">${this._escape(pol.desc)}</div>
+          </div>
           <div class="pol-tiers">${tiersHtml}</div>
         `;
 
@@ -24861,20 +26677,22 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             });
             const hintEl = document.getElementById('room-group-hover-hint');
             if (hintEl) {
-              const unit = grp.color === 'blue' ? '★' : (grp.color === 'red' ? '💰' : '👑');
+              const unit = grp.color === 'blue' ? '★' : (grp.color === 'red' ? ' 克朗' : ' 皇室步');
               const cName = grp.color === 'blue' ? '貴族' : (grp.color === 'red' ? '市民' : '藝術');
               const sName = ['', '單間', '雙連', '三連', '四連'][grp.size] || `${grp.size}連`;
               const occInGrp = grp.cells.filter(gc => viewed.hotel.rooms[gc.row][gc.col].status === 'occupied').length;
               const grpProg = `${cName}${sName}組：已入住 ${occInGrp}/${grp.cells.length} 間 · 滿組 +${grp.bonusAmount}${unit}`;
               if (room.status === 'empty') {
                 const costNote = isDiscountedRoom
-                  ? `實付 ${shownRoomCost}💰（原${baseFloorCost}折抵）｜`
-                  : `開房 ${shownRoomCost}💰｜`;
+                  ? `實付 ${shownRoomCost} 克朗（原 ${baseFloorCost} 折抵）｜`
+                  : `開房 ${shownRoomCost} 克朗｜`;
                 hintEl.textContent = `${costNote}${grpProg}`;
               } else {
                 const guestPrefix = (room.status === 'occupied' && room.occupant) ? `入住：${room.occupant.name}｜` : '';
                 hintEl.textContent = `${guestPrefix}${grpProg}`;
               }
+              const tb = hintEl.closest('.hotel-tabs-bar');
+              if (tb) tb.classList.add('has-hover-hint');
             }
           });
           cell.addEventListener('mouseleave', () => {
@@ -24882,7 +26700,11 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
               el.classList.remove('group-hover-highlight');
             });
             const hintEl = document.getElementById('room-group-hover-hint');
-            if (hintEl) hintEl.textContent = '';
+            if (hintEl) {
+              hintEl.textContent = '';
+              const tb = hintEl.closest('.hotel-tabs-bar');
+              if (tb) tb.classList.remove('has-hover-hint');
+            }
           });
 
           if (!prepMatch && !checkInMatch && !flipMatch && !removeMatch && room.status === 'occupied' && room.occupant) {
@@ -25173,22 +26995,34 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         `;
 
         if (isMyActiveTurn && allFilled && !this.manualServeMode) {
-          const footEl = card.querySelector('.cafe-compact-foot');
-          if (footEl) {
-            footEl.innerHTML = '';
+          card.classList.add('is-ready-checkin');
+          // 嚴禁覆蓋 .cafe-compact-foot 內的賓客入住獎勵，將「入住」按鈕優雅置於右上標題列
+          const headEl = card.querySelector('.cafe-compact-head');
+          if (headEl) {
             if (hasMatchingPreparedRoom) {
+              const isPicking = this.selectedCheckInTable === t;
               const btn = this._makeBtn(
-                this.selectedCheckInTable === t ? '✨ 點右側空房' : '🛎️ 辦理入住！',
-                'btn-emerald btn-sm cafe-compact-checkin-btn',
-                () => {
+                '',
+                `btn-emerald btn-sm cafe-head-checkin-btn ${isPicking ? 'is-active-pick' : ''}`,
+                (e) => {
+                  e.stopPropagation();
                   if (SFX) SFX.click();
                   this.selectedCheckInTable = (this.selectedCheckInTable === t ? null : t);
                   this.renderAll();
                 }
               );
-              footEl.appendChild(btn);
+              const keySvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>';
+              btn.innerHTML = isPicking
+                ? `<span>點選空房</span>`
+                : `${keySvg}<span>入住</span>`;
+              btn.title = isPicking ? '請點選右側閃爍的已準備空房完成入住（再點一次取消）' : `辦理【${guest.name}】入住（下方顯示完整入住獎勵）`;
+              headEl.appendChild(btn);
             } else {
-              footEl.innerHTML = `<span style="font-size:0.64rem;color:#992033;font-weight:800;">⚠️ 無空${D.ROOM_COLORS[guest.color].guestType}房</span>`;
+              const tag = document.createElement('span');
+              tag.className = 'cafe-head-noroom-tag';
+              tag.textContent = `無空${D.ROOM_COLORS[guest.color].guestType}房`;
+              tag.title = `請先準備 1 間${D.ROOM_COLORS[guest.color].name}再辦理入住`;
+              headEl.appendChild(tag);
             }
           }
         }
@@ -25436,7 +27270,171 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       }
     },
 
+    /**
+     * 左欄常駐「0–75 微縮環形計分軌」：以古典矩形環繞跑道即時顯示四色玩家棋子間距與超圈徽章
+     */
+    _renderMiniVpLoopTrack() {
+      const container = document.getElementById('vp-mini-loop-track');
+      const st = this.engine && this.engine.state;
+      if (!container || !st || !Array.isArray(st.players)) return;
+
+      // 跑道幾何座標：260 × 42（外框順時針 0..75，頂邊 0..25、右邊 26..37、底邊 38..63、左邊 64..75）
+      const x0 = 12, x1 = 248, y0 = 7, y1 = 35;
+      const pointOnTrack = (pos) => {
+        const p = ((pos % 76) + 76) % 76;
+        if (p <= 25) return { x: x0 + (x1 - x0) * (p / 25), y: y0 };
+        if (p <= 37) return { x: x1, y: y0 + (y1 - y0) * ((p - 25) / 12) };
+        if (p <= 63) return { x: x1 - (x1 - x0) * ((p - 37) / 26), y: y1 };
+        return { x: x0, y: y1 - (y1 - y0) * ((p - 63) / 13) };
+      };
+
+      // 每 5 / 10 分淡金刻度
+      let ticksSvg = '';
+      for (let v = 0; v <= 75; v += 5) {
+        const pt = pointOnTrack(v);
+        const isTen = v % 10 === 0;
+        ticksSvg += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${isTen ? 1.8 : 1.1}" fill="${isTen ? '#f4d37e' : 'rgba(212,173,98,0.55)'}" />`;
+      }
+
+      const vpToTrack = (vp) => {
+        const v = Math.max(0, Math.floor(vp || 0));
+        if (v <= 75) return { pos: v, laps: 0 };
+        const laps = Math.floor((v - 1) / 75);
+        return { pos: v - laps * 75, laps };
+      };
+
+      // 依分數分組微錯位堆疊，避免同分棋子互相完全覆蓋
+      const grouped = new Map();
+      st.players.forEach(p => {
+        const { pos } = vpToTrack(p.vp);
+        if (!grouped.has(pos)) grouped.set(pos, []);
+        grouped.get(pos).push(p);
+      });
+
+      let pawnsSvg = '';
+      grouped.forEach((arr, slot) => {
+        const base = pointOnTrack(slot);
+        arr.forEach((p, idx) => {
+          const offset = (idx - (arr.length - 1) / 2) * 5.2;
+          const px = Math.max(6, Math.min(254, base.x + offset));
+          const py = Math.max(5, Math.min(37, base.y + (arr.length > 1 ? (idx % 2 === 0 ? -1.4 : 1.4) : 0)));
+          pawnsSvg += `
+            <circle data-vp-pawn="${p.id}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.3" fill="${p.color}" stroke="#fff6d6" stroke-width="1.35">
+              <title>${this._escape(p.name)}：${p.vp} ★</title>
+            </circle>
+          `;
+        });
+      });
+
+      const maxLap = Math.max(0, ...st.players.map(p => vpToTrack(p.vp).laps));
+      const lapTag = maxLap > 0 ? ` · +${maxLap * 75}圈` : '';
+      const leader = st.players.slice().sort((a, b) => b.vp - a.vp)[0];
+      const leadTxt = leader ? `領先 ${leader.vp}★` : '0★';
+
+      container.innerHTML = `
+        <svg viewBox="0 0 260 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="5" fill="rgba(42,28,20,0.45)" stroke="rgba(212,173,98,0.52)" stroke-width="1.4" />
+          <rect x="${x0 + 3}" y="${y0 + 3}" width="${x1 - x0 - 6}" height="${y1 - y0 - 6}" rx="3" fill="none" stroke="rgba(212,173,98,0.22)" stroke-width="0.7" stroke-dasharray="2 2" />
+          ${ticksSvg}
+          <text x="130" y="23.5" text-anchor="middle" font-size="8.4" font-weight="800" fill="#e6cfa0" letter-spacing="0.06em">0–75 計分軌 · ${this._escape(leadTxt)}${lapTag} ⤢</text>
+          ${pawnsSvg}
+        </svg>
+      `;
+    },
+
+    /**
+     * 展開維也納名望計分板彈窗（0–75 順時針 76 格環形軌道）
+     */
+    openVpTrackModal() {
+      const modal = document.getElementById('vptrack-modal');
+      const wrap = document.getElementById('vptrack-board-wrap');
+      const st = this.engine && this.engine.state;
+      if (!modal || !wrap || !st) return;
+
+      const vpToTrack = (vp) => {
+        const v = Math.max(0, Math.floor(vp || 0));
+        if (v <= 75) return { pos: v, laps: 0 };
+        const laps = Math.floor((v - 1) / 75);
+        return { pos: v - laps * 75, laps };
+      };
+
+      // 依序建立 0..75 順時針四邊格子定位（頂 0..25、右 26..37、底 38..63、左 64..75）
+      const byCell = new Map();
+      st.players.forEach((p, idx) => {
+        const { pos } = vpToTrack(p.vp);
+        if (!byCell.has(pos)) byCell.set(pos, []);
+        byCell.get(pos).push({ player: p, rankLabel: String(idx + 1) });
+      });
+
+      const cellCoords = (v) => {
+        if (v <= 25) return { row: 1, col: v + 1 };
+        if (v <= 37) return { row: (v - 25) + 1, col: 26 };
+        if (v <= 63) return { row: 14, col: 26 - (v - 38) };
+        return { row: 14 - (v - 63), col: 1 };
+      };
+
+      let cellsHtml = '';
+      for (let v = 0; v <= 75; v++) {
+        const { row, col } = cellCoords(v);
+        const pawns = byCell.get(v) || [];
+        const cls = [
+          'vp-cell',
+          v === 0 ? 'is-zero' : (v % 10 === 0 ? 'is-ten' : (v % 5 === 0 ? 'is-five' : '')),
+          pawns.length > 0 ? 'has-pawn' : ''
+        ].filter(Boolean).join(' ');
+        const pawnHtml = pawns.length > 0
+          ? `<div class="vp-pawns-cluster">${pawns.map(item =>
+              `<span class="vp-wood-pawn" style="background:${item.player.color};" title="${this._escape(item.player.name)}：${item.player.vp} ★">${item.rankLabel}</span>`
+            ).join('')}</div>`
+          : '';
+        cellsHtml += `<div class="${cls}" style="grid-row:${row};grid-column:${col};" data-vp-cell="${v}">${v}${pawnHtml}</div>`;
+      }
+
+      const sorted = st.players.slice().sort((a, b) => b.vp - a.vp);
+      const topVp = sorted[0] ? sorted[0].vp : 0;
+      const cardsHtml = sorted.map((p, rIdx) => {
+        const { pos, laps } = vpToTrack(p.vp);
+        const diff = topVp - p.vp;
+        const diffText = rIdx === 0 ? '目前領先' : `落後 ${diff}★`;
+        const lapHtml = laps > 0 ? `<span class="vptrack-lap-badge">+${laps * 75} 圈</span>` : '';
+        return `
+          <div class="vptrack-player-card ${rIdx === 0 ? 'is-leader' : ''}">
+            <div class="vptrack-p-top">
+              <span class="vp-wood-pawn" style="background:${p.color};width:15px;height:15px;">${p.id + 1}</span>
+              <span>${this._escape(p.name)}</span>
+              ${lapHtml}
+            </div>
+            <div class="vptrack-p-score-row">
+              <span class="vptrack-p-vp">${p.vp} ★</span>
+              <span class="vptrack-p-meta">${diffText} · 格位 ${pos}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="vptrack-loop-grid">
+          ${cellsHtml}
+          <div class="vptrack-center-arena">
+            <div class="vptrack-arena-head">
+              <div class="vptrack-arena-title">✦ 維也納名望計分板 ✦</div>
+              <div class="vptrack-arena-sub">第 ${st.round}/7 回合 · 0–75 環形計分軌</div>
+            </div>
+            <div class="vptrack-standings-grid">${cardsHtml}</div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    },
+
+    closeVpTrackModal() {
+      const modal = document.getElementById('vptrack-modal');
+      if (modal) modal.classList.add('hidden');
+    },
+
     _renderScoreboard() {
+      this._renderMiniVpLoopTrack();
       const st = this.engine.state;
       const active = this.engine.getActivePlayer();
       const list = document.getElementById('scoreboard-list');
@@ -26725,10 +28723,10 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
       const canAck = !Net || Net.mode !== 'online' || Net.isHost;
       const rowsHtml = rep.results.map(r => {
         const zTag = r.zone === 'grace'
-          ? '<span style="color:#1c6b3d;font-weight:800;">🟨 恩寵區</span>'
+          ? '<span class="emp-seal-badge emp-seal-grace">皇室嘉獎</span>'
           : (r.zone === 'disgrace'
-              ? '<span style="color:#9e1b32;font-weight:800;">⬛ 失寵區</span>'
-              : '<span style="color:#5c534c;font-weight:700;">⬜ 安全區</span>');
+              ? '<span class="emp-seal-badge emp-seal-disgrace">皇室罰則</span>'
+              : '<span class="emp-seal-badge emp-seal-safe">安全區</span>');
         return `
           <tr>
             <td><strong>${r.badge} ${this._escape(r.name)}</strong></td>
@@ -26932,6 +28930,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
         this._renderOnlineConnLamp(null);
         this.closeModal();
         this.closeChangelogModal();
+        this.closeVpTrackModal();
         if (typeof this._setSceneryMode === 'function') this._setSceneryMode(false);
         this._pickTitleCover();
         this._setLobbyView('hub');
@@ -26996,10 +28995,11 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             <h3>遊戲節奏偏好</h3>
           </div>
           <div class="settings-pref-row">
-            <span class="settings-pref-label">動畫節奏</span>
+            <span class="settings-pref-label">動畫速度</span>
             <div class="settings-seg-group">
               <button type="button" class="settings-seg-btn ${this.prefs.animPace === 'normal' ? 'active' : ''}" data-anim-pace="normal">標準</button>
-              <button type="button" class="settings-seg-btn ${this.prefs.animPace === 'fast' ? 'active' : ''}" data-anim-pace="fast">極速</button>
+              <button type="button" class="settings-seg-btn ${this.prefs.animPace === 'fast' ? 'active' : ''}" data-anim-pace="fast">快速</button>
+              <button type="button" class="settings-seg-btn ${this.prefs.animPace === 'off' ? 'active' : ''}" data-anim-pace="off">關閉</button>
             </div>
           </div>
           <div class="settings-pref-row">
@@ -27088,7 +29088,8 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
 
       box.querySelectorAll('[data-anim-pace]').forEach(btn => {
         btn.addEventListener('click', () => {
-          this.prefs.animPace = btn.dataset.animPace === 'fast' ? 'fast' : 'normal';
+          const pace = btn.dataset.animPace;
+          this.prefs.animPace = (pace === 'fast' || pace === 'off') ? pace : 'normal';
           this._applyPrefs();
           this._playSfx('click');
           box.querySelectorAll('[data-anim-pace]').forEach(b => b.classList.toggle('active', b === btn));
@@ -27291,7 +29292,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
               ${allPol.map(p => `
                 <div class="politics-item">
                   <div class="pol-card-row">
-                    <img src="${ART.politicsArtPath(p)}" alt="${this._escape(p.title)}" class="pol-art-thumb" />
+                    <div class="pol-diagram-box" aria-hidden="true">${this._buildPoliticsDiagramSVG(p)}</div>
                     <div class="pol-card-text">
                       <div class="pol-top"><span>📜【${p.deck}疊】${this._escape(p.title)}</span><span>15/10/5★</span></div>
                       <div class="pol-desc">${this._escape(p.desc)}</div>
@@ -27463,7 +29464,7 @@ body[data-anim-pace="fast"] #game-screen .action-space-box .die-cube {
             <ul>
               <li><strong>⚀ 一點【烘焙坊】</strong>：獲得總數不超過強度的蘋果捲與蛋糕，惟<strong>蘋果捲數量必須不少於蛋糕數量</strong>。獲得當下可免費直接端給咖啡廳賓客，多餘存入廚房。</li>
               <li><strong>⚁ 二點【飲品吧】</strong>：獲得總數不超過強度的紅酒與咖啡，惟<strong>紅酒數量必須不少於咖啡數量</strong>。</li>
-              <li><strong>⚂ 三點【準備客房】</strong>：準備最多等同強度的相鄰客房（首間可選一樓任一客房，後續須上下左右相鄰擴建）。基準樓層費用：一至四樓分別為 <code>0、1、2、3 克朗</code>；同色滿組獎勵：藍 <code>2/5/9/15★</code>、紅 <code>1/3/6/10🪙</code>、黃 <code>1/3/6/10👑</code>。</li>
+              <li><strong>⚂ 三點【準備客房】</strong>：準備最多等同強度的相鄰客房（首間必選 1 樓左下角，後續須上下左右相鄰擴建）。基準樓層費用：一至四樓分別為 <code>0、1、2、3 克朗</code>；同色滿組獎勵：藍 <code>2/5/9/15★</code>、紅 <code>1/3/6/10🪙</code>、黃 <code>1/3/6/10👑</code>。</li>
               <li><strong>⚃ 四點【皇室與銀行】</strong>：將強度自由分配予推進皇帝軌與獲得克朗。</li>
               <li><strong>⚄ 五點【聘用員工】</strong>：打出手牌中一張員工卡，聘用費用可折抵等同行動強度的克朗（最低為 0）。</li>
               <li><strong>⚅ 六點【萬能行動】</strong>：支付 <code>1 克朗</code>，當作一至五點任一主行動使用。每次拿骰另可支付 <code>1 克朗</code> 強化使強度 +1。</li>
