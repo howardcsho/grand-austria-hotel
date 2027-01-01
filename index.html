@@ -11023,6 +11023,752 @@ body[data-anim-pace="off"] *::after {
   }
 }
 
+/* ==========================================================================
+   v2.4 全站深炭古銅金視覺統一、古銅琺瑯按鈕標籤、頂欄瘦身、輕量檢視卡與古典終局帳單
+   ========================================================================== */
+
+/* 1. 全面統一所有彈窗、浮動視窗與開局／線上子視圖為深炭毛玻璃＋極幼古銅金 */
+.modal-box,
+.modal-box.settings-modal-box,
+.modal-box.ceremony-modal-box,
+.modal-box.codex-modal-box,
+.modal-box.rules-modal-box,
+.modal-box.nudge-modal-box,
+.top-floating-popover,
+.top-floating-popover.emperor-popover,
+.top-floating-popover.politics-popover,
+.staff-inspector,
+.lobby-panel-card,
+.setup-subview-card,
+.online-subview-card {
+  background: rgba(22, 18, 15, 0.96) !important;
+  color: #efe5d2 !important;
+  border: 1px solid rgba(201, 164, 104, 0.44) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 236, 192, 0.08) !important;
+  backdrop-filter: blur(10px);
+}
+.modal-box .modal-title,
+.modal-box h2,
+.modal-box h3,
+.top-floating-popover .popover-head,
+.staff-inspector .staff-inspector-head {
+  color: #f3d796 !important;
+  border-color: rgba(201, 164, 104, 0.28) !important;
+}
+.modal-box .modal-sub,
+.modal-box p,
+.modal-box li,
+.modal-box label,
+.top-floating-popover .pol-desc,
+.top-floating-popover .emp-tile-outcomes {
+  color: #e4d8c3 !important;
+}
+.modal-box code {
+  background: rgba(201, 164, 104, 0.16) !important;
+  color: #fae09a !important;
+  border: 1px solid rgba(201, 164, 104, 0.3);
+}
+/* 彈窗內部次級卡片（皇帝板塊、政治卡、員工選卡、圖鑑、規則、設定分區）全面深炭化 */
+.emperor-popover .emp-tile-card,
+.emperor-popover .emperor-sim-strip,
+.emperor-popover .emp-cell,
+.politics-popover .politics-item,
+.modal-box .staff-pick-card,
+.modal-box .staff-card-item,
+.staff-inspector .staff-card-item,
+.modal-box .qs-card,
+.modal-box .rules-guide-content,
+.modal-box .settings-section,
+.modal-box .codex-card,
+.modal-box .nudge-list,
+.modal-box .final-table,
+.modal-box .die-alloc-box,
+.modal-box .res-pick-box {
+  background: rgba(31, 24, 19, 0.92) !important;
+  color: #efe5d2 !important;
+  border: 1px solid rgba(201, 164, 104, 0.32) !important;
+}
+.emperor-popover .emp-cell.zone-disgrace {
+  background: rgba(110, 26, 38, 0.68) !important;
+}
+.emperor-popover .emp-cell.zone-safe {
+  background: rgba(46, 38, 33, 0.85) !important;
+}
+.emperor-popover .emp-cell.zone-grace {
+  background: rgba(96, 70, 28, 0.48) !important;
+}
+.emperor-popover .emp-tile-name,
+.politics-popover .pol-v-deck,
+.modal-box .staff-name-text,
+.staff-inspector .staff-name-text,
+.modal-box .qs-card-title {
+  color: #f4d692 !important;
+}
+.modal-box .staff-card-body,
+.staff-inspector .staff-card-body,
+.modal-box .qs-step-txt,
+.modal-box .qs-mini-note,
+.modal-box .qs-sc-chip {
+  color: #e6dac4 !important;
+}
+.modal-box .qs-act-chip,
+.modal-box .qs-sc-chip,
+.modal-box .qs-ez {
+  background: rgba(20, 15, 12, 0.78) !important;
+  border-color: rgba(201, 164, 104, 0.32) !important;
+}
+.modal-box .final-table th,
+.modal-box .final-table td {
+  border-color: rgba(201, 164, 104, 0.24) !important;
+  color: #efe5d2 !important;
+}
+.modal-box .final-table thead th {
+  background: rgba(44, 32, 22, 0.92) !important;
+  color: #f2d38a !important;
+}
+.modal-box .staff-pick-card.selected {
+  border-color: #f4d37e !important;
+  box-shadow: 0 0 0 1px rgba(244, 211, 126, 0.75), 0 6px 18px rgba(0, 0, 0, 0.55) !important;
+}
+.modal-box input,
+.modal-box select,
+.lobby-panel-card input,
+.lobby-panel-card select {
+  background: rgba(15, 11, 9, 0.9) !important;
+  color: #f3e8d4 !important;
+  border: 1px solid rgba(201, 164, 104, 0.42) !important;
+}
+
+/* 2. 古銅琺瑯質感按鈕與員工類型標籤（去高飽和現代網頁色） */
+.btn-gold {
+  background: linear-gradient(135deg, #c9a155 0%, #9b732c 100%) !important;
+  color: #1c1209 !important;
+  border: 1px solid rgba(244, 218, 154, 0.78) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 245, 215, 0.35);
+}
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d8b266 0%, #ad8235 100%) !important;
+  box-shadow: 0 4px 14px rgba(201, 164, 104, 0.36);
+}
+.btn-emerald {
+  background: linear-gradient(135deg, #355e4b 0%, #244335 100%) !important;
+  color: #f2e8d4 !important;
+  border: 1px solid rgba(164, 206, 178, 0.52) !important;
+}
+.btn-emerald:hover:not(:disabled) {
+  background: linear-gradient(135deg, #41705b 0%, #2d5342 100%) !important;
+  border-color: rgba(210, 232, 212, 0.75) !important;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #6e2b35 0%, #4b1b23 100%) !important;
+  color: #f4e8d2 !important;
+  border: 1px solid rgba(201, 164, 104, 0.58) !important;
+}
+.btn-outline,
+.btn-outline-dark,
+.btn-undo-step {
+  background: rgba(28, 21, 17, 0.9) !important;
+  color: #ebdcb9 !important;
+  border: 1px solid rgba(201, 164, 104, 0.48) !important;
+}
+.btn-outline:hover:not(:disabled),
+.btn-outline-dark:hover:not(:disabled),
+.btn-undo-step:hover:not(:disabled) {
+  background: rgba(54, 38, 26, 0.94) !important;
+  border-color: #e6c47c !important;
+  color: #fff4d8 !important;
+}
+
+.staff-cat-pill,
+.staff-strip-tag {
+  border-radius: 4px !important;
+  border: 1px solid rgba(201, 164, 104, 0.45) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+}
+.staff-cat-pill.immediate,
+.staff-strip-tag.immediate {
+  background: rgba(124, 58, 38, 0.85) !important;
+  color: #f6dec6 !important;
+  border-color: rgba(218, 152, 114, 0.58) !important;
+}
+.staff-cat-pill.oncePerRound,
+.staff-strip-tag.oncePerRound {
+  background: rgba(45, 76, 94, 0.85) !important;
+  color: #dbe9f4 !important;
+  border-color: rgba(146, 186, 214, 0.56) !important;
+}
+.staff-cat-pill.permanent,
+.staff-strip-tag.permanent {
+  background: rgba(108, 82, 34, 0.88) !important;
+  color: #f8e7bc !important;
+  border-color: rgba(226, 192, 125, 0.62) !important;
+}
+.staff-cat-pill.endGame,
+.staff-strip-tag.endGame {
+  background: rgba(50, 82, 66, 0.88) !important;
+  color: #dcf2e4 !important;
+  border-color: rgba(148, 204, 174, 0.56) !important;
+}
+.staff-strip-act-dot {
+  background: linear-gradient(135deg, #c9a155, #966e27) !important;
+  color: #1c1209 !important;
+  border: 1px solid rgba(255, 240, 198, 0.65) !important;
+}
+
+/* 3. 頂欄瘦身與 8 格順位列零截字 */
+#game-screen .top-bar {
+  gap: 6px !important;
+  padding: 0 8px !important;
+}
+#game-screen .top-popovers-bar {
+  gap: 4px !important;
+  flex-shrink: 0;
+}
+#game-screen .top-trigger-pill.is-micro-pill {
+  padding: 3px 7px !important;
+  gap: 4px !important;
+  min-height: 26px;
+  font-size: 0.7rem !important;
+}
+#game-screen .top-trigger-pill.is-micro-pill .emp-mini-bar {
+  width: 24px !important;
+}
+#game-screen .turn-order-box {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  overflow: hidden;
+}
+#game-screen .turn-slots-strip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+#game-screen .turn-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px !important;
+  font-size: 0.69rem !important;
+  max-width: none !important;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#game-screen .turn-slot-chip .ts-num {
+  font-weight: 900;
+  color: #e2c07d;
+  font-variant-numeric: tabular-nums;
+}
+#game-screen .turn-slot-chip .ts-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 245, 214, 0.75);
+}
+#game-screen .turn-slot-chip .ts-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#game-screen .turn-slot-chip .ts-die {
+  font-size: 0.72rem;
+  color: #fae094;
+  flex-shrink: 0;
+}
+
+/* 4. 全域非阻斷「輕量懸浮檢視卡」（#quick-inspector） */
+.quick-inspector {
+  position: fixed;
+  z-index: 9800;
+  width: 268px;
+  max-width: calc(100vw - 16px);
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(20, 16, 13, 0.97);
+  border: 1px solid rgba(212, 173, 98, 0.66);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 236, 192, 0.1);
+  color: #efe5d2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.quick-inspector.hidden {
+  display: none !important;
+}
+.qi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.qi-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #f4d692;
+}
+.qi-faction-pill {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: rgba(58, 42, 28, 0.9);
+  border: 1px solid rgba(212, 173, 98, 0.52);
+  color: #fae3a2;
+  white-space: nowrap;
+}
+.qi-faction-pill.blue { background: rgba(34, 72, 118, 0.88); border-color: #6ea5e0; color: #e2f0ff; }
+.qi-faction-pill.red { background: rgba(124, 34, 38, 0.88); border-color: #e07676; color: #ffe6e6; }
+.qi-faction-pill.yellow { background: rgba(132, 92, 20, 0.88); border-color: #ebc45c; color: #fff5d6; }
+.qi-faction-pill.green { background: rgba(28, 96, 66, 0.88); border-color: #5cd098; color: #e2fff0; }
+.qi-meta {
+  font-size: 0.7rem;
+  color: #cbb99a;
+  font-weight: 700;
+}
+.qi-body {
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: #f2e8d5;
+  white-space: normal;
+  word-break: break-word;
+}
+.qi-extra {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(201, 164, 104, 0.24);
+  font-size: 0.7rem;
+  color: #e8cb8e;
+}
+
+/* 5. 結束本回合溫和防漏手微提示（非阻斷暖金脈衝） */
+@keyframes etnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(235, 194, 108, 0.35); }
+  50% { box-shadow: 0 0 0 4px rgba(235, 194, 108, 0.16), 0 0 10px rgba(235, 194, 108, 0.42); }
+}
+.end-turn-nudge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(42, 30, 18, 0.92);
+  border: 1px solid rgba(235, 194, 108, 0.72);
+  color: #fae19e;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: etnPulse 2.2s ease-in-out infinite;
+}
+.end-turn-nudge-pill .etn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5cf74;
+}
+
+/* 6. 1908 古典「最終榮譽結算帳單」（.ceremony-modal-box） */
+.modal-box.ceremony-modal-box {
+  max-width: 780px;
+  width: min(94vw, 780px);
+  padding: 18px 22px 16px;
+}
+.ceremony-head {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 164, 104, 0.3);
+  margin-bottom: 12px;
+}
+.ceremony-crest {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: #c8a86b;
+  font-weight: 700;
+}
+.ceremony-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #f6dc9b;
+  letter-spacing: 0.12em;
+  margin: 4px 0 8px;
+}
+.ceremony-champion-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(164, 118, 42, 0.3), rgba(62, 42, 18, 0.72));
+  border: 1px solid rgba(244, 211, 126, 0.68);
+  color: #fae9be;
+  font-size: 0.84rem;
+}
+.ceremony-table-wrap {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 104, 0.38);
+  background: rgba(16, 12, 10, 0.86);
+}
+.ceremony-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ceremony-table th,
+.ceremony-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(201, 164, 104, 0.18);
+  text-align: center;
+  color: #ece0c9;
+  font-size: 0.8rem;
+}
+.ceremony-table thead th {
+  background: rgba(38, 28, 20, 0.94);
+  color: #e8cb8e;
+  border-bottom: 1px solid rgba(201, 164, 104, 0.42);
+}
+.ceremony-cat-th,
+.ceremony-label-td {
+  text-align: left !important;
+  font-weight: 700;
+  color: #d9c6a5 !important;
+}
+.ceremony-p-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  color: #f6ebd5;
+}
+.ceremony-p-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 245, 214, 0.85);
+}
+.ceremony-rank-tag {
+  font-size: 0.66rem;
+  color: #c8ab73;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+.ceremony-player-th.is-champion-col,
+.ceremony-val-td.is-champion-col {
+  background: rgba(201, 164, 104, 0.1);
+}
+.ceremony-val-td.is-neg {
+  color: #e78a94 !important;
+}
+.ceremony-total-row td {
+  background: rgba(44, 31, 18, 0.95);
+  border-top: 1.5px solid rgba(226, 192, 125, 0.65);
+  border-bottom: none;
+  padding: 10px;
+}
+.ceremony-total-td {
+  font-size: 1.05rem !important;
+  color: #f6dc9b !important;
+}
+.ceremony-total-td.is-champion-cell {
+  background: linear-gradient(135deg, rgba(182, 134, 48, 0.38), rgba(92, 62, 20, 0.65));
+  box-shadow: inset 0 0 0 1px rgba(246, 220, 155, 0.62);
+  color: #fff3cc !important;
+}
+.ceremony-highlights {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.ceremony-highlights .highlight-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(30, 22, 17, 0.9);
+  border: 1px solid rgba(201, 164, 104, 0.32);
+  color: #dfd0b4;
+  font-size: 0.72rem;
+}
+.ceremony-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(201, 164, 104, 0.24);
+}
+.ceremony-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   v2.5 深色彈窗高對比修復、暗金屬政治標籤、背景對手名片脈衝與速覽雙行考核
+   ========================================================================== */
+
+/* 1. 皇帝軌彈窗三張考核卡與圖鑑皇室卡高對比文字（徹底消除深字配深底） */
+.emperor-popover .emp-tile-round,
+.modal-box .emp-tile-round {
+  color: #cbbba0 !important;
+  font-weight: 700;
+}
+.emperor-popover .emp-step-num,
+.emperor-popover .emp-vp-tag {
+  color: #f0e4cd !important;
+}
+.emperor-popover .emp-empty-dot {
+  color: rgba(235, 215, 180, 0.45) !important;
+}
+.emperor-popover .emp-bonus-line,
+.visual-3col .emp-bonus-line,
+.modal-box .emp-bonus-line {
+  color: #f4e6c6 !important;
+  background: rgba(164, 124, 48, 0.18) !important;
+  border-left: 2.5px solid #d4aa52 !important;
+  padding: 3px 7px !important;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.emperor-popover .emp-bonus-line strong,
+.modal-box .emp-bonus-line strong {
+  color: #fae094 !important;
+}
+.emperor-popover .emp-penalty-line,
+.visual-3col .emp-penalty-line,
+.modal-box .emp-penalty-line {
+  color: #f7b4b4 !important;
+  background: rgba(138, 34, 46, 0.24) !important;
+  border-left: 2.5px solid #d66874 !important;
+  padding: 3px 7px !important;
+  border-radius: 4px;
+  margin-top: 4px !important;
+  font-weight: 600;
+}
+.emperor-popover .emp-penalty-line strong,
+.modal-box .emp-penalty-line strong {
+  color: #ffd0d0 !important;
+}
+.emperor-popover .emperor-sim-strip,
+.emperor-popover .emperor-sim-strip span {
+  color: #efe2c6 !important;
+}
+
+/* 2. 政治里程碑暗金／暗銀／古銅金屬質感獎分標籤（去亮白高反差底） */
+.politics-popover .pol-tier-chip,
+.visual-3col .pol-tier-chip,
+.modal-box .pol-tier-chip {
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+}
+.politics-popover .pol-tier-chip.tier-0,
+.visual-3col .pol-tier-chip.tier-0,
+.modal-box .pol-tier-chip.tier-0 {
+  background: linear-gradient(135deg, rgba(134, 100, 34, 0.9), rgba(76, 54, 16, 0.95)) !important;
+  border: 1px solid #e6c373 !important;
+  color: #fff2cc !important;
+}
+.politics-popover .pol-tier-chip.tier-1,
+.visual-3col .pol-tier-chip.tier-1,
+.modal-box .pol-tier-chip.tier-1 {
+  background: linear-gradient(135deg, rgba(84, 94, 106, 0.9), rgba(46, 53, 62, 0.95)) !important;
+  border: 1px solid #c2cdd9 !important;
+  color: #eef3f8 !important;
+}
+.politics-popover .pol-tier-chip.tier-2,
+.visual-3col .pol-tier-chip.tier-2,
+.modal-box .pol-tier-chip.tier-2 {
+  background: linear-gradient(135deg, rgba(118, 72, 42, 0.9), rgba(68, 38, 20, 0.95)) !important;
+  border: 1px solid #d89a6a !important;
+  color: #f8e3d0 !important;
+}
+.politics-popover .pol-tier-chip.taken,
+.visual-3col .pol-tier-chip.taken,
+.modal-box .pol-tier-chip.taken {
+  background: linear-gradient(135deg, rgba(58, 38, 24, 0.96), rgba(30, 18, 12, 0.98)) !important;
+  border-color: #f4d37e !important;
+  color: #fae8b8 !important;
+}
+.politics-popover .pol-prog-badge,
+.modal-box .pol-prog-badge {
+  background: rgba(48, 34, 22, 0.92) !important;
+  color: #f0d79a !important;
+  border: 1px solid rgba(201, 164, 104, 0.48) !important;
+}
+
+/* 3. 背景對手動作時僅於左側經營者名片輕微脈衝（絕不閃人類盤面） */
+@keyframes fxOppCardPulse {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(235, 194, 108, 0); }
+  35% { box-shadow: inset 0 0 0 1.5px rgba(244, 210, 126, 0.92), 0 0 12px rgba(235, 194, 108, 0.42); }
+}
+.fx-opp-card-pulse {
+  animation: fxOppCardPulse 0.68s ease-out;
+}
+
+/* 4. 開局來源徽章完整顯示零截字 ＋ 右欄雙行考核摘要 */
+.ctx-source-badge {
+  max-width: none !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+}
+.rrh-emp-note {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+.rrh-emp-line-bonus,
+.rrh-emp-line-pen {
+  font-size: 0.63rem;
+  line-height: 1.24;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rrh-emp-line-bonus {
+  color: #f4e6c6;
+}
+.rrh-emp-line-bonus strong {
+  color: #fae094;
+}
+.rrh-emp-line-pen {
+  color: #f2b0b4;
+}
+.rrh-emp-line-pen strong {
+  color: #ffd0d0;
+}
+
+/* ==========================================================================
+   v2.5b 全站彈窗深色對比清場（1–6 點行動彈窗、選卡、圖鑑、線上聊天室等）
+   ========================================================================== */
+
+/* 1. 1–6 點行動彈窗與分頁元件深色化 */
+.modal-box .alloc-row {
+  background: rgba(34, 26, 21, 0.94) !important;
+  border-color: rgba(201, 164, 104, 0.36) !important;
+  color: #f2e7d3 !important;
+}
+.modal-box .qty-btn {
+  background: rgba(48, 36, 27, 0.96) !important;
+  border-color: rgba(201, 164, 104, 0.52) !important;
+  color: #f6e6c4 !important;
+}
+.modal-box .qty-val {
+  color: #fae29c !important;
+}
+.modal-box .boost-toggle-box {
+  background: rgba(201, 164, 104, 0.16) !important;
+  border-color: rgba(226, 188, 92, 0.58) !important;
+  color: #f6e5c0 !important;
+}
+.modal-box .seg-btn {
+  background: rgba(34, 26, 21, 0.94) !important;
+  border-color: rgba(201, 164, 104, 0.42) !important;
+  color: #e8dbc4 !important;
+}
+.modal-box .seg-btn.active {
+  background: linear-gradient(135deg, #7c202d, #52131c) !important;
+  border-color: #f4d37e !important;
+  color: #fff5d6 !important;
+}
+.modal-box input[type="checkbox"] {
+  accent-color: #c9a155;
+}
+
+/* 2. 員工選卡、詳情窗與圖鑑卡片統一 */
+.modal-box .staff-card-top,
+.staff-inspector .staff-card-top {
+  background: linear-gradient(90deg, rgba(44, 33, 26, 0.96), rgba(31, 24, 19, 0.96)) !important;
+}
+.modal-box .staff-card-body,
+.staff-inspector .staff-card-body {
+  background: rgba(24, 18, 14, 0.95) !important;
+  border-top-color: rgba(201, 164, 104, 0.24) !important;
+  color: #e8dcc6 !important;
+}
+.modal-box .politics-item,
+.modal-box .emp-tile-card,
+.modal-box .simple-rule-card {
+  background: rgba(31, 24, 19, 0.94) !important;
+  border-color: rgba(201, 164, 104, 0.34) !important;
+  color: #efe5d2 !important;
+}
+.modal-box .politics-item .pol-desc {
+  color: #e4d8c3 !important;
+}
+.modal-box .emp-tile-head {
+  color: #f4d692 !important;
+}
+.modal-box .guest-card,
+.modal-box .guest-card .guest-body {
+  color: #291b14 !important;
+}
+
+/* 3. 其餘細元件對比修復與線上交誼廳深炭統一 */
+.modal-box .emp-seal-safe {
+  background: rgba(180, 165, 145, 0.2) !important;
+  border-color: rgba(201, 185, 160, 0.5) !important;
+  color: #ece0cb !important;
+}
+.popover-close-btn {
+  background: rgba(42, 30, 22, 0.92) !important;
+  border-color: rgba(201, 164, 104, 0.52) !important;
+  color: #f3d796 !important;
+}
+.emperor-popover .emp-audit-pill.next {
+  color: #1c1209 !important;
+}
+.emperor-popover .emp-audit-pill.upcoming {
+  background: rgba(58, 44, 32, 0.92) !important;
+  color: #e2cfa8 !important;
+}
+.emperor-popover .emp-tile-card.is-next-audit {
+  border-color: #f0c45a !important;
+}
+.modal-box .modal-footer {
+  border-top-color: rgba(201, 164, 104, 0.28) !important;
+}
+.modal-box .final-table tr.winner-row {
+  background: rgba(182, 134, 48, 0.26) !important;
+}
+.ingame-chat-drawer {
+  background: rgba(22, 18, 15, 0.96) !important;
+  border: 1px solid rgba(201, 164, 104, 0.46) !important;
+  color: #efe5d2 !important;
+}
+.ingame-chat-drawer .ingame-chat-head {
+  background: rgba(34, 25, 19, 0.95) !important;
+  border-bottom: 1px solid rgba(201, 164, 104, 0.3) !important;
+  color: #f3d796 !important;
+}
+.ingame-chat-drawer .online-chat-messages {
+  background: rgba(16, 12, 10, 0.92) !important;
+  border-color: rgba(201, 164, 104, 0.26) !important;
+  color: #efe5d2 !important;
+}
+.ingame-chat-drawer .emote-chip {
+  background: rgba(42, 31, 23, 0.94) !important;
+  border-color: rgba(201, 164, 104, 0.44) !important;
+  color: #f2e4c6 !important;
+}
+.ingame-chat-drawer .online-input {
+  background: rgba(15, 11, 9, 0.94) !important;
+  border-color: rgba(201, 164, 104, 0.44) !important;
+  color: #f3e8d4 !important;
+}
+
 </style>
 </head>
 <body>
@@ -11086,7 +11832,7 @@ body[data-anim-pace="off"] *::after {
         <span class="poster-sep" aria-hidden="true">·</span>
         <button type="button" id="btn-hub-settings" class="poster-text-link">設定</button>
         <span class="poster-sep poster-ver-sep" aria-hidden="true">·</span>
-        <button type="button" id="btn-version-badge" class="poster-text-link poster-ver-link" title="點擊檢視更新日誌">v2.3</button>
+        <button type="button" id="btn-version-badge" class="poster-text-link poster-ver-link" title="點擊檢視更新日誌">v2.5</button>
       </div>
     </div>
 
@@ -11276,12 +12022,11 @@ body[data-anim-pace="off"] *::after {
         <div id="turn-slots-strip" class="turn-slots-strip"></div>
       </div>
 
-      <!-- 中間復古金色浮動觸發膠囊：皇帝軌 ＋ 帝國政治 -->
+      <!-- 中間精簡單色古銅金微徽章入口：皇帝軌 ＋ 帝國政治（右欄已常駐速覽，釋放空間予 8 格順位列） -->
       <div class="top-popovers-bar">
         <div class="top-popover-wrap" id="wrap-top-emperor">
-          <button type="button" id="btn-top-emperor" class="top-trigger-pill top-emperor-pill" aria-expanded="false">
-            <img src="data:image/webp;base64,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" alt="" width="16" height="16" class="top-ico-webp" onerror="this.style.display='none'" />
-            <span>皇帝軌</span>
+          <button type="button" id="btn-top-emperor" class="top-trigger-pill top-emperor-pill is-micro-pill" aria-expanded="false" title="點擊展開完整皇帝評鑑軌">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e2c07d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 15l2-8 5 4 5-4 2 8H5z"/></svg>
             <strong id="top-emperor-badge" class="top-trigger-val">0/13</strong>
             <span id="top-emperor-status" class="emp-status-chip is-danger">危</span>
             <span class="emp-mini-bar" aria-hidden="true"><span id="top-emperor-progress" class="emp-mini-bar-fill"></span></span>
@@ -11298,14 +12043,13 @@ body[data-anim-pace="off"] *::after {
         </div>
 
         <div class="top-popover-wrap" id="wrap-top-politics">
-          <button type="button" id="btn-top-politics" class="top-trigger-pill" aria-expanded="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e2c07d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5H3z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
-            <span>政治</span>
+          <button type="button" id="btn-top-politics" class="top-trigger-pill is-micro-pill" aria-expanded="false" title="點擊展開帝國政治里程碑">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e2c07d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5H3z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
             <span id="top-politics-badges" class="top-pol-mini-badges"></span>
           </button>
           <div id="politics-popover" class="top-floating-popover politics-popover visual-politics-popover hidden" role="dialog" aria-label="帝國政治里程碑">
             <div class="popover-head">
-              <span>🏛️ 帝國政治里程碑（依序獲 金15★ ／ 銀10★ ／ 銅5★）</span>
+              <span>帝國政治里程碑（依序獲 金 15★ ／ 銀 10★ ／ 銅 5★）</span>
               <button type="button" class="popover-close-btn" data-close-popover="politics" aria-label="關閉">✕</button>
             </div>
             <div id="politics-cards-list" class="politics-cards-list visual-3col"></div>
@@ -11463,7 +12207,8 @@ body[data-anim-pace="off"] *::after {
     <!-- 浮動詳情窗透明點擊關閉遮罩（供 iPad / 電腦點擊空白處關閉） -->
     <div id="popover-dismiss-backdrop" class="popover-dismiss-backdrop hidden"></div>
 
-    <!-- Wave 2 / 2.5 / 3A / 4B 非阻塞浮動層：行動格預覽、對手速覽、近三步速覽、斷線提示、輪到你了橫幅、毛氈骰盤與回合確認幕卡 -->
+    <!-- Wave 2 / 2.5 / 3A / 4B / v2.4 非阻塞浮動層：輕量檢視卡、行動格預覽、對手速覽、近三步速覽、斷線提示、輪到你了橫幅、毛氈骰盤與回合確認幕卡 -->
+    <div id="quick-inspector" class="quick-inspector hidden" role="tooltip" aria-hidden="true"></div>
     <div id="action-hover-preview" class="action-hover-preview hidden" role="tooltip"></div>
     <div id="opponent-quick-peek" class="opponent-quick-peek hidden" role="dialog" aria-label="對手盤面速覽"></div>
     <div id="recent-steps-popover" class="recent-steps-popover hidden" role="dialog" aria-label="最近三步戰況"></div>
@@ -12396,13 +13141,35 @@ body[data-anim-pace="off"] *::after {
     { color: '#2d7a4f', badge: '🟢', name: '翡翠綠' }
   ];
 
-  const GAME_VERSION = 'v2.3';
+  const GAME_VERSION = 'v2.5';
 
   const CHANGELOG = [
     {
+      version: 'v2.5',
+      title: '深色彈窗對比優化、AI 經濟策略重調與速覽細節打磨',
+      isLatest: true,
+      items: [
+        '優化全站深色彈窗文字對比度：皇帝軌三張考核卡改採高辨識暖象牙金「御賞」與柔粉紅「失寵」標示，政治里程碑同步升級暗金／暗銀／古銅金屬質感標籤。',
+        '重調策略對手（AI）經濟與開房決策：納入真實房價、空房飽和度、綠客單次配對與低現金保底機制，讓開局與中盤現金流與營運節奏更自然健康。',
+        '修正背景對手開房與操作時誤閃人類盤面的問題，改於左側對應經營者名片呈現柔和脈衝。',
+        '打磨右欄皇室速覽（雙行賞罰清楚顯示與更鮮明三段色帶）、修正開局賓客列方向與來源徽章截字，並清除近況速覽殘留彩色圖示。'
+      ]
+    },
+    {
+      version: 'v2.4',
+      title: '全站深炭古銅金統一、零心算檢視與古典終局帳單',
+      isLatest: false,
+      items: [
+        '全站視覺統一：皇帝軌、政治里程碑、員工聘用、開局設定、線上大廳、卡牌圖鑑、規則書與設定中樞全面換裝深炭毛玻璃＋極幼古銅金與古銅琺瑯風格。',
+        '頂欄瘦身升級：將皇室與政治精簡為極細微徽章入口，釋放橫向空間予 1–8 號蛇形順位列，確保 4 人局名稱清晰可辨。',
+        '零心算輔助：新增全域非阻斷「懸浮檢視卡」（桌面懸停／平板長按即時查閱無截斷完整卡片說明）、行動與開房員工折抵預覽，以及「結束本回合」溫和防漏手微提示。',
+        '全新 1908「最終榮譽結算帳單」：逐列清晰對照全場各項得分明細，並支援一鍵開啟 0–75 計分板或檢視終局盤面。'
+      ]
+    },
+    {
       version: 'v2.3',
       title: '右欄常駐皇室與政治速覽、開局首房規則校準',
-      isLatest: true,
+      isLatest: false,
       items: [
         '新增右欄頂部常駐「皇室與政治速覽」（支援一鍵收合），免開彈窗即一眼掌握皇室進度、下回考核與三項里程碑戰況。',
         '校準開局籌備規則：首間準備客房鎖定由 1 樓左下角出發並相鄰擴展（含 AI 與一鍵推薦開局）。'
@@ -17237,12 +18004,29 @@ body[data-anim-pace="off"] *::after {
           engine.finishPendingPrepRooms(player.id);
           return;
         }
-        const bestRoom = this._chooseBestRoomToPrepare(player, valid);
+        const curRound = (engine.state && engine.state.round) || 1;
+        const unmetNeeds = this._getUnmetGuestColorNeeds(player);
+        const bestRoom = this._chooseBestRoomToPrepare(player, valid, curRound, unmetNeeds);
         if (!bestRoom) {
           engine.finishPendingPrepRooms(player.id);
-        } else {
-          engine.prepareRoomFromPending(player.id, bestRoom.row, bestRoom.col);
+          return;
         }
+
+        // v2.5 經濟收手策略：非開局籌備且已準備至少 1 間時，避免燒光現金或屯積過多空房
+        if (!top.isInitialSetup && top.preparedSoFar >= 1 && bestRoom.cost > 0) {
+          const rm = player.hotel.rooms[bestRoom.row][bestRoom.col];
+          const isUrgentMatch = (unmetNeeds[rm.color] || 0) > 0 || unmetNeeds.green > 0;
+          const isGroupComplete = this._wouldCompleteOrFinishGroup(player, bestRoom.row, bestRoom.col);
+          const prepCount = this._countUnoccupiedPreparedRooms(player);
+          const lowCashBreak = curRound <= 5 && (player.krone - bestRoom.cost < 2) && !isUrgentMatch && !isGroupComplete;
+          const oversupplyBreak = prepCount >= 4 && !isGroupComplete;
+          if (lowCashBreak || oversupplyBreak) {
+            engine.finishPendingPrepRooms(player.id);
+            return;
+          }
+        }
+
+        engine.prepareRoomFromPending(player.id, bestRoom.row, bestRoom.col);
         return;
       }
 
@@ -17571,12 +18355,69 @@ body[data-anim-pace="off"] *::after {
       return best;
     },
 
-    _chooseBestRoomToPrepare(player, validRooms) {
-      if (!validRooms || validRooms.length === 0) return null;
-      const neededColors = new Set();
-      for (const g of player.cafe) {
-        if (g && g.color !== 'green') neededColors.add(g.color);
+    _countUnoccupiedPreparedRooms(player) {
+      let total = 0;
+      const byColor = { blue: 0, red: 0, yellow: 0 };
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 5; c++) {
+          const rm = player.hotel.rooms[r][c];
+          if (rm.status === 'prepared') {
+            total++;
+            if (byColor[rm.color] !== undefined) byColor[rm.color]++;
+          }
+        }
       }
+      return total;
+    },
+
+    _getUnmetGuestColorNeeds(player) {
+      const avail = { blue: 0, red: 0, yellow: 0 };
+      let availTotal = 0;
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 5; c++) {
+          const rm = player.hotel.rooms[r][c];
+          if (rm.status === 'prepared') {
+            availTotal++;
+            if (avail[rm.color] !== undefined) avail[rm.color]++;
+          }
+        }
+      }
+      const unmet = { blue: 0, red: 0, yellow: 0, green: 0 };
+      const greens = [];
+      for (const g of player.cafe) {
+        if (!g) continue;
+        if (g.color === 'green') {
+          greens.push(g);
+        } else if (avail[g.color] > 0) {
+          avail[g.color]--;
+          availTotal--;
+        } else {
+          unmet[g.color] = (unmet[g.color] || 0) + 1;
+        }
+      }
+      for (let i = 0; i < greens.length; i++) {
+        if (availTotal > 0) availTotal--;
+        else unmet.green++;
+      }
+      return unmet;
+    },
+
+    _wouldCompleteOrFinishGroup(player, row, col) {
+      const rm = player.hotel.rooms[row][col];
+      if (!rm) return false;
+      const grp = player.hotel.groups[rm.groupId];
+      if (!grp || !Array.isArray(grp.cells)) return false;
+      const emptyCells = grp.cells.filter(cell => player.hotel.rooms[cell.row][cell.col].status === 'empty').length;
+      return emptyCells === 1 && grp.size >= 2;
+    },
+
+    _chooseBestRoomToPrepare(player, validRooms, round = 1, unmetNeeds = null) {
+      if (!validRooms || validRooms.length === 0) return null;
+      const needs = unmetNeeds || this._getUnmetGuestColorNeeds(player);
+      const isEarly = round <= 3;
+      const costWeight = isEarly ? 3.2 : 1.8;
+      const endVpWeight = isEarly ? 1.1 : 2.2;
+      const freeBonus = isEarly ? 4.5 : 2.0;
 
       let best = validRooms[0];
       let bestScore = -999;
@@ -17586,10 +18427,11 @@ body[data-anim-pace="off"] *::after {
         const grp = player.hotel.groups[rm.groupId];
         const builtInGrp = grp.cells.filter(cell => player.hotel.rooms[cell.row][cell.col].status !== 'empty').length;
 
-        let sc = rm.prepVP * 3 + rm.endVP * 1.6 - cand.cost * 2.0;
-        if (cand.cost === 0) sc += 3;
-        if (neededColors.has(rm.color)) sc += 8;
-        sc += builtInGrp * 2.5;
+        let sc = rm.prepVP * 3.0 + rm.endVP * endVpWeight - cand.cost * costWeight;
+        if (cand.cost === 0) sc += freeBonus;
+        if ((needs[rm.color] || 0) > 0) sc += 8.5;
+        else if (needs.green > 0) sc += 4.0;
+        sc += builtInGrp * 2.4;
 
         if (sc > bestScore) {
           bestScore = sc;
@@ -17647,7 +18489,7 @@ body[data-anim-pace="off"] *::after {
         if (!prev.valid) return;
         const act = prev.effectiveAction;
         const S = prev.strength;
-        let score = S * 2.5 - prev.extraCost * 2.6;
+        let score = S * 2.4 - prev.extraCost * (useBoost ? 3.6 : 2.8);
         if (!isPharaoh) {
           score += (prev.bonusVP || 0) * 2.2 + (prev.bonusEmperor || 0) * (2.5 + empUrgency * 1.8);
           if (prev.bonusPrepRoom) score += 2.5;
@@ -17683,10 +18525,24 @@ body[data-anim-pace="off"] *::after {
         } else if (act === 3) {
           const preparedRooms = this._simulateRoomPrepBatch(engine, player, S, prev.extraCost);
           if (preparedRooms.length === 0) return;
-          score += preparedRooms.length * 5.8;
-          for (const pr of preparedRooms) {
-            if (pr.matchesWaitingGuest) score += 6.5;
-            score += pr.prepVP * 2.5;
+          const existingPrepared = this._countUnoccupiedPreparedRooms(player);
+          let totalRoomCost = 0;
+          let roomBatchScore = 0;
+          preparedRooms.forEach((pr, idx) => {
+            totalRoomCost += pr.cost || 0;
+            const saturated = (existingPrepared + idx) >= 3 && !pr.matchesWaitingGuest && !pr.completesGroup;
+            roomBatchScore += saturated ? 1.4 : 4.6;
+            if (pr.matchesWaitingGuest) roomBatchScore += 6.5;
+            if (pr.completesGroup) roomBatchScore += 4.0;
+            roomBatchScore += pr.prepVP * 2.4;
+          });
+          const kroneAfter = player.krone - prev.extraCost - totalRoomCost;
+          score += roomBatchScore - totalRoomCost * 2.2;
+          if (st.round <= 5 && kroneAfter < 3) {
+            score -= (kroneAfter < 1 ? 8.5 : 4.5);
+          }
+          if (useBoost && preparedRooms.length <= Math.max(1, S - 1)) {
+            score -= 3.5; // 強化後未多開出有價值房間則不花錢強化
           }
           options.push({
             score,
@@ -17701,11 +18557,26 @@ body[data-anim-pace="off"] *::after {
             });
           } else {
             const nextEmpRound = st.round <= 3 ? 3 : (st.round <= 5 ? 5 : 7);
-            const targetGrace = D.EMPEROR_RETREAT[nextEmpRound] + 3;
+            const retreat = D.EMPEROR_RETREAT[nextEmpRound];
+            const targetGrace = retreat + 3;
             const empWant = Math.max(0, Math.min(S, targetGrace - player.emperor));
-            const emp = empUrgency >= 0.8 ? empWant : Math.min(S, Math.floor(S / 2));
-            const kr = S - emp;
-            score += emp * (3.2 + empUrgency * 2.4) + kr * (player.krone <= 2 ? 4.0 : 2.3);
+            const isAuditNow = (st.round === 3 || st.round === 5 || st.round === 7);
+            const canRescueAudit = isAuditNow && (
+              (player.emperor <= retreat && player.emperor + S >= retreat + 1) ||
+              (player.emperor < targetGrace && player.emperor + S >= targetGrace)
+            );
+            let emp;
+            let kr;
+            if (player.krone <= 2 && !canRescueAudit) {
+              const minKr = Math.min(S, Math.max(2, Math.ceil(S / 2)));
+              emp = Math.min(empWant, S - minKr);
+              kr = S - emp;
+            } else {
+              emp = empUrgency >= 0.8 ? empWant : Math.min(S, Math.floor(S / 2));
+              kr = S - emp;
+            }
+            const krWeight = player.krone <= 2 ? 5.6 : (player.krone <= 4 ? 3.5 : 2.3);
+            score += emp * (3.0 + empUrgency * 2.3) + kr * krWeight;
             options.push({
               score,
               payload: { dieFace, useBoost: isPharaoh ? false : useBoost, targetAction, actionParams: { emperor: emp, krone: kr } }
@@ -17717,8 +18588,12 @@ body[data-anim-pace="off"] *::after {
           if (affordable.length === 0) return;
           const bestStaff = this._pickBestStaffCard(player, affordable, st, S);
           if (!bestStaff) return;
+          const netCost = Math.max(0, bestStaff.cost - S);
           const saved = Math.min(bestStaff.cost, S);
-          score += 7.5 + saved * 2.4 + (8 - st.round) * 1.1;
+          score += 7.0 + saved * 2.2 + (8 - st.round) * 1.0 - netCost * 1.4;
+          if (st.round <= 5 && (remKrone - netCost) < 2 && bestStaff.category !== 'permanent' && bestStaff.category !== 'oncePerRound') {
+            score -= 4.2;
+          }
           options.push({
             score,
             payload: { dieFace, useBoost: isPharaoh ? false : useBoost, targetAction, actionParams: { staffCardId: bestStaff.id } }
@@ -17765,25 +18640,44 @@ body[data-anim-pace="off"] *::after {
     _simulateRoomPrepBatch(engine, player, maxCount, extraActionCost) {
       const simPlayer = JSON.parse(JSON.stringify(player));
       simPlayer.krone -= extraActionCost;
-      const neededColors = new Set(simPlayer.cafe.filter(Boolean).map(g => g.color));
+      const curRound = (engine.state && engine.state.round) || 1;
+      const unmet = this._getUnmetGuestColorNeeds(simPlayer);
+      let prepCount = this._countUnoccupiedPreparedRooms(simPlayer);
       const chosen = [];
 
       for (let i = 0; i < maxCount; i++) {
         const valid = engine.getValidPrepRooms(simPlayer, 0, false);
         if (valid.length === 0) break;
-        const pick = this._chooseBestRoomToPrepare(simPlayer, valid);
+        const pick = this._chooseBestRoomToPrepare(simPlayer, valid, curRound, unmet);
         if (!pick) break;
         const rm = simPlayer.hotel.rooms[pick.row][pick.col];
-        const matches = neededColors.has(rm.color) || neededColors.has('green');
-        if (pick.cost > 0 && !matches && simPlayer.krone - pick.cost < 1 && i > 0) break;
+        let matchesUrgent = false;
+        if ((unmet[rm.color] || 0) > 0) {
+          matchesUrgent = true;
+        } else if (unmet.green > 0) {
+          matchesUrgent = true;
+        }
+        const completesGroup = this._wouldCompleteOrFinishGroup(simPlayer, pick.row, pick.col);
+
+        if (i > 0 && pick.cost > 0) {
+          if (curRound <= 5 && (simPlayer.krone - pick.cost < 2) && !matchesUrgent && !completesGroup) break;
+          if (prepCount >= 4 && !completesGroup) break;
+        }
+
+        // 每間模擬房最多消耗 1 次「急需賓客配對」（修正綠客重複疊加）
+        if ((unmet[rm.color] || 0) > 0) unmet[rm.color]--;
+        else if (unmet.green > 0) unmet.green--;
 
         simPlayer.krone -= pick.cost;
         rm.status = 'prepared';
+        prepCount++;
         chosen.push({
           row: pick.row,
           col: pick.col,
+          cost: pick.cost,
           prepVP: rm.prepVP,
-          matchesWaitingGuest: matches
+          matchesWaitingGuest: matchesUrgent,
+          completesGroup
         });
       }
       return chosen;
@@ -21058,6 +21952,26 @@ body[data-anim-pace="off"] *::after {
           }
 
           case 'deliverResources': {
+            const isViewed = ev.playerId === viewedPlayerId;
+            if (!isViewed) {
+              // 背景玩家（AI／遠端）自廚房上菜或拿餐：絕不觸發目前檢視盤面之廚房／咖啡座動畫
+              const oppCardSel = `[data-player-score="${ev.playerId}"]`;
+              this._retriggerClass(oppCardSel, 'fx-opp-card-pulse', 680);
+              if (ev.fromSource && ev.fromSource.startsWith('action_')) {
+                const face = ev.fromSource.split('_')[1];
+                const fromAct = this._centerOf(`[data-action-face="${face}"]`);
+                const toOpp = this._centerOf(oppCardSel);
+                if (fromAct && toOpp && Array.isArray(ev.deliveries) && ev.deliveries[0]) {
+                  this.flyArc(fromAct, toOpp, this._tokenVisualHTML('food', ev.deliveries[0].res, 20), {
+                    duration: 300,
+                    arcHeight: 34,
+                    tokenClass: 'fx-dish-orb fx-painted-orb'
+                  });
+                }
+              }
+              break;
+            }
+
             let fromSelector = '#kitchen-tokens';
             if (ev.fromSource && ev.fromSource.startsWith('action_')) {
               const face = ev.fromSource.split('_')[1];
@@ -21068,7 +21982,6 @@ body[data-anim-pace="off"] *::after {
             } else if (document.querySelector('.kitchen-box .pending-food-tray')) {
               fromSelector = '.kitchen-box .pending-food-tray';
             }
-            const isViewed = ev.playerId === viewedPlayerId;
 
             // 統計各廚房格實際落位增量，最後一顆落位時浮出暖金 +N
             const kitchenTotals = {};
@@ -21087,16 +22000,12 @@ body[data-anim-pace="off"] *::after {
               const foodHtml = this._tokenVisualHTML('food', d.res, 22);
               let to = null;
               let targetSelector = null;
-              if (isViewed) {
-                if (d.target === 'cafe') {
-                  targetSelector = `[data-order-anchor="${d.tableIndex}-${d.orderIndex}"]`;
-                  to = this._centerOf(targetSelector) || this._centerOf(`[data-cafe-table="${d.tableIndex}"]`);
-                } else {
-                  targetSelector = `[data-kitchen-res="${d.res}"]`;
-                  to = this._centerOf(targetSelector) || this._centerOf('#kitchen-tokens');
-                }
+              if (d.target === 'cafe') {
+                targetSelector = `[data-order-anchor="${d.tableIndex}-${d.orderIndex}"]`;
+                to = this._centerOf(targetSelector) || this._centerOf(`[data-cafe-table="${d.tableIndex}"]`);
               } else {
-                to = this._centerOf(`[data-player-score="${ev.playerId}"]`);
+                targetSelector = `[data-kitchen-res="${d.res}"]`;
+                to = this._centerOf(targetSelector) || this._centerOf('#kitchen-tokens');
               }
 
               if (d.target !== 'cafe') kitchenSeen[d.res] = (kitchenSeen[d.res] || 0) + 1;
@@ -21108,13 +22017,13 @@ body[data-anim-pace="off"] *::after {
                 arcHeight: 42,
                 tokenClass: 'fx-dish-orb fx-painted-orb',
                 onArrive: () => {
-                  if (isViewed && targetSelector) {
+                  if (targetSelector) {
                     this._retriggerClass(targetSelector, d.target === 'cafe' ? 'slot-pop-anim fx-warm-halo' : 'bump-anim', 520);
                   }
-                  if (isViewed && isLastForKitchenRes && to) {
+                  if (isLastForKitchenRes && to) {
                     this.floatText(to, `+${kitchenTotals[d.res]}`, 'fx-gold');
                   }
-                  if (isViewed && d.target === 'cafe' && viewedP && viewedP.cafe && viewedP.cafe[d.tableIndex]) {
+                  if (d.target === 'cafe' && viewedP && viewedP.cafe && viewedP.cafe[d.tableIndex]) {
                     const g = viewedP.cafe[d.tableIndex];
                     const allFilled = Array.isArray(g.orders) && g.orders.every((o, oi) => g.filled && g.filled[oi]);
                     if (allFilled) {
@@ -21140,7 +22049,9 @@ body[data-anim-pace="off"] *::after {
                 scheduleComboReward(() => this.floatText(pt, `+${ev.gainVP} ★`, 'fx-vp'));
               }
             } else {
-              const pPt = this._centerOf(`[data-player-score="${ev.playerId}"]`);
+              const oppSel = `[data-player-score="${ev.playerId}"]`;
+              this._retriggerClass(oppSel, 'fx-opp-card-pulse', 720);
+              const pPt = this._centerOf(oppSel);
               if (ev.gainVP > 0) {
                 scheduleComboReward(() => this.floatText(pPt, `+${ev.gainVP} ★`, 'fx-vp'));
               }
@@ -21177,8 +22088,10 @@ body[data-anim-pace="off"] *::after {
                 }
               });
             } else {
-              const pPt = this._centerOf(`[data-player-score="${ev.playerId}"]`);
-              this.burstSparkles(pPt, 10);
+              const oppSel = `[data-player-score="${ev.playerId}"]`;
+              this._retriggerClass(oppSel, 'fx-opp-card-pulse', 780);
+              const pPt = this._centerOf(oppSel);
+              this.burstSparkles(pPt, 8);
               if (ev.vp > 0) {
                 scheduleComboReward(() => this.floatText(pPt, `+${ev.vp} ★`, 'fx-vp'));
               }
@@ -21408,7 +22321,7 @@ body[data-anim-pace="off"] *::after {
           this._retriggerClass('#btn-top-emperor', crossed ? 'emp-pulse fx-emp-threshold-flash' : 'emp-pulse', 850);
         }
 
-        // 4. 檢視中玩家：補完咖啡座剛集齊餐點的暖金掃光、新準備客房亮燈與新在職員工滑入掃光
+        // 4. 嚴格比對 np.id === viewedId 才觸發個人飯店盤面動效；非檢視對手僅於左側經營者名片輕微脈衝
         if (np.id === viewedId) {
           if (Array.isArray(np.cafeReady) && Array.isArray(pp.cafeReady)) {
             np.cafeReady.forEach((isRdy, tIdx) => {
@@ -21431,6 +22344,11 @@ body[data-anim-pace="off"] *::after {
               this._retriggerClass(cards[cards.length - 1], 'staff-stamp-anim fx-staff-hire-sweep', 780);
             }
           }
+        } else if (
+          (Array.isArray(np.preparedKeys) && Array.isArray(pp.preparedKeys) && np.preparedKeys.length !== pp.preparedKeys.length) ||
+          np.hiredCount > pp.hiredCount
+        ) {
+          this._retriggerClass(`[data-player-score="${np.id}"]`, 'fx-opp-card-pulse', 680);
         }
       });
 
@@ -21696,6 +22614,7 @@ body[data-anim-pace="off"] *::after {
       }
       this._fxPrevSnap = null;
       this._hideActionHoverPreview();
+      this._hideQuickInspector();
       this._closeOpponentQuickPeek(true);
       this._closeRecentStepsPopover(true);
     },
@@ -22541,7 +23460,7 @@ body[data-anim-pace="off"] *::after {
           <span style="font-size:1.08rem">${pal.badge}</span>
           <div style="font-size:0.83rem;font-weight:800;">${this._escape(statusLabel)}</div>
           ${idx === 0
-            ? '<span style="font-size:0.76rem;font-weight:900;color:#8a1c2d;">👑 房主席</span><span></span>'
+            ? '<span style="font-size:0.76rem;font-weight:900;color:#f4d37e;">👑 房主席</span><span></span>'
             : `<select data-oseat-mode="${idx}" ${!Net.isHost ? 'disabled' : ''}>
                  <option value="open" ${currentMode === 'open' ? 'selected' : ''}>🌐 開放玩家</option>
                  <option value="ai" ${currentMode === 'ai' ? 'selected' : ''}>🤖 電腦補位</option>
@@ -23383,6 +24302,7 @@ body[data-anim-pace="off"] *::after {
         }
       });
       this._closeStaffInspector(true);
+      this._hideQuickInspector();
       this._closeOpponentQuickPeek(true);
       this._closeRecentStepsPopover(true);
       const backdrop = document.getElementById('popover-dismiss-backdrop');
@@ -23553,8 +24473,8 @@ body[data-anim-pace="off"] *::after {
     _buildStructuredActionHTML(actor, fxList, fallbackLog = '') {
       const actionTitles = { 1: '烘焙坊', 2: '飲品吧', 3: '準備客房', 4: '皇室銀行', 5: '聘用員工', 6: '萬能行動' };
       const diceIcons = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-      const dishEmoji = { strudel: '🥧', cake: '🍰', wine: '🍷', coffee: '☕' };
       const dishName = { strudel: '蘋果捲', cake: '蛋糕', wine: '紅酒', coffee: '咖啡' };
+      const isViewingActor = Boolean(actor && actor.id === this.viewedPlayerId);
       const actorChip = `<span class="ctx-actor">${ART.uiIcon('playerGem', 11, actor.color)}<strong>${this._escape(actor.name)}</strong></span>`;
       let targetSel = null;
       let bodyHtml = '';
@@ -23568,7 +24488,7 @@ body[data-anim-pace="off"] *::after {
           });
         });
         return Object.entries(counts)
-          .map(([res, n]) => `<span class="ctx-pill ctx-pill-dish" title="${dishName[res] || res}">${dishEmoji[res] || '🍽️'} +${n}</span>`)
+          .map(([res, n]) => `<span class="ctx-pill ctx-pill-dish" title="${dishName[res] || res}">${dishName[res] || '餐點'} +${n}</span>`)
           .join('');
       };
 
@@ -23581,54 +24501,60 @@ body[data-anim-pace="off"] *::after {
             const dishPills = sumDelivered();
             if (dishPills) extraPills.push(dishPills);
             const empEv = list.find(e => e.type === 'emperorMove' && e.steps > 0);
-            if (empEv) extraPills.push(`<span class="ctx-pill ctx-pill-gold">👑 +${empEv.steps}</span>`);
+            if (empEv) extraPills.push(`<span class="ctx-pill ctx-pill-gold">皇室 +${empEv.steps}</span>`);
             const krEv = list.find(e => e.type === 'kroneChange' && e.delta > 0);
-            if (krEv) extraPills.push(`<span class="ctx-pill ctx-pill-gold">💰 +${krEv.delta}</span>`);
+            if (krEv) extraPills.push(`<span class="ctx-pill ctx-pill-gold">克朗 +${krEv.delta}</span>`);
             bodyHtml = `<strong class="ctx-verb">拿取 ${keyEv.strength} 粒</strong>` +
-              `<span class="ctx-pill ctx-pill-die">${diceIcons[keyEv.dieFace] || '🎲'} ${actionTitles[keyEv.dieFace] || '行動'}</span>` +
+              `<span class="ctx-pill ctx-pill-die">${diceIcons[keyEv.dieFace] || ''} ${actionTitles[keyEv.dieFace] || '行動'}</span>` +
               (extraPills.length > 0 ? `<span class="ctx-arrow">→</span>${extraPills.join('')}` : '');
             break;
           }
           case 'takeGuest':
             targetSel = `[data-street-idx="${keyEv.streetIndex}"]`;
             bodyHtml = `<strong class="ctx-verb">招攬賓客</strong>` +
-              `<span class="ctx-pill ctx-pill-guest ${keyEv.guestColor || ''}">${keyEv.guestEmoji || '🎩'} ${this._escape(keyEv.guestName || '新貴賓')}</span>` +
+              `<span class="ctx-pill ctx-pill-guest ${keyEv.guestColor || ''}">${this._escape(keyEv.guestName || '新貴賓')}</span>` +
               `<span class="ctx-arrow">→</span><span class="ctx-pill">入座咖啡座</span>`;
             break;
           case 'prepareRoom':
           case 'prepRoom':
-            targetSel = `[data-room-cell="${keyEv.row}-${keyEv.col}"]`;
+            // 僅於檢視該玩家盤面時才指向客房座標；背景對手僅微閃左側經營者卡片
+            targetSel = isViewingActor
+              ? `[data-room-cell="${keyEv.row}-${keyEv.col}"]`
+              : `[data-player-score="${actor.id}"]`;
             bodyHtml = `<strong class="ctx-verb">準備客房</strong>` +
-              `<span class="ctx-pill ctx-pill-room">🗝️ ${(keyEv.row || 0) + 1}0${(keyEv.col || 0) + 1} 號套房</span>`;
+              `<span class="ctx-pill ctx-pill-room">${(keyEv.row || 0) + 1}0${(keyEv.col || 0) + 1} 號套房</span>`;
             break;
           case 'checkIn':
-            targetSel = `[data-room-cell="${keyEv.row}-${keyEv.col}"]`;
+            targetSel = isViewingActor
+              ? `[data-room-cell="${keyEv.row}-${keyEv.col}"]`
+              : `[data-player-score="${actor.id}"]`;
             bodyHtml = `<strong class="ctx-verb">辦理入住</strong>` +
-              `<span class="ctx-pill ctx-pill-guest">${keyEv.guestEmoji || '🛎️'} ${this._escape(keyEv.guestName || '貴賓')}</span>` +
+              `<span class="ctx-pill ctx-pill-guest">${this._escape(keyEv.guestName || '貴賓')}</span>` +
               `<span class="ctx-arrow">→</span>` +
               `<span class="ctx-pill ctx-pill-room">${(keyEv.row || 0) + 1}0${(keyEv.col || 0) + 1} 號房</span>` +
               (keyEv.vp ? `<span class="ctx-pill ctx-pill-gold">+${keyEv.vp}★</span>` : '');
             break;
           case 'hireStaff':
+            targetSel = isViewingActor ? '#staff-cards-container' : `[data-player-score="${actor.id}"]`;
             bodyHtml = `<strong class="ctx-verb">聘用職員</strong>` +
-              `<span class="ctx-pill ctx-pill-staff">${keyEv.emoji || '👔'} ${this._escape(keyEv.staffName || '飯店職員')}</span>`;
+              `<span class="ctx-pill ctx-pill-staff">${this._escape(keyEv.staffName || '飯店職員')}</span>`;
             break;
           case 'claimPolitics':
             targetSel = '#btn-top-politics';
             bodyHtml = `<strong class="ctx-verb">達成政治</strong>` +
-              `<span class="ctx-pill ctx-pill-gold">🏛️ ${this._escape(keyEv.title || '')} (+${keyEv.vp || 0}★)</span>`;
+              `<span class="ctx-pill ctx-pill-gold">${this._escape(keyEv.title || '')} (+${keyEv.vp || 0}★)</span>`;
             break;
           case 'deliverResources': {
             const dishPills = sumDelivered();
-            bodyHtml = `<strong class="ctx-verb">端上餐點</strong>${dishPills || '<span class="ctx-pill">🍽️ 款待賓客</span>'}`;
+            bodyHtml = `<strong class="ctx-verb">端上餐點</strong>${dishPills || '<span class="ctx-pill">款待賓客</span>'}`;
             break;
           }
           case 'emperorMove':
             targetSel = '#btn-top-emperor';
-            bodyHtml = `<strong class="ctx-verb">推進皇帝軌</strong><span class="ctx-pill ctx-pill-gold">👑 ${keyEv.steps >= 0 ? '+' : ''}${keyEv.steps}</span>`;
+            bodyHtml = `<strong class="ctx-verb">推進皇室軌</strong><span class="ctx-pill ctx-pill-gold">皇室 ${keyEv.steps >= 0 ? '+' : ''}${keyEv.steps}</span>`;
             break;
           case 'kroneChange':
-            bodyHtml = `<strong class="ctx-verb">資金調整</strong><span class="ctx-pill ctx-pill-gold">💰 ${keyEv.delta >= 0 ? '+' : ''}${keyEv.delta}</span>`;
+            bodyHtml = `<strong class="ctx-verb">資金調整</strong><span class="ctx-pill ctx-pill-gold">克朗 ${keyEv.delta >= 0 ? '+' : ''}${keyEv.delta}</span>`;
             break;
           default:
             break;
@@ -23691,7 +24617,7 @@ body[data-anim-pace="off"] *::after {
       btn.type = 'button';
       btn.id = 'btn-recent-steps';
       btn.className = 'btn btn-sm btn-recent-steps';
-      btn.textContent = '📜 近況';
+      btn.textContent = '近況';
       btn.title = '查看最近 3 步帶圖示戰況（懸停或點擊展開）';
       btn.addEventListener('mouseenter', () => {
         if (this._recentPopoverPinned) return;
@@ -25036,7 +25962,7 @@ body[data-anim-pace="off"] *::after {
           (isEmp ? ' emperor-round' : '') +
           (st.round === r && st.phase !== 'game_over' ? ' active' : '') +
           (st.round > r || st.phase === 'game_over' ? ' past' : '');
-        span.textContent = `${cnNums[r]}${isEmp ? '👑' : ''}`;
+        span.textContent = `${cnNums[r]}${isEmp ? '✦' : ''}`;
         span.title = `第 ${r} 回合${isEmp ? '（皇帝評鑑回合）' : ''}`;
         pills.appendChild(span);
       }
@@ -25055,8 +25981,8 @@ body[data-anim-pace="off"] *::after {
           chip.title = `順位 ${slot.slotNum}：${p.name}`;
           const statusTag = slot.dieTaken
             ? diceIcons[slot.dieTaken]
-            : (slot.status === 'passed' ? '⏭️' : '');
-          chip.innerHTML = `${slot.slotNum}${p.badge}${this._escape(p.name.slice(0, 4))}${statusTag ? ' ' + statusTag : ''}`;
+            : (slot.status === 'passed' ? '緩' : '');
+          chip.innerHTML = `<span class="ts-num">${slot.slotNum}</span><span class="ts-dot" style="background:${p.color};"></span><span class="ts-name">${this._escape(p.name.slice(0, 6))}</span>${statusTag ? `<span class="ts-die">${statusTag}</span>` : ''}`;
           strip.appendChild(chip);
         });
       }
@@ -25251,7 +26177,7 @@ body[data-anim-pace="off"] *::after {
           this.aiBroadcastState = null;
           banner.classList.add('pending-highlight');
           msgEl.innerHTML = `🛎️ 請點選飯店圖板中閃爍黃框的<strong>空套房</strong>，迎接【${guest.emoji} ${this._escape(guest.name)}】入住！`;
-          actEl.appendChild(this._makeBtn('⬅️ 返回上一步', 'btn-undo-step', () => {
+          actEl.appendChild(this._makeBtn('返回上一步', 'btn-undo-step', () => {
             if (SFX) SFX.click();
             this.selectedCheckInTable = null;
             this.renderAll();
@@ -25268,7 +26194,7 @@ body[data-anim-pace="off"] *::after {
         const serveCost = isFreeStaff ? 0 : (active ? this.engine.getKitchenServeCost(active) : 1);
         banner.classList.add('pending-highlight');
         msgEl.innerHTML = `🍽️ 親自點盤上菜（${serveCost === 0 ? '免費' : '1 克朗'}）：請點選咖啡廳賓客的<strong>空餐盤</strong>（已選 ${this.manualServePicks.length} / 3）`;
-        const confirmBtn = this._makeBtn(`✅ 確認端出（${this.manualServePicks.length}份）`, 'btn-gold', () => {
+        const confirmBtn = this._makeBtn(`確認端出（${this.manualServePicks.length}份）`, 'btn-gold', () => {
           const res = isFreeStaff
             ? this._execEngine('activateStaffAbility', active.id, this.manualServeFreeStaffId, { deliveries: this.manualServePicks })
             : this._execEngine('serveFromKitchen', active.id, this.manualServePicks, false);
@@ -25281,7 +26207,7 @@ body[data-anim-pace="off"] *::after {
         });
         confirmBtn.disabled = this.manualServePicks.length === 0;
         const backBtn = this._makeBtn(
-          this.manualServePicks.length > 0 ? '⬅️ 返回上一步（取消剛選）' : '⬅️ 返回上一步',
+          this.manualServePicks.length > 0 ? '返回上一步（取消剛選）' : '返回上一步',
           'btn-undo-step',
           () => {
             if (SFX) SFX.click();
@@ -25329,10 +26255,10 @@ body[data-anim-pace="off"] *::after {
         };
 
         if (top.type === 'placeFood') {
-          const srcTag = _formatSourceBadge(top.source, '🍽️【銀色托盤】');
-          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span><strong>親自上菜（尚有 ${top.items.length} 份）</strong>：點選下方咖啡座<strong>閃爍空餐盤</strong>端上，或存入廚房！`;
+          const srcTag = _formatSourceBadge(top.source, '銀色托盤');
+          msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span><strong>親自上菜（尚有 ${top.items.length} 份）</strong>：點選下方咖啡座<strong>閃爍空餐盤</strong>端上，或存入廚房。`;
           this._appendUndoStepButton(actEl, p);
-          actEl.appendChild(this._makeBtn(`📥 剩餘全部存入廚房（${top.items.length}份）`, 'btn-gold', () => {
+          actEl.appendChild(this._makeBtn(`剩餘全部存入廚房（${top.items.length}份）`, 'btn-gold', () => {
             const res = this._execEngine('storePendingFoodToKitchen', p.id, 'ALL');
             if (!res.ok) return this.toast(res.reason, true);
             if (SFX) SFX.click();
@@ -25350,8 +26276,9 @@ body[data-anim-pace="off"] *::after {
           const rem = top.maxCount - top.preparedSoFar;
           const floorHint = top.maxRow === 1 ? '（限 1–2 樓）' : '';
           const occHint = top.immediateOccupy ? '並立即入住' : '';
-          const defaultBadge = top.isInitialSetup ? '🏨【開局籌備】' : '🎲【行動格 3】';
-          const srcTag = _formatSourceBadge(top.source, defaultBadge);
+          const srcTag = top.isInitialSetup
+            ? '開局籌備 · 首房必選1樓左下角'
+            : _formatSourceBadge(top.source, '行動格 3');
           msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span><strong>${this._escape(p.name)}</strong> — 點選閃爍金框空房準備${occHint}${floorHint}（尚可選 <strong>${rem}</strong> 間）`;
           this._appendUndoStepButton(actEl, p);
           if (top.isInitialSetup && top.preparedSoFar === 0) {
@@ -25359,7 +26286,7 @@ body[data-anim-pace="off"] *::after {
               ? this.engine.getRecommendedInitialRooms(p, 3)
               : [];
             const totalCost = recRooms.reduce((sum, r) => sum + (r.cost || 0), 0);
-            actEl.appendChild(this._makeBtn(`⚡ 一鍵推薦開局${recRooms.length}房（${totalCost} 克朗）`, 'btn-gold', () => {
+            actEl.appendChild(this._makeBtn(`一鍵推薦開局${recRooms.length}房（${totalCost} 克朗）`, 'btn-gold', () => {
               let lastRes = null;
               for (const rc of recRooms) {
                 lastRes = this._execEngine('prepareRoomFromPending', p.id, rc.row, rc.col);
@@ -25371,7 +26298,7 @@ body[data-anim-pace="off"] *::after {
               }
             }));
           }
-          actEl.appendChild(this._makeBtn(top.preparedSoFar > 0 ? '✅ 確認完成準備客房' : '略過準備客房', 'btn-emerald', () => {
+          actEl.appendChild(this._makeBtn(top.preparedSoFar > 0 ? '確認完成準備客房' : '略過準備客房', 'btn-emerald', () => {
             const res = this._execEngine('finishPendingPrepRooms', p.id);
             if (SFX) SFX.click();
             if (!res.remotePending) {
@@ -25385,10 +26312,10 @@ body[data-anim-pace="off"] *::after {
 
         if (top.type === 'flipPreparedRooms') {
           const rem = (top.maxCount || 1) - (top.flippedSoFar || 0);
-          const srcTag = _formatSourceBadge(top.source, '⚡【額外入住】');
+          const srcTag = _formatSourceBadge(top.source, '額外入住');
           msgEl.innerHTML = `<span class="ctx-source-badge">${this._escape(srcTag)}</span>請點選帶鑰匙的<strong>已準備客房</strong>直接翻轉入住（尚可翻轉 <strong>${rem}</strong> 間）`;
           this._appendUndoStepButton(actEl, p);
-          actEl.appendChild(this._makeBtn(top.flippedSoFar > 0 ? '✅ 完成入住' : '略過', 'btn-outline', () => {
+          actEl.appendChild(this._makeBtn(top.flippedSoFar > 0 ? '完成入住' : '略過', 'btn-outline', () => {
             const res = this._execEngine('resolvePendingFlipPrepared', p.id, -1, -1);
             if (SFX) SFX.click();
             if (!res.remotePending) {
@@ -25437,7 +26364,7 @@ body[data-anim-pace="off"] *::after {
         } else {
           this.aiBroadcastState = null;
           banner.classList.add('pending-highlight');
-          msgEl.innerHTML = `🛎️ <strong>${p.badge} ${this._escape(p.name)}</strong>：請點選下方【賓客列】任一位免費起始賓客入座！`;
+          msgEl.innerHTML = `<strong>${this._escape(p.name)}</strong>：請點選上方【賓客列】任一位免費起始賓客入座。`;
           this._appendRecentStepsBtn(actEl);
         }
         return;
@@ -25524,7 +26451,7 @@ body[data-anim-pace="off"] *::after {
 
         this._appendUndoStepButton(actEl, active);
         if (!ts.guestTaken) {
-          actEl.appendChild(this._makeBtn('⏭️ 暫緩等重擲', 'btn-outline', () => {
+          actEl.appendChild(this._makeBtn('暫緩等重擲', 'btn-outline', () => {
             this._confirmWithSmartNudge(active, '暫緩等重擲', () => {
               const r = this._execEngine('passTurn', active.id);
               if (!r.ok) return this.toast(r.reason, true);
@@ -25538,20 +26465,36 @@ body[data-anim-pace="off"] *::after {
         }
         this._appendRecentStepsBtn(actEl);
       } else {
-        msgEl.innerHTML = `${active.badge} <strong>${this._escape(active.name)}</strong> 已完成骰子行動！可繼續<strong>親自上菜、辦理入住或發動員工</strong>，確認無誤後結束回合。`;
+        msgEl.innerHTML = `<strong>${this._escape(active.name)}</strong> 已完成骰子行動，可繼續上菜、辦理入住或發動職員技能，確認後結束本回合。`;
         this._appendUndoStepButton(actEl, active);
-        actEl.appendChild(this._makeBtn('✅ 確認並結束本回合', 'btn-gold', () => {
-          this._confirmWithSmartNudge(active, '結束本回合', () => {
-            const r = this._execEngine('endTurn', active.id);
-            if (!r.ok) return this.toast(r.reason, true);
-            if (SFX) SFX.click();
-            if (!r.remotePending) {
-              const nextP = this.engine.getActivePlayer();
-              if (nextP && this._isControllableByMe(nextP)) this.viewedPlayerId = nextP.id;
-              this.renderAll();
-              this._scheduleAIIfNeeded();
-            }
-          });
+
+        // v2.4 溫和防漏手微提示（非阻斷）：偵測可立即入住的滿餐賓客與未用每回職員技能
+        const readyCheckIns = (active.cafe || []).filter(g =>
+          g && Array.isArray(g.filled) && g.filled.every(Boolean) && this._playerHasMatchingRoom(active, g.color)
+        ).length;
+        const readyStaffCnt = (active.hiredStaff || []).filter(s => s.category === 'oncePerRound' && !s.usedThisRound).length;
+        const nudgeParts = [];
+        if (readyCheckIns > 0) nudgeParts.push(`可入住 ${readyCheckIns}`);
+        if (readyStaffCnt > 0) nudgeParts.push(`職員可用 ${readyStaffCnt}`);
+        if (nudgeParts.length > 0) {
+          const nudgePill = document.createElement('span');
+          nudgePill.id = 'end-turn-nudge-pill';
+          nudgePill.className = 'end-turn-nudge-pill';
+          nudgePill.title = '尚有免費可執行的入住或每輪職員技能，仍可直接點擊結束回合';
+          nudgePill.innerHTML = `<span class="etn-dot" aria-hidden="true"></span><span>${nudgeParts.join(' · ')}</span>`;
+          actEl.appendChild(nudgePill);
+        }
+
+        actEl.appendChild(this._makeBtn('確認並結束本回合', 'btn-gold', () => {
+          const r = this._execEngine('endTurn', active.id);
+          if (!r.ok) return this.toast(r.reason, true);
+          if (SFX) SFX.click();
+          if (!r.remotePending) {
+            const nextP = this.engine.getActivePlayer();
+            if (nextP && this._isControllableByMe(nextP)) this.viewedPlayerId = nextP.id;
+            this.renderAll();
+            this._scheduleAIIfNeeded();
+          }
         }));
         this._appendRecentStepsBtn(actEl);
       }
@@ -25585,14 +26528,14 @@ body[data-anim-pace="off"] *::after {
 
       const box = this.openModal(`
         <div class="settings-modal-head">
-          <div class="settings-modal-title">⚠️ 營運防呆提醒</div>
+          <div class="settings-modal-title">營運防呆提醒</div>
           <button type="button" class="popover-close-btn settings-close-x" id="btn-nudge-back-x" aria-label="關閉">✕</button>
         </div>
         <div class="nudge-list">
           ${warnings.map(w => `<div class="nudge-item">• ${this._escape(w)}</div>`).join('')}
         </div>
         <div class="modal-footer settings-modal-footer">
-          <button type="button" class="btn btn-gold" id="btn-nudge-back">⬅️ 返回處理</button>
+          <button type="button" class="btn btn-gold" id="btn-nudge-back">返回處理</button>
           <button type="button" class="btn btn-outline" id="btn-nudge-proceed">仍要${this._escape(actionLabel)}</button>
         </div>
       `, true);
@@ -25782,39 +26725,51 @@ body[data-anim-pace="off"] *::after {
         if (this.engine.hasStaffEffect(player, 'perm_die6_free_str1')) {
           extraCost = 0;
           effectiveStrength = count + 1;
-          bonuses.push('♾️ 廚工：拿 6 點骰免付 1 克朗且效能 +1');
+          bonuses.push('常駐 · 廚工：拿 6 點骰免付 1 克朗且效能 +1');
         } else {
           bonuses.push('需付 1 克朗轉為 1–5 任一行動');
         }
       }
       if ((meta.face === 1 || meta.face === 2) && this.engine.hasStaffEffect(player, 'perm_die12_str1')) {
         effectiveStrength += 1;
-        bonuses.push('♾️ 餐廳經理：1/2 點行動效能 +1');
+        bonuses.push('常駐 · 餐廳經理：1/2 點行動效能 +1');
+      }
+      if ((meta.face === 1 || meta.face === 2) && this.engine.hasStaffEffect(player, 'perm_free_kitchen_serve')) {
+        bonuses.push('常駐 · 餐廳領班：廚房點盤上菜免費（0 克朗）');
       }
       if ((meta.face === 1 || meta.face === 2) && this.engine.hasStaffEffect(player, 'perm_die12_prep_room')) {
-        bonuses.push('♾️ 裝潢師：可額外照常付費準備 1 間客房');
+        bonuses.push('常駐 · 裝潢師：可額外照常付費準備 1 間客房');
       }
       if ((meta.face === 3 || meta.face === 4) && this.engine.hasStaffEffect(player, 'perm_die34_vp2')) {
-        bonuses.push('♾️ 客房部主管：立即獲得 +2★');
+        bonuses.push('常駐 · 客房部主管：立即獲得 +2★');
+      }
+      if (meta.face === 3 && this.engine.hasStaffEffect(player, 'perm_free_yellow_rooms')) {
+        bonuses.push('常駐 · 花匠：準備黃色藝術客房 0 克朗');
+      }
+      if (meta.face === 3 && this.engine.hasStaffEffect(player, 'perm_free_red_rooms')) {
+        bonuses.push('常駐 · 市民折扣：準備紅色市民客房 0 克朗');
+      }
+      if (meta.face === 3 && this.engine.hasStaffEffect(player, 'perm_free_blue_rooms')) {
+        bonuses.push('常駐 · 貴族折扣：準備藍色貴族客房 0 克朗');
       }
       if (meta.face === 3 && this.engine.hasStaffEffect(player, 'perm_die3_vp5')) {
-        bonuses.push('♾️ 內飾建築師：立即獲得 +5★');
+        bonuses.push('常駐 · 內飾建築師：立即獲得 +5★');
       }
       if (meta.face === 3 && this.engine.hasStaffEffect(player, 'perm_die3_play_staff')) {
-        bonuses.push('♾️ 人事經理：可額外照常付費打出 1 張手牌員工');
+        bonuses.push('常駐 · 人事經理：可額外照常付費打出 1 張手牌員工');
       }
       if (meta.face === 4 && this.engine.hasStaffEffect(player, 'perm_die4_both')) {
-        bonuses.push('♾️ 擦鞋匠：雙重收益（同時獲得皇室步＋克朗）');
+        bonuses.push('常駐 · 擦鞋匠：雙重收益（同時獲得皇室步與克朗）');
       }
       if (meta.face === 4 && this.engine.hasStaffEffect(player, 'perm_die4_vp4')) {
-        bonuses.push('♾️ 洗衣工：立即獲得 +4★');
+        bonuses.push('常駐 · 洗衣工：立即獲得 +4★');
       }
       if (meta.face === 5 && this.engine.hasStaffEffect(player, 'perm_die5_str2')) {
         effectiveStrength += 2;
-        bonuses.push('♾️ 寄管員：5 點行動效能 +2（額外 2 克朗折扣）');
+        bonuses.push('常駐 · 寄管員：5 點行動效能 +2（額外折抵 2 克朗）');
       }
       if (meta.face === 5 && this.engine.hasStaffEffect(player, 'perm_die5_emp2')) {
-        bonuses.push('♾️ 偵探：立即推進皇室條 +2 格');
+        bonuses.push('常駐 · 偵探：立即推進皇室軌 +2 格');
       }
 
       const yieldLines = {
@@ -25823,16 +26778,16 @@ body[data-anim-pace="off"] *::after {
         3: count > 0 ? `最多準備 ${effectiveStrength} 間相鄰客房` : '目前無骰子可拿',
         4: count > 0
           ? (this.engine.hasStaffEffect(player, 'perm_die4_both')
-              ? `同時獲得 +${effectiveStrength} 👑 與 +${effectiveStrength} 克朗`
+              ? `同時獲得 +${effectiveStrength} 皇室步與 +${effectiveStrength} 克朗`
               : `自由分配 ${effectiveStrength} 點予皇室軌或克朗`)
           : '目前無骰子可拿',
         5: count > 0 ? `聘用 1 位手牌員工，費用折抵 ${effectiveStrength} 克朗` : '目前無骰子可拿',
-        6: count > 0 ? `可轉為 1–5 任一行動（基礎強度 ${effectiveStrength}，${extraCost === 0 ? '免費轉換' : '轉換費 1 克朗'}）` : '目前無骰子可拿'
+        6: count > 0 ? `可轉為 1–5 任一行動（基礎效能 ${effectiveStrength}，${extraCost === 0 ? '免費轉換' : '轉換費 1 克朗'}）` : '目前無骰子可拿'
       };
 
       const diffNote = (count > 0 && effectiveStrength > count)
-        ? `<span class="ahp-bonus-pill">骰 ${count} → 實得 ${effectiveStrength}</span>`
-        : `<span class="ahp-base-pill">強度 ${count > 0 ? effectiveStrength : 0}</span>`;
+        ? `<span class="ahp-bonus-pill">骰 ${count} → +${effectiveStrength - count} 效能（共 ${effectiveStrength}）</span>`
+        : `<span class="ahp-base-pill">效能 ${count > 0 ? effectiveStrength : 0}</span>`;
 
       tip.innerHTML = `
         <div class="ahp-head">
@@ -25854,6 +26809,120 @@ body[data-anim-pace="off"] *::after {
     _hideActionHoverPreview() {
       const tip = document.getElementById('action-hover-preview');
       if (tip) tip.classList.add('hidden');
+    },
+
+    /**
+     * v2.4 全域非阻斷輕量懸浮檢視卡（桌面 hover／平板 350ms 長按，自動避開視窗邊緣）
+     */
+    _showQuickInspector(html, anchorEl) {
+      const el = document.getElementById('quick-inspector');
+      if (!el || !html || !anchorEl) return;
+      el.innerHTML = html;
+      el.classList.remove('hidden');
+      el.setAttribute('aria-hidden', 'false');
+
+      const rect = anchorEl.getBoundingClientRect();
+      const boxW = Math.min(280, el.offsetWidth || 260);
+      const boxH = el.offsetHeight || 130;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left = rect.left > vw * 0.6
+        ? rect.left - boxW - 10
+        : rect.right + 10;
+      if (left + boxW > vw - 8) left = rect.left - boxW - 10;
+      if (left < 8) left = Math.max(8, Math.min(vw - boxW - 8, rect.left + (rect.width - boxW) / 2));
+
+      let top = rect.top;
+      if (top + boxH > vh - 10) top = vh - boxH - 10;
+      if (top < 50) top = 50;
+
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(top)}px`;
+    },
+
+    _hideQuickInspector() {
+      clearTimeout(this._qiHoverTimer);
+      clearTimeout(this._qiTouchTimer);
+      this._qiHoverTimer = null;
+      this._qiTouchTimer = null;
+      const el = document.getElementById('quick-inspector');
+      if (el) {
+        el.classList.add('hidden');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    },
+
+    _attachQuickInspect(targetEl, buildHtmlFn) {
+      if (!targetEl || typeof buildHtmlFn !== 'function') return;
+      targetEl.addEventListener('mouseenter', () => {
+        clearTimeout(this._qiHoverTimer);
+        this._qiHoverTimer = setTimeout(() => {
+          const html = buildHtmlFn();
+          if (html) this._showQuickInspector(html, targetEl);
+        }, 120);
+      });
+      targetEl.addEventListener('mouseleave', () => {
+        this._hideQuickInspector();
+      });
+      targetEl.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch') return;
+        clearTimeout(this._qiTouchTimer);
+        this._qiTouchTimer = setTimeout(() => {
+          const html = buildHtmlFn();
+          if (html) this._showQuickInspector(html, targetEl);
+        }, 350);
+      });
+      ['pointerup', 'pointercancel', 'pointermove'].forEach(evt => {
+        targetEl.addEventListener(evt, () => {
+          if (this._qiTouchTimer) {
+            clearTimeout(this._qiTouchTimer);
+            this._qiTouchTimer = null;
+          }
+          if (evt === 'pointerup' || evt === 'pointercancel') {
+            this._hideQuickInspector();
+          }
+        });
+      });
+    },
+
+    _buildStaffQuickHtml(s, viewed) {
+      const catNames = { immediate: '立即生效', oncePerRound: '每回一次', permanent: '永久常駐', endGame: '終局計分' };
+      let extra = '';
+      if (s.category === 'endGame' && viewed && typeof this.engine.estimateEndGameStaffVP === 'function') {
+        const pts = this.engine.estimateEndGameStaffVP(viewed, s);
+        extra = `<div class="qi-extra">目前盤面預估：<strong>+${pts} ★</strong></div>`;
+      } else if (this.activeStaffTab === 'hand' && viewed && this.engine && this.engine.state) {
+        const d5 = (this.engine.state.actionDice && this.engine.state.actionDice[5]) || 0;
+        const disc = d5 > 0 ? d5 + (this.engine.hasStaffEffect(viewed, 'perm_die5_str2') ? 2 : 0) : 0;
+        const net = Math.max(0, s.cost - disc);
+        extra = disc > 0
+          ? `<div class="qi-extra">目前 5 號行動折抵 ${disc} → 實付 <strong>${net} 克朗</strong></div>`
+          : `<div class="qi-extra">聘用原價 <strong>${s.cost} 克朗</strong></div>`;
+      }
+      return `
+        <div class="qi-head">
+          <span class="qi-title">${this._escape(s.name)}</span>
+          <span class="staff-strip-tag ${s.category}">${catNames[s.category] || '職員'}</span>
+        </div>
+        <div class="qi-meta">費用 ${s.cost} 克朗</div>
+        <div class="qi-body">${this._escape(s.desc)}</div>
+        ${extra}
+      `;
+    },
+
+    _buildGuestQuickHtml(guest, extraNote = '') {
+      const colorInfo = D.ROOM_COLORS[guest.color] || { guestType: '賓客' };
+      const orderNames = (guest.orders || []).map(r => (D.RESOURCES[r] ? D.RESOURCES[r].name : r)).join('、');
+      return `
+        <div class="qi-head">
+          <span class="qi-title">${this._escape(guest.name)}</span>
+          <span class="qi-faction-pill ${guest.color}">${colorInfo.guestType} · ${guest.vp}★</span>
+        </div>
+        <div class="qi-meta">餐點需求：${this._escape(orderNames || '無')}</div>
+        <div class="qi-body">入住獎勵：${this._escape(guest.rewardText || '無額外獎勵')}</div>
+        ${extraNote ? `<div class="qi-extra">${this._escape(extraNote)}</div>` : ''}
+      `;
     },
 
     /**
@@ -25990,7 +27059,7 @@ body[data-anim-pace="off"] *::after {
           (isSettled ? ' is-settled-audit' : '');
         const badgeHtml = isSettled
           ? '<span class="emp-audit-pill settled">✓ 已結算</span>'
-          : (isNext ? '<span class="emp-audit-pill next">🔥 下一考核</span>' : '<span class="emp-audit-pill upcoming">待評鑑</span>');
+          : (isNext ? '<span class="emp-audit-pill next">下一考核</span>' : '<span class="emp-audit-pill upcoming">待評鑑</span>');
 
         card.innerHTML = `
           <div class="emp-tile-top">
@@ -26083,24 +27152,29 @@ body[data-anim-pace="off"] *::after {
         });
       });
 
-      const compactText = (txt) => String(txt || '').replace(/\s+/g, '').slice(0, 14);
+      const compactText = (txt) => String(txt || '').replace(/\s+/g, '');
       const noteHtml = isGameOver || !nextTile
-        ? `七回皇室評鑑已全數結算`
-        : `<strong>下評 R${nextEmpRound}(-${retreat})</strong>：賞 ${this._escape(compactText(nextTile.bonusText))} ｜ <span class="rrh-emp-pen">罰 ${this._escape(compactText(nextTile.penaltyText))}</span>`;
+        ? `<div class="rrh-emp-line-bonus">七回皇室評鑑已全數結算</div>`
+        : `
+          <div class="rrh-emp-line-bonus" title="${this._escape(`R${nextEmpRound} 退 ${retreat} 格｜御賞：${nextTile.bonusText}`)}"><strong>R${nextEmpRound}(-${retreat}) 賞：</strong>${this._escape(compactText(nextTile.bonusText))}</div>
+          <div class="rrh-emp-line-pen" title="${this._escape(`失寵：${nextTile.penaltyText}`)}"><strong>罰：</strong>${this._escape(compactText(nextTile.penaltyText))}</div>
+        `;
 
       empBox.innerHTML = `
         <div class="rrh-emp-track-wrap">
           <svg viewBox="0 0 224 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="0" y="${barY}" width="${stepW}" height="${barH}" rx="2" fill="#7a1e2b" />
-            <rect x="${stepW}" y="${barY}" width="${stepW * 2}" height="${barH}" fill="#3d342f" />
-            <rect x="${stepW * 3}" y="${barY}" width="${stepW * 11}" height="${barH}" rx="2" fill="#826023" />
-            <rect x="0.4" y="${barY + 0.4}" width="223.2" height="${barH - 0.8}" rx="2" fill="none" stroke="rgba(226,192,125,0.48)" stroke-width="0.8" />
+            <rect x="0" y="${barY}" width="${stepW}" height="${barH}" rx="2" fill="#9c2535" />
+            <rect x="${stepW}" y="${barY}" width="${stepW * 2}" height="${barH}" fill="#52463f" />
+            <rect x="${stepW * 3}" y="${barY}" width="${stepW * 11}" height="${barH}" rx="2" fill="#a87c2d" />
+            <rect x="0.4" y="${barY + 0.4}" width="223.2" height="${barH - 0.8}" rx="2" fill="none" stroke="rgba(242,208,132,0.68)" stroke-width="0.9" />
             ${ticks}
+            <line x1="${stepW}" y1="${barY}" x2="${stepW}" y2="${barY + barH}" stroke="#ffe6b0" stroke-width="0.9" opacity="0.7" />
+            <line x1="${stepW * 3}" y1="${barY}" x2="${stepW * 3}" y2="${barY + barH}" stroke="#ffe6b0" stroke-width="0.9" opacity="0.7" />
             ${markerSvg}
             ${dotsSvg}
           </svg>
         </div>
-        <div class="rrh-emp-note" title="${nextTile ? this._escape(`第 ${nextEmpRound} 回合（退 ${retreat} 格）｜御賞：${nextTile.bonusText}｜失寵：${nextTile.penaltyText}`) : ''}">${noteHtml}</div>
+        <div class="rrh-emp-note">${noteHtml}</div>
       `;
 
       // 2. 下半截：3 枚並排政治里程碑微縮方塊（甲／乙／丙）
@@ -26147,6 +27221,14 @@ body[data-anim-pace="off"] *::after {
           this._playSfx('click');
           this._openPinnedPopover('politics');
         });
+        this._attachQuickInspect(btn, () => `
+          <div class="qi-head">
+            <span class="qi-title">${letters[idx]}・${this._escape(pol.title)}</span>
+            <span class="qi-faction-pill gold">${progTxt}</span>
+          </div>
+          <div class="qi-body">${this._escape(pol.desc)}</div>
+          <div class="qi-extra">${this._escape(claimsText)}</div>
+        `);
         polRow.appendChild(btn);
       });
     },
@@ -26365,7 +27447,7 @@ body[data-anim-pace="off"] *::after {
         `;
 
         if (claimable) {
-          item.appendChild(this._makeBtn('🏆 宣告達成領分', 'btn-emerald btn-sm', () => {
+          item.appendChild(this._makeBtn('宣告達成領分', 'btn-emerald btn-sm', () => {
             const res = this._execEngine('claimPolitics', active.id, pol.id);
             if (!res.ok) return this.toast(res.reason, true);
             if (SFX) SFX.fanfare();
@@ -26452,9 +27534,11 @@ body[data-anim-pace="off"] *::after {
             ${ART.rewardBadgesHTML(guest.reward, guest.rewardText)}
           </div>
           <button type="button" class="street-welcome-btn ${cost === 0 ? 'free' : ''}" ${!clickable ? 'disabled' : ''} title="${this._escape(disabledReason ? '暫不可迎賓：' + disabledReason : (cost === 0 ? '免費邀請入座咖啡廳' : '支付 ' + cost + ' 克朗邀請入座咖啡廳'))}">
-            ${cost === 0 ? '✨ 免費迎賓' : `${ART.kroneSVG(14, cost)} ${cost} 克朗迎賓`}
+            ${cost === 0 ? '免費迎賓' : `${ART.kroneSVG(14, cost)} ${cost} 克朗迎賓`}
           </button>
         `;
+
+        this._attachQuickInspect(card, () => this._buildGuestQuickHtml(guest, cost === 0 ? '迎賓費用：免費' : `迎賓費用：${cost} 克朗`));
 
         if (clickable) {
           card.addEventListener('click', () => {
@@ -27074,6 +28158,10 @@ body[data-anim-pace="off"] *::after {
         card.addEventListener('mouseenter', () => {
           this._highlightMatchingRooms(guest.color);
         });
+        this._attachQuickInspect(card, () => {
+          const rem = guest.orders.filter((_, oi) => !guest.filled[oi]).map(r => (D.RESOURCES[r] ? D.RESOURCES[r].name : r));
+          return this._buildGuestQuickHtml(guest, rem.length === 0 ? '餐點已齊全，可立即辦理入住' : `尚缺：${rem.join('、')}`);
+        });
         card.addEventListener('mouseleave', () => {
           this._clearMatchingRooms();
         });
@@ -27519,10 +28607,10 @@ body[data-anim-pace="off"] *::after {
 
     _buildStaffCardHTML(s, netCost = null) {
       const catLabels = {
-        immediate: '⚡ 立即生效',
-        oncePerRound: '🔄 每回合一次',
-        permanent: '♾️ 永久常駐',
-        endGame: '🏆 終局計分'
+        immediate: '立即生效',
+        oncePerRound: '每回一次',
+        permanent: '永久常駐',
+        endGame: '終局計分'
       };
       const shownCost = netCost !== null ? netCost : s.cost;
       return `
@@ -27534,7 +28622,6 @@ body[data-anim-pace="off"] *::after {
           <div class="staff-head-meta">
             <span class="staff-cat-pill ${s.category}">${catLabels[s.category]}</span>
             <div class="staff-name-line" title="${this._escape(s.name)}">
-              <span>${s.emoji}</span>
               <span class="staff-name-text">${this._escape(s.name)}</span>
             </div>
           </div>
@@ -27545,10 +28632,10 @@ body[data-anim-pace="off"] *::after {
 
     _buildStaffStripHTML(s, isMyTurn) {
       const catShort = {
-        immediate: '⚡立即',
-        oncePerRound: '🔄每回',
-        permanent: '♾️常駐',
-        endGame: '🏆終局'
+        immediate: '立即',
+        oncePerRound: '每回',
+        permanent: '常駐',
+        endGame: '終局'
       };
       const shortDesc = String(s.desc || '').replace(/^(打出時立即|每回合一次：|永久效果：|遊戲結束計分：)/, '');
       const canActivateNow = this.activeStaffTab === 'hired' && s.category === 'oncePerRound' && !s.usedThisRound && isMyTurn;
@@ -27560,12 +28647,12 @@ body[data-anim-pace="off"] *::after {
         </div>
         <div class="staff-strip-info">
           <div class="staff-strip-top">
-            <span class="staff-strip-name">${s.emoji} ${this._escape(s.name)}${this.activeStaffTab === 'hand' && s._newAt && (Date.now() - s._newAt < 18000) ? '<span class="staff-new-badge">NEW</span>' : ''}</span>
+            <span class="staff-strip-name">${this._escape(s.name)}${this.activeStaffTab === 'hand' && s._newAt && (Date.now() - s._newAt < 18000) ? '<span class="staff-new-badge">NEW</span>' : ''}</span>
             <span class="staff-strip-tag ${s.category}">${catShort[s.category]}</span>
           </div>
           <div class="staff-strip-summary">${this._escape(shortDesc)}</div>
         </div>
-        ${canActivateNow ? '<span class="staff-strip-act-dot">⚡可用</span>' : (usedMark ? '<span style="font-size:0.65rem;color:#8c7762;font-weight:800;">✓</span>' : '')}
+        ${canActivateNow ? '<span class="staff-strip-act-dot">可用</span>' : (usedMark ? '<span style="font-size:0.65rem;color:#8c7762;font-weight:800;">✓</span>' : '')}
       `;
     },
 
@@ -27585,15 +28672,15 @@ body[data-anim-pace="off"] *::after {
           const copyLabel = copyInfo.card
             ? `（複製 ${copyInfo.ownerName}【${copyInfo.card.name}】）`
             : '（對手尚無終局員工）';
-          endGameEstHtml = `<div class="staff-estimate-badge">✨ 目前盤面預估：+${estPts} ★ ${this._escape(copyLabel)}</div>`;
+          endGameEstHtml = `<div class="staff-estimate-badge">目前盤面預估：+${estPts} ★ ${this._escape(copyLabel)}</div>`;
         } else {
-          endGameEstHtml = `<div class="staff-estimate-badge">✨ 目前盤面預估：+${estPts} ★</div>`;
+          endGameEstHtml = `<div class="staff-estimate-badge">目前盤面預估：+${estPts} ★</div>`;
         }
       }
 
       inspector.innerHTML = `
         <div class="staff-inspector-head">
-          <span>👔 ${this.activeStaffTab === 'hired' ? '在職員工詳情' : '手牌員工詳情'}</span>
+          <span>${this.activeStaffTab === 'hired' ? '在職員工詳情' : '手牌員工詳情'}</span>
           <button type="button" class="popover-close-btn" id="btn-close-inspector" aria-label="關閉">✕</button>
         </div>
         <div class="staff-card-item">
@@ -27615,9 +28702,9 @@ body[data-anim-pace="off"] *::after {
         const actions = document.createElement('div');
         actions.className = 'staff-inspector-actions';
         if (staff.usedThisRound) {
-          actions.innerHTML = '<span style="font-size:0.74rem;color:#8c7762;font-weight:800;">✓ 本輪已發動過技能</span>';
+          actions.innerHTML = '<span style="font-size:0.74rem;color:#9c8870;font-weight:800;">✓ 本輪已發動過技能</span>';
         } else if (isMyTurn) {
-          actions.appendChild(this._makeBtn('⚡ 發動每輪一次技能', 'btn-gold btn-sm', () => {
+          actions.appendChild(this._makeBtn('發動每輪一次技能', 'btn-gold btn-sm', () => {
             const r = this._execEngine('activateStaffAbility', viewed.id, staff.id);
             if (!r.ok) return this.toast(r.reason, true);
             if (SFX) SFX.coin();
@@ -27625,7 +28712,7 @@ body[data-anim-pace="off"] *::after {
             if (!r.remotePending) this.renderAll();
           }));
         } else {
-          actions.innerHTML = '<span style="font-size:0.74rem;color:#7a634b;font-weight:800;">非當前行動階段，暫不可發動技能</span>';
+          actions.innerHTML = '<span style="font-size:0.74rem;color:#cbbba0;font-weight:800;">非當前行動階段，暫不可發動技能</span>';
         }
         inspector.appendChild(actions);
       } else if (this.activeStaffTab === 'hand') {
@@ -27714,21 +28801,11 @@ body[data-anim-pace="off"] *::after {
             (isReadyOpr ? ' has-ready-skill' : '');
           item.innerHTML = this._buildStaffStripHTML(s, isMyTurn);
 
-          item.addEventListener('mouseenter', () => {
-            if (this.inspectedStaff && this.inspectedStaff.pinned) return;
-            clearTimeout(this._staffHoverTimer);
-            this._staffHoverTimer = setTimeout(() => {
-              if (this.inspectedStaff && this.inspectedStaff.pinned) return;
-              this._showStaffInspector(s, viewed, isMyTurn, item, false);
-            }, 180);
-          });
-          item.addEventListener('mouseleave', () => {
-            clearTimeout(this._staffHoverTimer);
-            this._staffHoverTimer = null;
-          });
+          this._attachQuickInspect(item, () => this._buildStaffQuickHtml(s, viewed));
 
           item.addEventListener('click', (e) => {
             e.stopPropagation();
+            this._hideQuickInspector();
             this._playSfx('cardFlip');
             if (this.inspectedStaff && this.inspectedStaff.pinned && this.inspectedStaff.cardId === s.id) {
               this._closeStaffInspector(true);
@@ -28022,12 +29099,12 @@ body[data-anim-pace="off"] *::after {
 
         let bodyHtml = '';
         if (!prev.valid) {
-          bodyHtml = `<div style="padding:14px;background:#fde8eb;color:#8b1e2f;border-radius:8px;font-weight:700;">⚠️ ${this._escape(prev.reason)}</div>`;
+          bodyHtml = `<div style="padding:14px;background:rgba(138,30,46,0.32);border:1px solid rgba(235,116,130,0.55);color:#ffd2d8;border-radius:8px;font-weight:700;">⚠️ ${this._escape(prev.reason)}</div>`;
         } else if (act === 1) {
           const ratioOk = prev.noRatioLimit1 || alloc.strudel >= alloc.cake;
           const sumOk = (alloc.strudel + alloc.cake) <= S;
           bodyHtml = `
-            <div style="font-size:0.82rem;margin-bottom:8px;color:#4a372d;">
+            <div style="font-size:0.82rem;margin-bottom:8px;color:#d6c4a5;">
               上限 <strong>${S}</strong> 份｜${prev.noRatioLimit1 ? '♾️ 已解除比例限制' : '規則：<strong>蘋果捲須不少於蛋糕</strong>'}
               （賓客尚缺：蘋果捲×${needed.strudel}、蛋糕×${needed.cake}）
             </div>
@@ -28047,8 +29124,8 @@ body[data-anim-pace="off"] *::after {
                 <button type="button" class="qty-btn" data-adj="cake:1">+</button>
               </div>
             </div>
-            ${!ratioOk ? '<div style="color:#9e1b32;font-size:0.8rem;font-weight:800;">⚠️ 蘋果捲數量必須不少於蛋糕數量！</div>' : ''}
-            ${!sumOk ? `<div style="color:#9e1b32;font-size:0.8rem;font-weight:800;">⚠️ 總數不可超過強度 ${S}！</div>` : ''}
+            ${!ratioOk ? '<div style="color:#ff9aa2;font-size:0.8rem;font-weight:800;">⚠️ 蘋果捲數量必須不少於蛋糕數量！</div>' : ''}
+            ${!sumOk ? `<div style="color:#ff9aa2;font-size:0.8rem;font-weight:800;">⚠️ 總數不可超過強度 ${S}！</div>` : ''}
             <label style="display:flex;align-items:center;gap:7px;font-size:0.82rem;margin-top:8px;font-weight:700;">
               <input type="checkbox" id="chk-autoserve" ${alloc.autoServe ? 'checked' : ''} />
               領取後開啟「銀色托盤」由我親自點選端給賓客（取消勾選則全部直接存入廚房）
@@ -28058,7 +29135,7 @@ body[data-anim-pace="off"] *::after {
           const ratioOk = prev.noRatioLimit2 || alloc.wine >= alloc.coffee;
           const sumOk = (alloc.wine + alloc.coffee) <= S;
           bodyHtml = `
-            <div style="font-size:0.82rem;margin-bottom:8px;color:#4a372d;">
+            <div style="font-size:0.82rem;margin-bottom:8px;color:#d6c4a5;">
               上限 <strong>${S}</strong> 份｜${prev.noRatioLimit2 ? '♾️ 已解除比例限制' : '規則：<strong>紅酒須不少於咖啡</strong>'}
               （賓客尚缺：紅酒×${needed.wine}、咖啡×${needed.coffee}）
             </div>
@@ -28078,8 +29155,8 @@ body[data-anim-pace="off"] *::after {
                 <button type="button" class="qty-btn" data-adj="coffee:1">+</button>
               </div>
             </div>
-            ${!ratioOk ? '<div style="color:#9e1b32;font-size:0.8rem;font-weight:800;">⚠️ 紅酒數量必須不少於咖啡數量！</div>' : ''}
-            ${!sumOk ? `<div style="color:#9e1b32;font-size:0.8rem;font-weight:800;">⚠️ 總數不可超過強度 ${S}！</div>` : ''}
+            ${!ratioOk ? '<div style="color:#ff9aa2;font-size:0.8rem;font-weight:800;">⚠️ 紅酒數量必須不少於咖啡數量！</div>' : ''}
+            ${!sumOk ? `<div style="color:#ff9aa2;font-size:0.8rem;font-weight:800;">⚠️ 總數不可超過強度 ${S}！</div>` : ''}
             <label style="display:flex;align-items:center;gap:7px;font-size:0.82rem;margin-top:8px;font-weight:700;">
               <input type="checkbox" id="chk-autoserve" ${alloc.autoServe ? 'checked' : ''} />
               領取後開啟「銀色托盤」由我親自點選端給賓客（取消勾選則全部直接存入廚房）
@@ -28087,14 +29164,14 @@ body[data-anim-pace="off"] *::after {
           `;
         } else if (act === 3) {
           bodyHtml = `
-            <div style="padding:12px;background:#fff;border:1px solid #d9c6a3;border-radius:9px;font-size:0.85rem;line-height:1.55;">
+            <div style="padding:12px;background:rgba(34,26,21,0.94);border:1px solid rgba(201,164,104,0.38);color:#efe5d2;border-radius:9px;font-size:0.85rem;line-height:1.55;">
               確認後請直接在飯店大樓點選準備最多 <strong>${S} 間相鄰客房</strong>（一至四樓基準費用為 0 至 3 克朗）。
             </div>
           `;
         } else if (act === 4) {
           if (prev.bootblackDouble) {
             bodyHtml = `
-              <div style="padding:14px;background:#eefaf2;border:1.5px solid #2d7a4f;border-radius:8px;font-size:0.88rem;font-weight:800;color:#1b4d31;">
+              <div style="padding:14px;background:rgba(36,84,58,0.38);border:1.5px solid rgba(114,212,156,0.58);border-radius:8px;font-size:0.88rem;font-weight:800;color:#dcf7e6;">
                 ♾️【宮廷擦鞋匠】雙重收益生效：同時獲得 ${ART.crownSVG(20)} +${S} 與 ${ART.kroneSVG(20)} +${S}！
               </div>
             `;
@@ -28119,7 +29196,7 @@ body[data-anim-pace="off"] *::after {
         } else if (act === 5) {
           const remKrone = player.krone - prev.extraCost;
           if (player.hand.length === 0) {
-            bodyHtml = '<div style="padding:12px;color:#8b1e2f;font-weight:700;">目前手牌中已無員工卡可供聘用。</div>';
+            bodyHtml = '<div style="padding:12px;color:#ff9aa2;font-weight:700;">目前手牌中已無員工卡可供聘用。</div>';
           } else {
             const cardsHtml = player.hand.map(c => {
               const netCost = Math.max(0, c.cost - S);
@@ -28151,7 +29228,7 @@ body[data-anim-pace="off"] *::after {
           </div>
           ${die6SelectorHtml}
           ${isPharaoh ? '' : `<div class="boost-toggle-box">
-            <span>⚡ 支付 1 克朗強化行動（強度 +1）</span>
+            <span>支付 1 克朗強化行動（效能 +1）</span>
             <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
               <input type="checkbox" id="chk-use-boost" ${useBoost ? 'checked' : ''} ${!canAffordBoost && !useBoost ? 'disabled' : ''} />
               <span>啟用強化</span>
@@ -28159,8 +29236,8 @@ body[data-anim-pace="off"] *::after {
           </div>`}
           ${bodyHtml}
           <div class="modal-footer">
-            <button type="button" class="btn btn-undo-step" id="btn-cancel-die">${isPharaoh ? '⬅️ 重選行動格' : '⬅️ 返回上一步'}</button>
-            <button type="button" class="btn btn-gold" id="btn-confirm-die" ${(!prev.valid || (act === 5 && !selectedStaffId)) ? 'disabled' : ''} title="${this._escape(!prev.valid ? prev.reason : (act === 5 && !selectedStaffId ? '克朗不足或手牌無可聘用員工' : '確認執行此骰子行動'))}">✅ 確認執行</button>
+            <button type="button" class="btn btn-undo-step" id="btn-cancel-die">${isPharaoh ? '重選行動格' : '返回上一步'}</button>
+            <button type="button" class="btn btn-gold" id="btn-confirm-die" ${(!prev.valid || (act === 5 && !selectedStaffId)) ? 'disabled' : ''} title="${this._escape(!prev.valid ? prev.reason : (act === 5 && !selectedStaffId ? '克朗不足或手牌無可聘用員工' : '確認執行此骰子行動'))}">確認執行</button>
           </div>
         `, true);
 
@@ -28659,13 +29736,13 @@ body[data-anim-pace="off"] *::after {
 
         const canUndoStep = (this.engine.state.undoDepth || 0) > 0;
         const box = this.openModal(`
-          <div class="modal-title">👔 ${this._escape(pending.source)}</div>
+          <div class="modal-title">${this._escape(pending.source)}</div>
           <div class="modal-sub">目前擁有 <strong>${player.krone} 克朗</strong>，可選擇聘用 1 張手牌員工或略過：</div>
           <div class="staff-pick-grid">${cardsHtml}</div>
           <div class="modal-footer">
-            ${canUndoStep ? '<button type="button" class="btn btn-undo-step" id="btn-undo-bonus-staff">⬅️ 返回上一步</button>' : ''}
+            ${canUndoStep ? '<button type="button" class="btn btn-undo-step" id="btn-undo-bonus-staff">返回上一步</button>' : ''}
             <button type="button" class="btn btn-outline-dark" id="btn-skip-bonus-staff">略過不聘用</button>
-            <button type="button" class="btn btn-gold" id="btn-confirm-bonus-staff" ${!selectedId ? 'disabled' : ''}>✅ 確認聘用</button>
+            <button type="button" class="btn btn-gold" id="btn-confirm-bonus-staff" ${!selectedId ? 'disabled' : ''}>確認聘用</button>
           </div>
         `, false);
 
@@ -28760,7 +29837,7 @@ body[data-anim-pace="off"] *::after {
         </table>
         <div class="modal-footer">
           <button type="button" class="btn btn-gold" id="btn-ack-emperor" ${!canAck ? 'disabled' : ''}>
-            ${!canAck ? '⏳ 等候房主繼續下一回合……' : (rep.round >= 7 ? '🏆 進入最終總分結算' : `➡️ 進入第 ${rep.round + 1} 回合`)}
+            ${!canAck ? '等候房主繼續下一回合……' : (rep.round >= 7 ? '進入最終榮譽結算帳單' : `進入第 ${rep.round + 1} 回合`)}
           </button>
         </div>
       `, false);
@@ -28778,7 +29855,7 @@ body[data-anim-pace="off"] *::after {
     },
 
     // =========================================================================
-    // 彈窗：終局最終計分表
+    // 彈窗：1908 維也納大飯店「最終榮譽結算帳單」
     // =========================================================================
     _openFinalScoreModal() {
       const scores = this.engine.state.finalScores;
@@ -28793,33 +29870,80 @@ body[data-anim-pace="off"] *::after {
       const totalOcc = scores.reduce((acc, s) => acc + (s.occupiedCount || 0), 0);
       const totalHired = scores.reduce((acc, s) => acc + (s.hiredCount || 0), 0);
       const peakEmperor = scores.reduce((mx, s) => Math.max(mx, s.maxEmperor || 0), 0);
+      const animOff = this.prefs && this.prefs.animPace === 'off';
 
       const fmtSigned = (n) => (n >= 0 ? `+${n}` : `${n}`);
+      const getNonPolInGame = (s) => {
+        const pol = typeof s.politicsVP === 'number' ? s.politicsVP : 0;
+        const base = typeof s.inGameVP === 'number' ? s.inGameVP : ((s.emperorVP || 0) + (s.otherInGameVP || 0) + pol);
+        return base - pol;
+      };
+
       const steps = [
-        { key: 'roomFloorVP', label: '🏨 已入住客房樓層分', fmt: s => `+${s.roomFloorVP}（${s.occupiedCount}間）`, sfx: 'coin' },
-        { key: 'staffEndVP', label: '👔 終局員工卡計分', fmt: s => `+${s.staffEndVP}`, titleFn: s => (s.staffDetails && s.staffDetails.join('、')) || '無終局員工', sfx: 'coin' },
-        { key: 'kitchenLeft', label: '🍽️ 廚房剩餘餐點（+1★/份）', fmt: s => `+${s.kitchenLeft}`, sfx: 'coin' },
-        { key: 'kroneLeft', label: '🪙 剩餘克朗金錢（+1★/枚）', fmt: s => `+${s.kroneLeft}`, sfx: 'coin' },
-        { key: 'emperorVP', label: '👑 皇帝軌累積得分（局內）', fmt: s => `${s.emperorVP !== undefined ? fmtSigned(s.emperorVP) : '—'}`, sub: true, neg: true, sfx: 'bell' },
-        { key: 'politicsVP', label: '🏛️ 政治里程碑得分（局內）', fmt: s => `${s.politicsVP !== undefined ? fmtSigned(s.politicsVP) : '—'}`, sub: true, sfx: 'bell' },
-        { key: 'otherInGameVP', label: '🛎️ 賓客入住與滿組獎勵（局內）', fmt: s => fmtSigned(s.otherInGameVP !== undefined ? s.otherInGameVP : s.inGameVP), sub: true, neg: true, sfx: 'coin' },
-        { key: 'cafePenaltyVP', label: '☕ 咖啡座滯留賓客扣分', fmt: s => `${s.cafePenaltyVP}`, neg: true, sfx: 'click' }
+        {
+          key: 'inGameNonPol',
+          label: '對局累積名望',
+          fmt: s => fmtSigned(getNonPolInGame(s)),
+          rawFn: s => getNonPolInGame(s),
+          titleFn: s => `含皇室評鑑（${fmtSigned(s.emperorVP || 0)}★）與賓客入住、同色滿組等局內得分`,
+          neg: true,
+          sfx: 'coin'
+        },
+        {
+          key: 'roomFloorVP',
+          label: '客房樓層計分',
+          fmt: s => `+${s.roomFloorVP}（${s.occupiedCount} 間）`,
+          rawFn: s => s.roomFloorVP || 0,
+          sfx: 'coin'
+        },
+        {
+          key: 'staffEndVP',
+          label: '終局員工計分',
+          fmt: s => `+${s.staffEndVP}`,
+          rawFn: s => s.staffEndVP || 0,
+          titleFn: s => (s.staffDetails && s.staffDetails.join('、')) || '無終局計分職員',
+          sfx: 'coin'
+        },
+        {
+          key: 'politicsVP',
+          label: '帝國政治里程碑',
+          fmt: s => `+${s.politicsVP || 0}`,
+          rawFn: s => s.politicsVP || 0,
+          sfx: 'bell'
+        },
+        {
+          key: 'leftoverAssets',
+          label: '剩餘克朗與廚房餘糧',
+          fmt: s => `+${(s.kroneLeft || 0) + (s.kitchenLeft || 0)}（${s.kroneLeft || 0}金 + ${s.kitchenLeft || 0}糧）`,
+          rawFn: s => (s.kroneLeft || 0) + (s.kitchenLeft || 0),
+          sfx: 'coin'
+        },
+        {
+          key: 'cafePenaltyVP',
+          label: '咖啡座滯留扣分',
+          fmt: s => `${s.cafePenaltyVP || 0}`,
+          rawFn: s => s.cafePenaltyVP || 0,
+          neg: true,
+          sfx: 'click'
+        }
       ];
+
+      const crownSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f4d37e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 15l2-8 5 4 5-4 2 8H5z"/></svg>';
 
       const playerHeaders = scores.map((s, idx) => `
         <th class="ceremony-player-th ${idx === 0 ? 'is-champion-col' : ''}">
-          <div class="ceremony-rank-tag">${idx === 0 ? '👑 冠軍' : `第 ${idx + 1} 名`}</div>
-          <div class="ceremony-p-name">${s.badge} ${this._escape(s.name)}</div>
+          <div class="ceremony-rank-tag">${idx === 0 ? '榮膺冠軍' : `第 ${idx + 1} 名`}</div>
+          <div class="ceremony-p-name"><span class="ceremony-p-dot" style="background:${s.color || '#e2c07d'};"></span>${this._escape(s.name)}</div>
         </th>
       `).join('');
 
       const stepRowsHtml = steps.map((stItem, rIdx) => `
-        <tr class="ceremony-row ${stItem.sub ? 'is-sub-row' : ''}" data-ceremony-step="${rIdx}">
+        <tr class="ceremony-row${animOff ? ' revealed' : ''}" data-ceremony-step="${rIdx}">
           <td class="ceremony-label-td">${stItem.label}</td>
           ${scores.map((s, pIdx) => {
             const val = stItem.fmt(s);
             const tip = stItem.titleFn ? ` title="${this._escape(stItem.titleFn(s))}"` : '';
-            const rawNum = typeof s[stItem.key] === 'number' ? s[stItem.key] : 0;
+            const rawNum = stItem.rawFn ? stItem.rawFn(s) : 0;
             const negCls = stItem.neg && rawNum < 0 ? ' is-neg' : '';
             return `<td class="ceremony-val-td ${pIdx === 0 ? 'is-champion-col' : ''}${negCls}"${tip}>${val}</td>`;
           }).join('')}
@@ -28827,8 +29951,8 @@ body[data-anim-pace="off"] *::after {
       `).join('');
 
       const totalRowHtml = `
-        <tr class="ceremony-total-row" data-ceremony-step="${steps.length}">
-          <td class="ceremony-label-td">🏆 最終總分加冕</td>
+        <tr class="ceremony-total-row${animOff ? ' revealed' : ''}" data-ceremony-step="${steps.length}">
+          <td class="ceremony-label-td">最終總名望</td>
           ${scores.map((s, pIdx) => `
             <td class="ceremony-total-td ${pIdx === 0 ? 'is-champion-cell' : ''}">
               <strong>${s.finalTotal}</strong> <span>★</span>
@@ -28839,10 +29963,11 @@ body[data-anim-pace="off"] *::after {
 
       const box = this.openModal(`
         <div class="ceremony-head">
-          <div class="ceremony-crest">✦ 奧匈帝國維也納 · 一九〇八年終局加冕 ✦</div>
-          <div class="ceremony-title">🏆 維也納大飯店頒獎典禮</div>
-          <div class="ceremony-champion-banner" id="ceremony-champion-banner">
-            恭賀 <strong>${winner.badge} ${this._escape(winner.name)}</strong> 以 <strong>${winner.finalTotal} ★</strong> 榮膺維也納傳奇飯店大師！
+          <div class="ceremony-crest">GRAND AUSTRIA HOTEL · VIENNA 1908</div>
+          <div class="ceremony-title">最終榮譽結算帳單</div>
+          <div class="ceremony-champion-banner${animOff ? ' revealed' : ''}" id="ceremony-champion-banner">
+            ${crownSvg}
+            <span>恭賀 <strong>${this._escape(winner.name)}</strong> 以 <strong>${winner.finalTotal} ★</strong> 榮膺維也納皇家飯店大師</span>
           </div>
         </div>
 
@@ -28850,7 +29975,7 @@ body[data-anim-pace="off"] *::after {
           <table class="ceremony-table">
             <thead>
               <tr>
-                <th class="ceremony-cat-th">計分項目</th>
+                <th class="ceremony-cat-th">帳單計分細項</th>
                 ${playerHeaders}
               </tr>
             </thead>
@@ -28862,17 +29987,18 @@ body[data-anim-pace="off"] *::after {
         </div>
 
         <div class="ceremony-highlights">
-          <span class="highlight-pill">🏨 全場總入住：<strong>${totalOcc}</strong> 間</span>
-          <span class="highlight-pill">👔 總聘用職員：<strong>${totalHired}</strong> 位</span>
-          <span class="highlight-pill">👑 最高皇帝進度：<strong>${peakEmperor}/13</strong></span>
+          <span class="highlight-pill">全場總入住：<strong>${totalOcc}</strong> 間</span>
+          <span class="highlight-pill">總聘用職員：<strong>${totalHired}</strong> 位</span>
+          <span class="highlight-pill">最高皇室進度：<strong>${peakEmperor}/13</strong></span>
         </div>
 
         <div class="modal-footer ceremony-footer">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-skip-ceremony">⏭️ 立即揭曉總分</button>
+          <button type="button" class="btn btn-outline btn-sm${animOff ? ' hidden' : ''}" id="btn-skip-ceremony">立即揭曉總分</button>
           <div class="ceremony-footer-right">
-            <button type="button" class="btn btn-outline" id="btn-inspect-board">🔍 檢視最終盤面</button>
-            <button type="button" class="btn btn-primary" id="btn-rematch">🔄 再戰一局</button>
-            <button type="button" class="btn btn-gold" id="btn-play-again">🏛️ 返回主頁</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-final-vptrack">檢視 0–75 計分板</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-inspect-board">檢視終局盤面</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-rematch">再來一局</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-play-again">返回主介面</button>
           </div>
         </div>
       `, true, true);
@@ -28890,24 +30016,39 @@ body[data-anim-pace="off"] *::after {
         if (playFanfare) this._playSfx('fanfare');
       };
 
-      const stepGap = (this.prefs && this.prefs.animPace === 'fast') ? 130 : 320;
-      steps.forEach((stItem, idx) => {
-        const tid = setTimeout(() => {
-          const row = box.querySelector(`[data-ceremony-step="${idx}"]`);
-          if (row) row.classList.add('revealed');
-          this._playSfx(stItem.sfx || 'coin');
-        }, 160 + idx * stepGap);
-        this._ceremonyTimers.push(tid);
-      });
-
-      const finalTid = setTimeout(() => {
+      if (animOff) {
         revealAllImmediately(true);
-      }, 220 + steps.length * stepGap);
-      this._ceremonyTimers.push(finalTid);
+      } else {
+        const stepGap = (this.prefs && this.prefs.animPace === 'fast') ? 110 : 220;
+        steps.forEach((stItem, idx) => {
+          const tid = setTimeout(() => {
+            const row = box.querySelector(`[data-ceremony-step="${idx}"]`);
+            if (row) row.classList.add('revealed');
+            this._playSfx(stItem.sfx || 'coin');
+          }, 120 + idx * stepGap);
+          this._ceremonyTimers.push(tid);
+        });
 
-      box.querySelector('#btn-skip-ceremony').addEventListener('click', () => {
-        revealAllImmediately(true);
-      });
+        const finalTid = setTimeout(() => {
+          revealAllImmediately(true);
+        }, 180 + steps.length * stepGap);
+        this._ceremonyTimers.push(finalTid);
+      }
+
+      const skipEl = box.querySelector('#btn-skip-ceremony');
+      if (skipEl) {
+        skipEl.addEventListener('click', () => revealAllImmediately(true));
+      }
+
+      const vpBtn = box.querySelector('#btn-final-vptrack');
+      if (vpBtn) {
+        vpBtn.addEventListener('click', () => {
+          this._playSfx('cardFlip');
+          this.finalModalDismissed = true;
+          this.closeModal();
+          this.openVpTrackModal();
+        });
+      }
 
       box.querySelector('#btn-inspect-board').addEventListener('click', () => {
         this._playSfx('click');
@@ -29287,7 +30428,7 @@ body[data-anim-pace="off"] *::after {
           const allPol = [].concat(D.POLITICS_CARDS.A, D.POLITICS_CARDS.B, D.POLITICS_CARDS.C);
           const allEmp = [].concat(D.EMPEROR_TILES.A, D.EMPEROR_TILES.B, D.EMPEROR_TILES.C);
           gridHtml = `
-            <h4 style="color:#8b1e2f;margin:8px 0 6px;">🏛️ 十二張政治卡公共里程碑（依序獲得 15 / 10 / 5 分）</h4>
+            <h4 style="color:#f3d796;margin:8px 0 6px;">🏛️ 十二張政治卡公共里程碑（依序獲得 15 / 10 / 5 分）</h4>
             <div class="codex-grid" style="max-height:24vh;margin-bottom:12px;">
               ${allPol.map(p => `
                 <div class="politics-item">
@@ -29301,16 +30442,16 @@ body[data-anim-pace="off"] *::after {
                 </div>
               `).join('')}
             </div>
-            <h4 style="color:#8b1e2f;margin:8px 0 6px;">👑 十二片皇帝評鑑板塊（第三、五、七回合各四片）</h4>
+            <h4 style="color:#f3d796;margin:8px 0 6px;">👑 十二片皇帝評鑑板塊（第三、五、七回合各四片）</h4>
             <div class="codex-grid" style="max-height:26vh;">
               ${allEmp.map(e => `
                 <div class="emp-tile-card">
                   <div class="emp-card-row">
                     <img src="${ART.emperorTileArtPath(e)}" alt="${this._escape(e.title)}" class="emp-art-thumb" />
                     <div class="emp-card-text">
-                      <div class="emp-tile-head"><span>👑 第${e.round}回合：${this._escape(e.title)}</span></div>
-                      <div class="emp-bonus-line">🟨 恩寵：${this._escape(e.bonusText)}</div>
-                      <div class="emp-penalty-line">⬛ 失寵：${this._escape(e.penaltyText)}</div>
+                      <div class="emp-tile-head"><span>第 ${e.round} 回合：${this._escape(e.title)}</span></div>
+                      <div class="emp-bonus-line"><strong>御賞：</strong>${this._escape(e.bonusText)}</div>
+                      <div class="emp-penalty-line"><strong>失寵：</strong>${this._escape(e.penaltyText)}</div>
                     </div>
                   </div>
                 </div>
@@ -29480,12 +30621,12 @@ body[data-anim-pace="off"] *::after {
 
         const box = this.openModal(`
           <div class="settings-modal-head rules-modal-head">
-            <div class="settings-modal-title">📖 《奧地利大飯店》遊戲規則指南</div>
+            <div class="settings-modal-title">《奧地利大飯店》遊戲規則指南</div>
             <button type="button" class="popover-close-btn settings-close-x" id="btn-close-rules-x" aria-label="關閉規則">✕</button>
           </div>
           <div class="rules-tabs-bar">
-            <button type="button" class="settings-seg-btn ${currentTab === 'quickstart' ? 'active' : ''}" data-rtab="quickstart">⚡ 一分鐘快速上手</button>
-            <button type="button" class="settings-seg-btn ${currentTab === 'detailed' ? 'active' : ''}" data-rtab="detailed">📜 完整規則書</button>
+            <button type="button" class="settings-seg-btn ${currentTab === 'quickstart' ? 'active' : ''}" data-rtab="quickstart">一分鐘快速上手</button>
+            <button type="button" class="settings-seg-btn ${currentTab === 'detailed' ? 'active' : ''}" data-rtab="detailed">完整規則書</button>
           </div>
           ${currentTab === 'quickstart' ? quickstartHtml : detailedHtml}
           <div class="modal-footer settings-modal-footer">
